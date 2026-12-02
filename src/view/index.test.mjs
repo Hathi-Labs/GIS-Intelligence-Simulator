@@ -18,12 +18,12 @@ test('a view round-trips through share-link parameters', () => {
       pitch_deg: -45,
     },
     layers: ['earthquakes', 'ais-live-vessels'],
-    style: 'retro',
+    style: 'normal',
     map: 'osm',
     follow: { kind: 'aircraft', id: 'AE1234' },
   });
   const params = viewToParams(view);
-  assert.equal(params.get('style'), 'crt');
+  assert.equal(params.get('style'), 'normal');
   assert.equal(params.get('map'), 'osm');
   assert.deepEqual(viewFromParams(params), view);
   assert.deepEqual(view.layers, ['ais-live-vessels', 'earthquakes', 'flights']);
@@ -508,6 +508,23 @@ test('Panoramax photos travel in a link and light Panoramax alone, on any map', 
     streetLevelFromParams(new URLSearchParams({ sl: 'panoramax,1,2' })),
     { provider: 'panoramax', lat: 1, lon: 2 },
   );
+});
+
+test('a view naming a retired look opens on Normal, by either name', () => {
+  const camera = { lat: 1, lon: 2 };
+  for (const [internal, link] of [
+    ['retro', 'crt'],
+    ['surveillance', 'nvg'],
+    ['thermal', 'flir'],
+    ['anime', 'anime'],
+    ['noir', 'noir'],
+  ]) {
+    assert.equal(createView({ camera, style: internal }).style, 'normal');
+    const view = viewFromParams(
+      new URLSearchParams(`lat=1&lon=2&style=${link}`),
+    );
+    assert.equal(view.style, 'normal', link);
+  }
 });
 
 test('a view naming the retired Snow style opens on Normal', () => {

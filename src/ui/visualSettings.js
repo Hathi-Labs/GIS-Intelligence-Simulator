@@ -69,7 +69,7 @@ export class VisualSettings {
   async restoreShareState(state) {
     const { setScopeTerminusOverride, clampScopeTerminusPct } = this.services;
     const {
-      style,
+      style: sharedStyle,
       bloom,
       sharpen,
       bloomIntensity,
@@ -92,6 +92,9 @@ export class VisualSettings {
       panelState,
       styleParams,
     } = state || {};
+    // A retired look in an older link opens on Normal; the link's own settings
+    // (HUD, detection, scope) still apply on top.
+    const style = RETIRED_STYLES.includes(sharedStyle) ? 'normal' : sharedStyle;
     // Ignore the retired 'ai-edit' style from older share links. Normal is
     // the start-up style, but a share opened later in the tab must still leave
     // a filtered style for it.

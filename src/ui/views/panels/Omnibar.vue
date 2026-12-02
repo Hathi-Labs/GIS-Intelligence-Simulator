@@ -927,9 +927,6 @@ async function runPlan(steps, current) {
           result = await controls.value.setLayer(step.layer.id, step.enabled);
         break;
       }
-      case 'style':
-        result = await run('set_visual_style', { style: step.style });
-        break;
       case 'stack':
         result = await run('set_map_stack', { stack: step.stack });
         break;
