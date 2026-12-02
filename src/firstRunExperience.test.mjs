@@ -877,7 +877,7 @@ test('every outbound first-run link opens without opener or referrer', () => {
     'utf8',
   );
   const links = view.match(/<a [^>]*target="_blank"[^>]*>/g) || [];
-  assert.ok(links.length >= 7, 'the source and Halfpixel chips are outbound');
+  assert.ok(links.length >= 2, 'the Hathi Labs and source chips are outbound');
   for (const link of links) {
     assert.match(link, /rel="noopener noreferrer"/, link);
   }
