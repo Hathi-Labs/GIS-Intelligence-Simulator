@@ -24,7 +24,6 @@ import ViewContext from './panels/ViewContext.vue';
 import PinnedGrid from './panels/PinnedGrid.vue';
 import PinUndoNotice from './panels/PinUndoNotice.vue';
 import RadioStations from './panels/RadioStations.vue';
-import RadioMiniPlayer from './panels/RadioMiniPlayer.vue';
 import LocalReceiverPlayer from './panels/LocalReceiverPlayer.vue';
 import DockedView from './panels/DockedView.vue';
 import CctvTools from './panels/CctvTools.vue';
@@ -519,19 +518,6 @@ function openContext(event) {
   if (event?.detail !== 0 || !contextOpen.value) return;
   void nextTick(() => globalThis.document?.querySelector('#global-context-panel .panel-collapse-btn')?.focus({ preventScroll: true }));
 }
-// Keyboard Close returns to Context when visible, or to the phone tab bar.
-function onMiniPlayerClosed(event) {
-  if (event?.detail !== 0) return;
-  void nextTick(() => {
-    const doc = globalThis.document;
-    if (!contextOnScreen.value) {
-      const tabs = doc?.getElementById('mobile-tab-bar');
-      (tabs?.querySelector('button[aria-expanded="true"]') ?? tabs?.querySelector('button'))?.focus({ preventScroll: true });
-      return;
-    }
-    (contextOpen.value ? contextScroller.value : doc?.querySelector('#global-context-panel .context-title-open'))?.focus({ preventScroll: true });
-  });
-}
 watch(
   () => chromePanels.value['global-context-panel']?.collapsed,
   (collapsed) => {
@@ -926,9 +912,6 @@ watch(contextOpen, (open) => open || pinned.releaseNotice());
   <!-- alignCorner places the dock and mini player around the panel and HUD. -->
   <div ref="contextCorner" class="context-corner">
     <DockedView />
-    <Teleport to="#context-mini-foot" :disabled="!docked" defer>
-      <RadioMiniPlayer :module="radioModule" :ui="radioUi" :list-stations="radioListShown ? radioStations?.stations : null" @closed="onMiniPlayerClosed" />
-    </Teleport>
   </div>
   <!-- Radio's own controls are always in the page (RadioControls reads their
        elements once); they move under the station list while it shows. -->

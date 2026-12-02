@@ -102,7 +102,7 @@ test('spoken aliases resolve to real layers, keep every legacy phrase and never 
   const legacy = {
     planes: 'flights', aircraft: 'flights', 'military flights': 'military', quakes: 'earthquakes',
     'space mission': 'rocket-launches', 'space missions': 'rocket-launches', missions: 'rocket-launches',
-    'street traffic': 'traffic', cameras: 'cctv', 'internet radio': 'radio', 'radio stations': 'radio',
+    'street traffic': 'traffic', cameras: 'cctv',
     bikes: 'bikeshare', ais: 'ais-live-vessels', ships: 'ais-live-vessels', vessels: 'ais-live-vessels',
     'live vessels': 'ais-live-vessels', datacenters: 'local-datacenters', 'data centers': 'local-datacenters',
     'data centres': 'local-datacenters', dams: 'local-dams', 'submarine cables': 'telegeography-submarine-cables',

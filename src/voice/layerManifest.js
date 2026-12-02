@@ -388,12 +388,6 @@ const layers = [
     },
   },
   {
-    id: 'radio',
-    aliases: ['internet radio', 'radio stations'],
-    context: false,
-    noQuery: 'use control_radio',
-  },
-  {
     id: 'street-level',
     aliases: [
       'street level',
@@ -598,7 +592,6 @@ const SELF_EVIDENT_IDS = new Set([
   'satellites',
   'earthquakes',
   'traffic',
-  'radio',
   'wind',
   'directions',
 ]);

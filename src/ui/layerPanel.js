@@ -99,10 +99,6 @@ const PANEL_GROUPS = [
     ids: ['directions', 'osm-places'],
     containerId: 'utilities-toggles',
   },
-  {
-    label: msg('Audio'),
-    ids: ['radio'],
-  },
 ];
 const PANEL_ORDER = PANEL_GROUPS.flatMap(({ label, ids, containerId }) =>
   ids.map((id) => ({ id, label, containerId })),

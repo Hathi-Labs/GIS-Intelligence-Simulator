@@ -1024,7 +1024,8 @@ export class StyleManager extends ShellFacade {
     this._contextControls = new ContextControls({
       actions: {
         getCockpit: () => this.cockpitView,
-        refreshRadio: () => this._renderRadioState(radioLayer.getUIState()),
+        refreshRadio: () =>
+          radioLayer && this._renderRadioState(radioLayer.getUIState()),
         revealPanel: (id) => this.revealPanel(id),
         claimVisualAuthority: () =>
           this.shareLinkManager?.claimRestoreLane?.('visual'),
@@ -1118,39 +1119,42 @@ export class StyleManager extends ShellFacade {
   _initRadioPanel() {
     const { radioLayer } = this.services;
     this._radioControls?.destroy();
-    this._radioControls = new RadioControls({
-      elements: {
-        _cockpitDisplayToggleBtn: this._cockpitDisplayToggleBtn,
-        _cockpitRadioEnableBtn: this._cockpitRadioEnableBtn,
-        _cockpitRadioToggleBtn: this._cockpitRadioToggleBtn,
-        _cockpitUtilityControls: this._cockpitUtilityControls,
-        _radioPanel: this._radioPanel,
-        _radioTunerSlider: this._radioTunerSlider,
-        _radioVolume: this._radioVolume,
-      },
-      radio: radioLayer,
-      canvas: canvasOf(this.viewer) ?? undefined,
-      actions: {
-        isRegistered: () => this._dataManager?.layers?.has('radio'),
-        isEnabled: () => this._dataManager?.isEnabled('radio'),
-        setEnabled: (enabled, options) =>
-          this._dataManager.setEnabled('radio', enabled, options),
-        setParams: (params, options) =>
-          this._dataManager?.setLayerParams('radio', params, options),
-        getLifecycle: () =>
-          this._dataManager?.getLayerLifecycleState?.('radio'),
-        runUserAction: (...args) => this._runUserFacingContextAction(...args),
-        setPanelCollapsed: (...args) => this.setPanelCollapsed(...args),
-        revealPanel: (id) => this.revealPanel(id),
-        revealStyleParameters: () => this._revealCockpitStyleParameters(),
-        setSignalCollapsed: (value) =>
-          this.cockpitView?.setSignalCollapsed(value),
-        isCockpitActive: () => this.cockpitView?.active,
-        signalUserCollapsed: () => this.cockpitView?.signalUserCollapsed,
-        layoutCockpit: () => this.cockpitView?.scheduleContextLayout(),
-        scheduleLayout: () => this._scheduleRightPanelLayout(),
-      },
-    });
+    // Radio is not in this catalog, so there is nothing for its controls to drive.
+    this._radioControls = null;
+    if (radioLayer)
+      this._radioControls = new RadioControls({
+        elements: {
+          _cockpitDisplayToggleBtn: this._cockpitDisplayToggleBtn,
+          _cockpitRadioEnableBtn: this._cockpitRadioEnableBtn,
+          _cockpitRadioToggleBtn: this._cockpitRadioToggleBtn,
+          _cockpitUtilityControls: this._cockpitUtilityControls,
+          _radioPanel: this._radioPanel,
+          _radioTunerSlider: this._radioTunerSlider,
+          _radioVolume: this._radioVolume,
+        },
+        radio: radioLayer,
+        canvas: canvasOf(this.viewer) ?? undefined,
+        actions: {
+          isRegistered: () => this._dataManager?.layers?.has('radio'),
+          isEnabled: () => this._dataManager?.isEnabled('radio'),
+          setEnabled: (enabled, options) =>
+            this._dataManager.setEnabled('radio', enabled, options),
+          setParams: (params, options) =>
+            this._dataManager?.setLayerParams('radio', params, options),
+          getLifecycle: () =>
+            this._dataManager?.getLayerLifecycleState?.('radio'),
+          runUserAction: (...args) => this._runUserFacingContextAction(...args),
+          setPanelCollapsed: (...args) => this.setPanelCollapsed(...args),
+          revealPanel: (id) => this.revealPanel(id),
+          revealStyleParameters: () => this._revealCockpitStyleParameters(),
+          setSignalCollapsed: (value) =>
+            this.cockpitView?.setSignalCollapsed(value),
+          isCockpitActive: () => this.cockpitView?.active,
+          signalUserCollapsed: () => this.cockpitView?.signalUserCollapsed,
+          layoutCockpit: () => this.cockpitView?.scheduleContextLayout(),
+          scheduleLayout: () => this._scheduleRightPanelLayout(),
+        },
+      });
     this._localSdrControls?.destroy();
     this._localSdrControls = null;
     const receiver = this.services.localAdsbLayer?.receiver;

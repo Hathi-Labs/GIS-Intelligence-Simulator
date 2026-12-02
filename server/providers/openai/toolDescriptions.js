@@ -398,47 +398,6 @@ export const ACTION_DESCRIPTIONS = {
       },
     },
   },
-  control_radio: {
-    description:
-      'Internet Radio. play starts sound from the current or nearest station; select starts sound from a station picked by category, name, country, coordinates or nearby place; enable shows the stations on the map with no sound; disable hides them and stops the sound. Also resume, pause, stop, next/previous, volume and status. The map does not move.',
-    $position: 1,
-    parameters: {
-      properties: {
-        action: {
-          description:
-            'play and select start sound (play with a category, place or station picks that station, as select does); enable and disable only show or hide the station markers.',
-          $position: 2,
-        },
-        volumePct: {
-          description:
-            'Required for volume; sets the persistent Radio playback volume.',
-          $position: 3,
-        },
-        category: {
-          description: 'Station category used by select, next and previous.',
-          $position: 2,
-        },
-        locationId: {
-          description: 'Known nearby-city anchor for select.',
-          $position: 2,
-        },
-        locationQuery: {
-          description:
-            'Place to search near, such as "Austin, Texas" or "Seattle". Selection does not fly the camera.',
-          $position: 2,
-        },
-        country: {
-          description:
-            'Country code or name filter, for example US or United States.',
-          $position: 2,
-        },
-        stationQuery: {
-          description: 'Optional station name/tag substring.',
-          $position: 2,
-        },
-      },
-    },
-  },
   track_entity: {
     description:
       'Find and follow a specific aircraft (callsign/ICAO hex), ship (name/MMSI), or satellite (name/NORAD id) on enabled layers. Camera follows the entity.',

@@ -273,7 +273,7 @@ export class LayerBindings {
     this._updateGlobalLoadingFeedback(performance.now());
     this._syncContextModeButtons();
     this._cctvControls.connect();
-    this._radioControls.connect();
+    this._radioControls?.connect();
     // Its switch-on requests come from the manager, which arrives after it.
     this._streetLevelControls?.connect();
     this._connectDirectionsCamera();
