@@ -120,7 +120,7 @@ watch(step, async () => {
     ?.focus?.({ preventScroll: true });
 });
 const TITLES = [
-  msg('Welcome to God\'s Eye View'),
+  msg('Welcome to GIS Intelligence Simulator'),
   msg('Where do you want to start?'),
   msg('Three things to know'),
 ];
@@ -275,37 +275,18 @@ function onSuppress(event) {
 
 
       <section class="first-run-section" aria-labelledby="first-run-more-heading">
-        <h3 id="first-run-more-heading" class="first-run-section-title">{{ t('More from Halfpixel') }}</h3>
+        <h3 id="first-run-more-heading" class="first-run-section-title">{{ t('From Hathi Labs') }}</h3>
         <div class="first-run-link-row first-run-link-row--chips" @pointerover="alignCallout" @focusin="alignCallout">
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.youtube" :data-callout="t('Bilawal on YouTube')" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">▶</span>
-            <span class="first-run-link-body"><strong translate="no">YouTube</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.x" :data-callout="t('Bilawal on {site}', { site: 'X' })" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">X</span>
-            <span class="first-run-link-body"><strong translate="no">X</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.instagram" :data-callout="t('Bilawal on {site}', { site: 'Instagram' })" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">IG</span>
-            <span class="first-run-link-body"><strong translate="no">Instagram</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.linkedin" :data-callout="t('Bilawal on {site}', { site: 'LinkedIn' })" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">in</span>
-            <span class="first-run-link-body"><strong translate="no">LinkedIn</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.website" :data-callout="t('Bilawal\'s website')" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">B</span>
-            <span class="first-run-link-body"><strong translate="no">bilawal.ai</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.halfpixel" :data-callout="t('The studio behind GEV')" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">HP</span>
-            <span class="first-run-link-body"><strong translate="no">halfpixel.ai</strong></span>
+          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.website" :data-callout="t('The publisher of this app')" target="_blank" rel="noopener noreferrer">
+            <span class="first-run-link-badge" aria-hidden="true">HL</span>
+            <span class="first-run-link-body"><strong translate="no">hathilabs.com</strong></span>
           </a>
           <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.source" target="_blank" rel="noopener noreferrer" :data-callout="t('Open source. Self-host, fork, add a layer.')">
             <span class="first-run-link-badge" aria-hidden="true">&lt;/&gt;</span>
             <span class="first-run-link-body"><strong translate="no">GitHub</strong></span>
           </a>
         </div>
+        <p class="first-run-credit">{{ t("Based on God's Eye View by Bilawal Sidhu (MIT)") }}</p>
       </section>
       </div>
      </Transition>
