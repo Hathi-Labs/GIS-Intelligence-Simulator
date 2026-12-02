@@ -53,11 +53,12 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 
 <!-- Add entries below, newest last. Delete an entry when its Check passes. -->
 
-### H-3 · Build the demo UI cut, starting with removing the first-launch Welcome card and the Radio layer · [AGENT]
-- **Task:** Hathi Labs #34 `mt-e8811e35`, which holds the full inventory. Slice C+D is #35 `mt-032299ab` (no fake classification chrome, no look picker), in build in `../wt-GIS-Intelligence-Simulator-mt-032299ab-uicut-cd` (dev :4177). Still to create as subtasks of #34:
-  - slice A (unmount the Welcome card, hide Stories and AUTHORING), after #12 lands;
-  - slice B (Radio layer), in the same lane as the war-game layer registration, because both touch the layer catalog.
-- **Check:** `grep -c 'data-gev-view="welcome"' index.html` → `1` means still pending
+### H-3 · Finish the demo UI cut: slices A (#37, no Welcome card) and B (#38, no Radio layer) to open PRs · [AGENT]
+- **Task:** Hathi Labs #34 `mt-e8811e35`, which holds the inventory. Slices C+D are PR 5 (#35, verified).
+  - #37 `mt-f2e0aa39`: in build in `../wt-GIS-Intelligence-Simulator-mt-f2e0aa39-welcome-off` (dev :4181).
+  - #38 `mt-f02f9a3d`: in build in `../wt-GIS-Intelligence-Simulator-mt-f02f9a3d-radio-off` (dev :4182).
+  - Stories stays (owner, 2026-12-03).
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-f2e0aa39 OR mt-f02f9a3d" --json number -q length` → less than `2` means still pending
 - **Added:** 2026-12-02 by the Claude session that built #31
 
 ### H-4 · Add the Gemini settings to `.env.example` (#31 branch) and to `.env` · [OWNER]
@@ -66,10 +67,12 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Check:** `git grep -c VITE_AI_PROVIDER feat/mt-021f77b7-google-models -- .env.example` → no output means still pending
 - **Added:** 2026-12-02 by the Claude session that built #31
 
-### H-8 · Merge the verified PRs (#2 Gemini, #3 brand, #4 welcome) · [OWNER]
-- **Task:** Hathi Labs #31, #11, #12. The owner approved the PR #2 merge in chat, but plan-guard blocks agent merges without a grant.
+### H-8 · Merge the verified PRs (2 Gemini, 3 brand, 4 welcome, 5 plain first load) · [OWNER]
+- **Task:** Hathi Labs #31, #11, #12, #35.
+  - Merge order: PR 5 and #13's PR both re-pin the voice tool-contract hashes in `src/firstRunExperience.test.mjs` and `src/voice/actionSchemas.test.mjs`. Whichever merges second keeps both changes and recomputes the hash.
+  - The owner approved the PR #2 merge in chat, but plan-guard blocks agent merges without a grant.
 - **Action:** merge by hand (squash), or hand-write `ALLOW-UNTIL <date> merge — reason` into `.claude/OWNER_GRANTS.md`. PR #2's evidence is on #31: its unit failures match main, apart from one flaky test.
-- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists 2, 3 or 4 means pending
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists 2, 3, 4 or 5 means pending
 - **Added:** 2026-12-03 by the overnight coordinator session
 
 ### H-5 · Take rebrand slices #11 (brand, logo, splash) and #12 (welcome, no halfpixel or social links) to open PRs · [AGENT]
@@ -81,7 +84,10 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Task:** Hathi Labs #13 `mt-b0ea88df`. The preview is a local branch only (no PR), so the owner sees everything in one place in the morning.
 - **Check:** `git branch --list 'preview/*'` → empty means still pending
 - **Added:** 2026-12-03 by the overnight coordinator session
-- **Progress (2026-12-03 00:40 IST):** #13 is claimed and in build on `mt-b0ea88df-strings`, which is stacked on #11's `mt-5119ab22-brand`, in `../wt-GIS-Intelligence-Simulator-mt-b0ea88df-strings` (dev :4178). #11 is built (5c61e4a9a) and its verifier is running. The preview must also merge #35 and the war-game slices (H-7).
+- **Progress (2026-12-03 02:10 IST):**
+  - The preview branch `preview/overnight-2026-12-03` lives in the #31 worktree (`../GIS-Intelligence-Simulator.worktrees/mt-021f77b7-google-models`) and is served on :4180. It merges #31, #11, #12, #13 (before its repair) and #35.
+  - #13 is in a repair round on `mt-b0ea88df-strings`, whose fragment is renumbered to 6. After re-verify, it gets pushed, gets a PR, and is re-merged into the preview.
+  - Then merge #37 and #38 into the preview.
 
 ### H-7 · War-game demo mode (epic #36): PAUSED, the owner decides the next step · [OWNER]
 - **Status 2026-12-03:** the planning sub-agent was stopped by the model provider's safeguards (usage-policy flag `general_harms`). No plan or code exists. Do not resume this epic without the owner's direction.
