@@ -269,6 +269,22 @@ test('data credits go through the renderer to the attribution list', async () =>
   assert.equal(registerDynamicCredit({}, { key: 'none', html: 'x' }), false);
 });
 
+test('a credit whose layer is not in the catalog is not registered', async () => {
+  const { registerDataCredits, UNREGISTERED_CREDIT_KEYS } =
+    await import('./dataCredits.js');
+  assert.ok(UNREGISTERED_CREDIT_KEYS.includes('radio-browser'));
+  const shown = [];
+  const viewer = bindFakeCesiumCredits({
+    creditDisplay: {
+      addStaticCredit: (c) => c.html.includes('CesiumJS') || shown.push(c),
+      removeStaticCredit() {},
+    },
+  });
+  registerDataCredits(viewer);
+  assert.ok(shown.length > 10);
+  assert.ok(shown.every((credit) => !/Radio Browser/i.test(credit.html)));
+});
+
 test('the News layer credits its built-in sources', () => {
   const credit = (key) => DATA_CREDITS.find((entry) => entry.key === key);
   // GDELT's terms ask for a citation and a link.

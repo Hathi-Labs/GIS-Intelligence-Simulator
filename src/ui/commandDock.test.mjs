@@ -908,7 +908,7 @@ test('a plan step that fails stops the plan and shows the error', async (t) => {
   assert.ok($('#gev-omnibar [role="alert"]').textContent.trim());
 });
 
-test('radio off in a plan flies there first and turns the radio off', async (t) => {
+test('radio off in a plan offers no radio step while Radio is not in the catalog', async (t) => {
   const { type, key, pinia } = omnibarFixture(t);
   const calls = [];
   useOmnibarStore(pinia).connectRunner(async (name, args) => {
@@ -916,13 +916,13 @@ test('radio off in a plan flies there first and turns the radio off', async (t) 
     return { ok: true };
   });
   await type('tokyo and turn off the radio');
-  assert.equal(omnibarRows()[0], 'plan: Tokyo · Radio off');
+  assert.ok(
+    omnibarRows().every((row) => !/^plan:|radio off/i.test(row)),
+    omnibarRows().join('|'),
+  );
   await key('Enter');
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.deepEqual(calls, [
-    ['fly_to_location', { query: 'tokyo', waitForArrival: true }],
-    ['control_radio', { action: 'disable' }],
-  ]);
+  assert.ok(calls.every(([name]) => name !== 'control_radio'));
 });
 
 test('the field states what it controls and the mic its state', async (t) => {
@@ -1349,12 +1349,11 @@ test('the radio and sharing are never Enter defaults unless named in full', asyn
   assert.deepEqual(calls, []);
 });
 
-test('the radio command runs on its full name', async (t) => {
+test('no radio command runs, even on its full name, while Radio is not in the catalog', async (t) => {
   const { enter, calls } = recordingOmnibar(t);
   await enter('radio');
-  assert.deepEqual(calls, []);
   await enter('Enable Radio');
-  assert.deepEqual(calls, [['control_radio', { action: 'enable' }]]);
+  assert.ok(calls.every(([name]) => name !== 'control_radio'));
 });
 
 test('"go to" takes the rest of its clause as the place, keywords and all', async (t) => {
@@ -1382,12 +1381,10 @@ test('"go to" takes the rest of its clause as the place, keywords and all', asyn
   assert.deepEqual(switched, [['flights', true]]);
 });
 
-test('a radio verb must apply to the radio', async (t) => {
+test('a radio verb runs no radio command while Radio is not in the catalog', async (t) => {
   const { enter, calls } = recordingOmnibar(t);
   await enter('play radio in Kill Devil Hills');
-  assert.deepEqual(calls, [
-    ['control_radio', { action: 'enable', locationQuery: 'kill devil hills' }],
-  ]);
+  assert.ok(calls.every(([name]) => name !== 'control_radio'));
 });
 
 test('Ask GEV is no default for a word or two, and CJK names are places from two characters', async (t) => {
