@@ -34,28 +34,45 @@ export const MILITARY_DETECTION_PRESET = Object.freeze({
   densityPct: 75,
 });
 
-/** Baseline post-processing settings applied on first load (before share-link restore). */
+/**
+ * The frozen share-link baseline: what a compact link's omitted fields mean
+ * (format v1, see SHARE_VIEW_STYLE_DEFAULTS in src/share/viewCodec.js). It is
+ * NOT what a fresh browser opens with; that is FIRST_LOAD_DEFAULTS below. Never
+ * edit a value here to change the first-load look, or every old link that
+ * leaves the field out would change meaning.
+ */
 export const GLOBAL_POST_DEFAULTS = {
   bloom: { enabled: false, intensity: BLOOM_INTENSITY_DEFAULT },
   sharpen: { enabled: true, intensity: 49 },
   hudVariant: 'tactical',
   hudVisible: true,
-  // Detection is on for every style on a first run, Normal included. It is the
-  // same preset object the military styles and Contacts already apply, so there
-  // is one tactical look, not several that can drift.
-  //
-  // This is a first-LOAD baseline, not an override: `_applyGlobalPostDefaults`
-  // runs before any share-link restore, so a link's `dm`/`dd` still lands on top
-  // of it. It also deliberately leaves `_detectionUserOverridden` alone — the
-  // flag means the OPERATOR hand-edited detection, and a factory default is not
-  // that. Turning detection off by hand therefore still sets the flag and still
-  // suppresses the military-style auto-enable for the rest of the session.
   detectionMode: MILITARY_DETECTION_PRESET.mode.toUpperCase(),
   detectionDensity: MILITARY_DETECTION_PRESET.densityPct,
   detectionAllocation: 'ELASTIC',
   detectionFadePct: 7,
   detectionOutsideOpacityPct: 1,
   celestialRing: false,
+};
+
+/**
+ * Baseline post-processing settings applied on first load (before share-link
+ * restore): a plain globe. The tactical HUD, the scope mask (src/scopeMask.js)
+ * and Dense detection are all off until the operator turns them on; the HUD
+ * layout opens as Minimal, so the H key does not bring up the classification
+ * banner either.
+ *
+ * This is a first-LOAD baseline, not an override: `_applyGlobalPostDefaults`
+ * runs before any share-link restore, so a link's own fields still land on top
+ * of it. It deliberately leaves `_detectionUserOverridden` alone: the flag
+ * means the OPERATOR hand-edited detection, and a factory default is not that.
+ * The detection tuning (fade, outside opacity, allocation) is kept at the
+ * share baseline's values, so switching detection on later looks as before.
+ */
+export const FIRST_LOAD_DEFAULTS = {
+  ...GLOBAL_POST_DEFAULTS,
+  hudVariant: 'minimal',
+  hudVisible: false,
+  detectionMode: 'OFF',
 };
 
 // Tactical style defaults applied when users select military style presets.

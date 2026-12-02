@@ -148,14 +148,14 @@ export class DisplayBindings {
       },
       setModelsMode: (mode) => this._setModels3dMode(mode),
       // Back to the out-of-the-box look: Normal style, the global post
-      // defaults (bloom, sharpen, HUD, labels, celestial), scope on at full
+      // defaults (bloom, sharpen, HUD, labels, celestial), scope off at full
       // feather and opacity, 3D aircraft on in Proximity.
       resetVisual: visual(() => {
         this.setStyle('normal');
         // The HUD layout and the Sonar style stay as the viewer set them.
         this._applyGlobalPostDefaults({ keepHudVariant: true });
         this._setDetectionAllocation('ELASTIC');
-        this._setScope({ enabled: true, featherPct: 100, opacityPct: 100 });
+        this._setScope({ enabled: false, featherPct: 100, opacityPct: 100 });
         this._setModels3dEnabled(true);
         this._setModels3dMode('proximity');
         this._syncModels3dModeRow();

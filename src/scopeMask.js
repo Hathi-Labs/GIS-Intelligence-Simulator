@@ -73,7 +73,9 @@ const SCOPE_TERMINUS_SAMPLE_MS = 120;
 let _canvas = null;
 let _container = null;
 let _viewer = null;
-let _enabled = true;
+/** The mask starts off: a first load is a plain globe (see FIRST_LOAD_DEFAULTS). */
+const SCOPE_ENABLED_DEFAULT = false;
+let _enabled = SCOPE_ENABLED_DEFAULT;
 let _featherRatio = SCOPE_FEATHER_RATIO_DEFAULT;
 /**
  * How strongly the whole mask shows, from the Display panel's Opacity slider:
@@ -604,7 +606,7 @@ export function _resetScopeMaskForTest() {
   _canvas = null;
   _container = null;
   _viewer = null;
-  _enabled = true;
+  _enabled = SCOPE_ENABLED_DEFAULT;
   _featherRatio = SCOPE_FEATHER_RATIO_DEFAULT;
   _maskOpacity = 1;
   _terminusAlpha = SCOPE_OUTSIDE_ALPHA;

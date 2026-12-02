@@ -14,7 +14,7 @@ import {
 import {
   VisualEffects,
   STYLES,
-  GLOBAL_POST_DEFAULTS,
+  FIRST_LOAD_DEFAULTS,
   STYLE_PRESET_DEFAULTS,
   MILITARY_DETECTION_PRESET,
 } from './effects.js';
@@ -884,7 +884,7 @@ export class VisualSettings {
    *   current HUD layout (Visual's reset).
    */
   _applyGlobalPostDefaults({ keepHudVariant = false } = {}) {
-    const defaults = GLOBAL_POST_DEFAULTS;
+    const defaults = FIRST_LOAD_DEFAULTS;
     if (typeof defaults.bloom?.intensity === 'number') {
       this._setBloomIntensity(clampBloomIntensity(defaults.bloom.intensity), {
         syncShare: false,
