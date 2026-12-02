@@ -12,7 +12,7 @@ test('the standalone page leaves the Welcome card out of both view mounts', () =
     /mountApplicationViews\(document, \{ omit: STANDALONE_OMITTED_VIEWS \}\)/,
   );
   assert.match(source, /'welcome'/);
-  assert.match(source, /get\('welcome'\) === '1'/);
+  assert.match(source, /welcome=1/);
   assert.match(source, /omitViews: STANDALONE_OMITTED_VIEWS/);
 });
 

@@ -17,7 +17,7 @@ import { createGoogleTokenSource } from '../maps/googleTokens.js';
  * replay it keep running; a bare address shows no card.
  */
 const STANDALONE_OMITTED_VIEWS = Object.freeze(
-  new URLSearchParams(globalThis.location?.search ?? '').get('welcome') === '1'
+  /[?&]welcome=1(?:&|$)/.test(globalThis.location?.search ?? '')
     ? []
     : ['welcome'],
 );
