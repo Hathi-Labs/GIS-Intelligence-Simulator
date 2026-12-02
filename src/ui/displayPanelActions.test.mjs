@@ -134,14 +134,15 @@ test('the Draw controls call the draw tool and show what it publishes', async (t
 test('style, allocation and model choices keep their ids and data attributes', async (t) => {
   const store = mount(t);
   const { calls } = recorder(store);
-  document
-    .querySelector('#pp-toggles .visual-presets [data-style="thermal"]')
-    .click();
+  // No look can be picked: the presets section holds the map source only.
+  assert.equal(
+    document.querySelector('#pp-toggles .visual-presets [data-style]'),
+    null,
+  );
   $('detection-allocation-weighted').click();
   $('models3d-mode-all').click();
   $('models3d-mode-proximity').click();
   assert.deepEqual(calls, [
-    ['setStyle', 'thermal'],
     ['setAllocation', 'WEIGHTED'],
     ['setModelsMode', 'all'],
     ['setModelsMode', 'proximity'],
@@ -250,31 +251,14 @@ test('the Visual panel’s scope opacity, reset and presets call their actions',
   input($('scope-opacity-slider'), 60);
   document.querySelector('#pp-toggles .pp-reset-btn').click();
   const presets = document.querySelector('#pp-toggles .visual-presets');
-  presets.querySelector('[data-style="noir"]').click();
   const chips = presets.querySelectorAll('.visual-presets__chip');
   chips[0].click();
   chips[1].click();
   assert.deepEqual(calls, [
     ['setScopeOpacity', 60],
     ['resetVisual'],
-    ['setStyle', 'noir'],
   ]);
   assert.deepEqual(selected, ['osm'], 'an unavailable source is not selected');
-  // The presets follow the published style.
-  assert.equal(
-    presets.querySelector('[data-style="normal"]').getAttribute('aria-pressed'),
-    'true',
-  );
-  store.publishStyle({ name: 'noir', label: 'NOIR' });
-  await nextTick();
-  assert.equal(
-    presets.querySelector('[data-style="noir"]').getAttribute('aria-pressed'),
-    'true',
-  );
-  assert.equal(
-    presets.querySelector('[data-style="normal"]').getAttribute('aria-pressed'),
-    'false',
-  );
 });
 
 test('DisplayBindings sets the scope opacity and resets Visual to its defaults', (t) => {
@@ -319,7 +303,7 @@ test('DisplayBindings sets the scope opacity and resets Visual to its defaults',
     ['style', 'normal', undefined],
     ['postDefaults', { keepHudVariant: true }],
     ['allocation', 'ELASTIC'],
-    ['scope', { enabled: true, featherPct: 100, opacityPct: 100 }],
+    ['scope', { enabled: false, featherPct: 100, opacityPct: 100 }],
     ['models3d', true],
     ['models3dMode', 'proximity'],
     ['models3dRow'],

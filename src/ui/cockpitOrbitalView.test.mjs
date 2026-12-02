@@ -456,7 +456,7 @@ test('entering takes the camera and shows only the orbital HUD', async (t) => {
     assert.equal($(selector), null, `${selector} is hidden in orbit`);
   assert.equal($('#cockpit-route').hidden, true, 'no flight plan in orbit');
   assert.equal(store.presence.context, false, 'no Contact card in orbit');
-  assert.ok($('#cockpit-vision-current'), 'vision styles stay');
+  assert.equal($('#cockpit-vision-current'), null, 'no vision selector');
   assert.ok($('#cockpit-reset-globe'), 'reset stays');
   const exit = $('#map-view-switch');
   assert.equal(exit.hidden, false);

@@ -107,13 +107,7 @@ test('before the controller presents, the HUD shows the state it starts in', (t)
   assert.equal($('#cockpit-route-direction').hidden, true);
   assert.equal(text('#cockpit-route-direction-label'), 'DEST ---°');
   assert.equal($('#cockpit-hud').hasAttribute('data-layer'), false);
-  const vision = $('#cockpit-vision-current');
-  assert.equal(vision.dataset.cockpitVision, 'optical');
-  assert.equal(text('#cockpit-vision-current-label'), 'NORMAL');
-  assert.equal(
-    vision.getAttribute('aria-label'),
-    'Current cockpit vision style: Normal. Activate for next style.',
-  );
+  assert.equal($('#cockpit-vision-current'), null, 'no vision selector');
 });
 
 test('a HUD update renders every readout', async (t) => {
@@ -383,22 +377,15 @@ test('an unchanged route publishes nothing new; the instruments publish every up
   assert.equal(published.route, 2);
 });
 
-test('the vision selector shows the mode the controller sets', async (t) => {
+test('the controller still tracks its vision mode, with no selector shown', async (t) => {
   const { $, text, owner } = fixture(t);
   const changes = [];
   owner.onVisionChange = (...args) => changes.push(args);
   owner.active = true;
   setVisionMode.call(owner, 'thermal', { revealParameters: true });
   await nextTick();
-  const vision = $('#cockpit-vision-current');
   assert.equal(owner.visionMode, 'thermal');
-  assert.equal(vision.dataset.cockpitVision, 'thermal');
-  assert.equal(text('#cockpit-vision-current-label'), 'FLIR');
-  assert.equal(
-    vision.getAttribute('aria-label'),
-    'Current cockpit vision style: Thermal. Activate for next style.',
-  );
-  assert.equal(vision.title, 'Current style: Thermal — click for next');
+  assert.equal($('#cockpit-vision-current'), null, 'no vision selector');
   assert.deepEqual(changes, [['thermal', true, { revealParameters: true }]]);
 });
 
@@ -416,8 +403,4 @@ test('the HUD reads in the UI language', async (t) => {
     'cockpit-roll-token is-separator',
   );
   assert.match(text('#cockpit-position'), /с\. ш\./);
-  assert.match(
-    $('#cockpit-vision-current').getAttribute('aria-label'),
-    /^Текущий/,
-  );
 });
