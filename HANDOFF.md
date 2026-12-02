@@ -53,14 +53,6 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 
 <!-- Add entries below, newest last. Delete an entry when its Check passes. -->
 
-### H-3 · Finish the demo UI cut: slices A (#37, no Welcome card) and B (#38, no Radio layer) to open PRs · [AGENT]
-- **Task:** Hathi Labs #34 `mt-e8811e35`, which holds the inventory. Slices C+D are PR 5 (#35, verified).
-  - #37 `mt-f2e0aa39`: in build in `../wt-GIS-Intelligence-Simulator-mt-f2e0aa39-welcome-off` (dev :4181).
-  - #38 `mt-f02f9a3d`: in build in `../wt-GIS-Intelligence-Simulator-mt-f02f9a3d-radio-off` (dev :4182).
-  - Stories stays (owner, 2026-12-03).
-- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-f2e0aa39 OR mt-f02f9a3d" --json number -q length` → less than `2` means still pending
-- **Added:** 2026-12-02 by the Claude session that built #31
-
 ### H-4 · Add the Gemini settings to `.env.example` (#31 branch) and to `.env` · [OWNER]
 - **Task:** Hathi Labs #31. Plan-guard blocks agents from writing `.env*` files.
 - **Lines:** under `GEMINI_LIVE_MODEL` in `.env.example`, add `# VITE_AI_PROVIDER=gemini` and `# GEMINI_HUD_SUMMARY_MODEL=gemini-3.5-flash-lite`, each with a one-line comment. The meanings are in `docs/CURRENT-STATE.md` on the branch. In your own `.env`, add `VITE_AI_PROVIDER=gemini`.
@@ -75,15 +67,6 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists any of 2-7 means pending
 - **Added:** 2026-12-03 by the overnight coordinator session
 
-### H-6 · Build #13 (product-name strings and prompts), then a local preview merging #31, #11, #12 and #13 · [AGENT]
-- **Task:** Hathi Labs #13 `mt-b0ea88df`. The preview is a local branch only (no PR), so the owner sees everything in one place in the morning.
-- **Check:** `git branch --list 'preview/*'` → empty means still pending
-- **Added:** 2026-12-03 by the overnight coordinator session
-- **Progress (2026-12-03 02:10 IST):**
-  - The preview branch `preview/overnight-2026-12-03` lives in the #31 worktree (`../GIS-Intelligence-Simulator.worktrees/mt-021f77b7-google-models`) and is served on :4180. It merges #31, #11, #12, #13 (before its repair) and #35.
-  - #13 is in a repair round on `mt-b0ea88df-strings`, whose fragment is renumbered to 6. After re-verify, it gets pushed, gets a PR, and is re-merged into the preview.
-  - Then merge #37 and #38 into the preview.
-
 ### H-7 · War-game demo mode (epic #36): PAUSED, the owner decides the next step · [OWNER]
 - **Status 2026-12-03:** the planning sub-agent was stopped by the model provider's safeguards (usage-policy flag `general_harms`). No plan or code exists. Do not resume this epic without the owner's direction.
 - **Task:** Hathi Labs #36 `mt-13cf72ee` (an Epic with its contract). The owner asked 2026-12-03:
@@ -95,4 +78,12 @@ owed. If you are not sure it matters, add it. One line costs nothing.
   - everything labelled simulated.
 - **Facts:** keyless terrain renders over Poonch (screenshot `scratchpad/terrain-4175.png` of session eb880c01). A Plan agent's placement and slice plan is due. Scenario names are an open owner decision ("Sindhu" read as Sindoor); the data is notional only.
 - **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-13cf72ee" --json number -q length` → `0` means still pending
+- **Added:** 2026-12-03 by the overnight coordinator session
+
+### H-9 · Decide how #38 (no Radio layer) lands: it breaks the Cockpit Display button · [OWNER]
+- **Task:** Hathi Labs #38 `mt-f02f9a3d`. The question is on the task, with three options; the recommended one is one more round that moves the Display disclosure into `src/ui/cockpitCoordinator.js`.
+  - The branch `mt-f02f9a3d-radio-off` is pushed and has no PR. Worktree: `../wt-GIS-Intelligence-Simulator-mt-f02f9a3d-radio-off`, dev :4182.
+  - After the decision: verify, open PR 8, then merge it into the local preview `preview/overnight-2026-12-03`. The preview lives in `../GIS-Intelligence-Simulator.worktrees/mt-021f77b7-google-models`, served on :4180, and already holds PRs 2-7.
+  - Expect a third voice tool-contract hash re-pin and an "Audio" catalog prune in that merge.
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-f02f9a3d" --json number -q length` → `0` means still pending
 - **Added:** 2026-12-03 by the overnight coordinator session
