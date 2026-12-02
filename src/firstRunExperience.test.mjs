@@ -1026,7 +1026,7 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
       .createHash('sha256')
       .update(JSON.stringify(GEV_REALTIME_TOOLS))
       .digest('hex'),
-    '51161f914c6873a9253ff708a0bd382379e831c80ed41e9cbd0afe07cc426c95',
+    'feabec509b83abc2bb395c826f5ffa0a19eaf1edbe3f947b570be7d7c864b017',
     'the production voice tool contract changed',
   );
   const legacyTools = structuredClone(GEV_REALTIME_TOOLS).filter(
@@ -1058,19 +1058,21 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
     'rotate_globe',
     'stop',
   ]);
-  // Snow is retired from set_visual_style; restore it to keep the legacy pin.
+  // Every look but Normal is retired from set_visual_style; restore them, in
+  // their original order, to keep the legacy pin.
   const visualStyle = legacyTools.find(
     (tool) => tool.name === 'set_visual_style',
   ).parameters.properties.style;
-  assert.deepEqual(visualStyle.enum, [
+  assert.deepEqual(visualStyle.enum, ['normal']);
+  visualStyle.enum = [
     'normal',
     'retro',
     'surveillance',
     'thermal',
     'anime',
     'noir',
-  ]);
-  visualStyle.enum = [...visualStyle.enum, 'snow'];
+    'snow',
+  ];
   // Tilt to an angle adds pitchDeg and rewords direction; restore
   // the legacy camera fields to keep the pin.
   const cameraTool = legacyTools.find((tool) => tool.name === 'move_camera');

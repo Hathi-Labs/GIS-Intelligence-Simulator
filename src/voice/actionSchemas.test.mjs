@@ -49,7 +49,7 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // The Utilities panel (Directions, Draw, Import) adds one panel target.
     // Panel adds named voice targets and timeout; shared Panel/Cockpit guidance
     // is consolidated without changing either feature's arguments.
-    // Snow leaves the set_visual_style enum.
+    // Snow leaves the set_visual_style enum, then every look but Normal.
     // The Operator HUD layout leaves set_hud's layout enum.
     // The layer alias hint leaves out aliases the layer id already spells.
     // Voice geometry adds resolve_area, find_imagery, osm_query, the analyst
@@ -92,7 +92,7 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // resolve_area's AREA_TIMEOUT describe what they do.
     // control_cockpit's aircraft says analyst_query can find one to name,
     // and that in Cockpit it switches the ride.
-    '7672f137458ee060b6f681bafa8c9a8c276e52f00ff905072c930e446c1b508f',
+    'adb21fc2ddccd60affda4a3b31f85c7e5d75b48533152b77c0806efd16cea485',
   );
 });
 
@@ -282,18 +282,20 @@ test('all legacy action arguments are byte-identical after removing the delibera
   const hud = property('set_hud').layout;
   assert.deepEqual(hud.enum, ['tactical', 'minimal']);
   hud.enum = ['tactical', 'operator', 'minimal'];
-  // Snow is retired from set_visual_style; restore it to keep the legacy pin.
+  // Every look but Normal is retired from set_visual_style; restore them, in
+  // their original order, to keep the legacy pin.
   const visualStyle = legacy.find((tool) => tool.name === 'set_visual_style')
     .parameters.properties.style;
-  assert.deepEqual(visualStyle.enum, [
+  assert.deepEqual(visualStyle.enum, ['normal']);
+  visualStyle.enum = [
     'normal',
     'retro',
     'surveillance',
     'thermal',
     'anime',
     'noir',
-  ]);
-  visualStyle.enum = [...visualStyle.enum, 'snow'];
+    'snow',
+  ];
   // Contacts is retired from set_context_mode; restore it for the legacy pin.
   const contextMode = legacy.find((tool) => tool.name === 'set_context_mode')
     .parameters.properties.mode;
