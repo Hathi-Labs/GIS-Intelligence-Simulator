@@ -11,6 +11,7 @@ import RailPanel from '../rail/RailPanel.vue';
 import { vClassToggle } from '../rail/classToggle.js';
 import { useBhoteKoshiPanelStore } from '../stores/bhoteKoshiPanel.js';
 import { usePanelChromeStore } from '../stores/panelChrome.js';
+import { useRadioStore } from '../stores/radio.js';
 import { sayWords, useEntityCardStore } from '../stores/entityCard.js';
 import { useSceneStore } from '../stores/scenes.js';
 import { usePinnedStore } from '../stores/pinned.js';
@@ -524,6 +525,8 @@ watch(
     if (collapsed && docked.value) setDocked(false);
   },
 );
+// False when the application has no Radio layer: the controls are not drawn.
+const radioStore = useRadioStore();
 const radioFoldHome = ref(null);
 
 // The camera tools move into the Camera settings slot when it mounts and
@@ -915,7 +918,7 @@ watch(contextOpen, (open) => open || pinned.releaseNotice());
   </div>
   <!-- Radio's own controls are always in the page (RadioControls reads their
        elements once); they move under the station list while it shows. -->
-  <div ref="radioFoldHome" class="radio-fold-home" hidden>
+  <div v-if="radioStore.available" ref="radioFoldHome" class="radio-fold-home" hidden>
     <Teleport :to="(radioListShown && radioStations?.foldSlot) || radioFoldHome || '.radio-fold-home'" :disabled="!radioFoldHome">
       <RadioFold />
     </Teleport>

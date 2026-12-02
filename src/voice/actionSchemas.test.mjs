@@ -92,8 +92,8 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // resolve_area's AREA_TIMEOUT describe what they do.
     // control_cockpit's aircraft says analyst_query can find one to name,
     // and that in Cockpit it switches the ride.
-    // Re-pinned: control_radio and the radio-panel id left the tool contract (Radio withdrawn, #8).
-    '92c08891964cee6cb5bab0cb050b95c526aa5dfe05b3fe7f321f3924fefbd0c0',
+    // Re-pinned: control_radio and the radio-panel id left the tool contract (Radio withdrawn, #8); set_panel_open no longer says radio opens Context (#38).
+    'e5c13d1ce4e755b8f80bab634fe710ac38d90d4de089237c0857bb384a11de0f',
   );
 });
 

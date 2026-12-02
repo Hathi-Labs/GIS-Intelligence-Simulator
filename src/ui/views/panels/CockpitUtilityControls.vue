@@ -20,7 +20,7 @@ import UiIcon from '../../kit/UiIcon.vue';
 // the Cockpit display portal publishes them.
 const store = useRadioStore();
 const { act } = store;
-const { view: radio, utility } = storeToRefs(store);
+const { view: radio, utility, available } = storeToRefs(store);
 const open = computed(() => utility.value ?? { display: false, radio: false });
 const cockpit = computed(() => radio.value?.cockpit ?? null);
 // The Cockpit's layout pass measures which controls fit; until it runs, the
@@ -50,7 +50,7 @@ const radioLabel = computed(() =>
 </script>
 
 <template>
-  <aside id="cockpit-utility-controls" class="cockpit-utility-controls" v-class-toggle="{ 'layout-primary-only': !!layout?.primaryOnly }" :aria-label="t('Cockpit display and Radio controls')">
+  <aside id="cockpit-utility-controls" class="cockpit-utility-controls" v-class-toggle="{ 'layout-primary-only': !!layout?.primaryOnly }" :aria-label="available ? t('Cockpit display and Radio controls') : t('Cockpit display options')">
     <div class="cockpit-utility-control ui-scroll" v-class-toggle="{ 'is-expanded': open.display }" :aria-hidden="ariaHidden(open.display)">
       <div class="cockpit-utility-launcher" data-cockpit-launcher="display">
         <span>{{ t('DISPLAY') }}</span>
@@ -65,7 +65,7 @@ const radioLabel = computed(() =>
         <div class="cockpit-display-slot" data-cockpit-display-slot="models3d"></div>
       </div>
     </div>
-    <div class="cockpit-utility-control ui-scroll" v-class-toggle="{ 'is-expanded': open.radio }" :aria-hidden="ariaHidden(open.radio)">
+    <div v-if="available" class="cockpit-utility-control ui-scroll" v-class-toggle="{ 'is-expanded': open.radio }" :aria-hidden="ariaHidden(open.radio)">
       <div class="cockpit-utility-launcher" data-cockpit-launcher="radio">
         <span>{{ t('RADIO') }}</span>
         <span class="cockpit-utility-divider" aria-hidden="true"></span>
@@ -87,14 +87,14 @@ const radioLabel = computed(() =>
         </label>
       </div>
     </div>
-    <div class="cockpit-utility-rail" :class="{ 'is-open': open.display || open.radio }">
+    <div class="cockpit-utility-rail" :class="{ 'is-open': open.display || (available && open.radio) }">
       <span class="cockpit-utility-rail__labels" aria-hidden="true">
         <span>{{ t('DISPLAY') }}</span>
-        <span>{{ t('RADIO') }}</span>
+        <span v-if="available">{{ t('RADIO') }}</span>
       </span>
       <span class="cockpit-utility-rail__icons">
         <UiButton class="cockpit-utility-rail__item" data-cockpit-rail-item="display" :class="{ 'is-on': open.display }" :aria-expanded="String(open.display)" aria-controls="cockpit-display-panel" :aria-label="displayLabel" :title="displayLabel" @click="act('toggleCockpitUtility', 'display')"><UiIcon name="tune" :size="null" /></UiButton>
-        <UiButton class="cockpit-utility-rail__item" data-cockpit-rail-item="radio" :class="{ 'is-on': open.radio }" :aria-expanded="String(open.radio)" aria-controls="cockpit-radio-panel" :aria-label="radioLabel" :title="radioLabel" @click="act('toggleCockpitUtility', 'radio')"><UiIcon name="radio" :size="null" /></UiButton>
+        <UiButton v-if="available" class="cockpit-utility-rail__item" data-cockpit-rail-item="radio" :class="{ 'is-on': open.radio }" :aria-expanded="String(open.radio)" aria-controls="cockpit-radio-panel" :aria-label="radioLabel" :title="radioLabel" @click="act('toggleCockpitUtility', 'radio')"><UiIcon name="radio" :size="null" /></UiButton>
       </span>
     </div>
   </aside>

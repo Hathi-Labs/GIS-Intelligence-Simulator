@@ -464,3 +464,27 @@ test('collapsing an open panel hands focus to the rail when its toggle is hidden
   assert.equal($('cockpit-radio-panel').hidden, true);
   assert.equal(document.activeElement, railItem);
 });
+
+test('without a Radio layer the Cockpit draws no Radio launcher, controls or rail item', async (t) => {
+  document.body.replaceChildren();
+  const host = document.body.appendChild(document.createElement('div'));
+  const pinia = createPinia();
+  useRadioStore(pinia).setAvailable(false);
+  const app = createApp(CockpitUtilityControls).use(pinia);
+  app.mount(host);
+  t.after(() => app.unmount());
+  await nextTick();
+  assert.equal(host.querySelector('#cockpit-radio-toggle-btn'), null);
+  assert.equal(host.querySelector('#cockpit-radio-panel'), null);
+  assert.equal(host.querySelector('#cockpit-radio-enable-btn'), null);
+  assert.equal(host.querySelector('#cockpit-radio-volume'), null);
+  assert.equal(host.querySelector('[data-cockpit-rail-item="radio"]'), null);
+  assert.equal(host.querySelector('[data-cockpit-launcher="radio"]'), null);
+  assert.equal(host.querySelectorAll('.cockpit-utility-control').length, 1);
+  assert.equal(host.querySelectorAll('.cockpit-utility-rail__item').length, 1);
+  assert.doesNotMatch(host.textContent, /radio/i);
+  assert.doesNotMatch(
+    host.querySelector('aside').getAttribute('aria-label'),
+    /radio/i,
+  );
+});

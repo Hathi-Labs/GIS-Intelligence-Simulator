@@ -1026,8 +1026,8 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
       .createHash('sha256')
       .update(JSON.stringify(GEV_REALTIME_TOOLS))
       .digest('hex'),
-    // Re-pinned: control_radio left the voice tool payload (Radio withdrawn, #8).
-    '200294fced2e572b1f7027bd97c3ce69448a6dbd8ff07ce88a0dd9bf22c11dcf',
+    // Re-pinned: control_radio left the voice tool payload (Radio withdrawn, #8); set_panel_open lost its radio words (#38).
+    '7baea272e07d6f90adabecb79bfe26c3c233d6bf8da571ab25965b0a5488ef6f',
     'the production voice tool contract changed',
   );
   const legacyTools = structuredClone(GEV_REALTIME_TOOLS).filter(

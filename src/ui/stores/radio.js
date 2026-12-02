@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { markRaw, shallowRef } from 'vue';
+import { markRaw, ref, shallowRef } from 'vue';
 import { createOwners } from './owners.js';
 
 /**
@@ -11,6 +11,17 @@ import { createOwners } from './owners.js';
  * beside it, and the card's controls reach it through act().
  */
 export const useRadioStore = defineStore('gev-radio', () => {
+  /**
+   * Whether the application has a Radio layer. The shell sets it false when
+   * Radio is not in the catalog, and the Radio controls are then not drawn.
+   */
+  const available = ref(true);
+
+  /** @param {boolean} value */
+  function setAvailable(value) {
+    available.value = Boolean(value);
+  }
+
   /** The presented panel; null until the controls first render. */
   const view = shallowRef(null);
 
@@ -47,6 +58,8 @@ export const useRadioStore = defineStore('gev-radio', () => {
   const { connect, detach, act } = createOwners();
 
   return {
+    available,
+    setAvailable,
     view,
     publish,
     sdr,

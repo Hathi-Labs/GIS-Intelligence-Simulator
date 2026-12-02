@@ -67,6 +67,7 @@ import { switchLocale } from '../i18n/page.js';
 import { PanelNavigation } from './panelNavigation.js';
 import { applicationPinia, createUiRuntime } from './vueRuntime.js';
 import { useLiveStore } from './stores/live.js';
+import { useRadioStore } from './stores/radio.js';
 import { useStationStore } from './stores/station.js';
 import { useSpaceMissionsStore } from './stores/spaceMissions.js';
 import { SpaceMissionsControls } from './spaceMissionsControls.js';
@@ -1121,6 +1122,7 @@ export class StyleManager extends ShellFacade {
     this._radioControls?.destroy();
     // Radio is not in this catalog, so there is nothing for its controls to drive.
     this._radioControls = null;
+    useRadioStore(applicationPinia()).setAvailable(Boolean(radioLayer));
     if (radioLayer)
       this._radioControls = new RadioControls({
         elements: {
