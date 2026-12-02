@@ -254,10 +254,7 @@ test('the Visual panel’s scope opacity, reset and presets call their actions',
   const chips = presets.querySelectorAll('.visual-presets__chip');
   chips[0].click();
   chips[1].click();
-  assert.deepEqual(calls, [
-    ['setScopeOpacity', 60],
-    ['resetVisual'],
-  ]);
+  assert.deepEqual(calls, [['setScopeOpacity', 60], ['resetVisual']]);
   assert.deepEqual(selected, ['osm'], 'an unavailable source is not selected');
 });
 

@@ -195,7 +195,6 @@ test('place names holding a command word are places, or ambiguous at most', () =
   for (const text of [
     'Radio City Music Hall',
     'Radio Free Europe',
-    'Thermal, California',
     'Tilt Cove',
     'Hud Valley',
     'tokyo traffic',

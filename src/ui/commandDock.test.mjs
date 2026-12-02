@@ -1726,10 +1726,10 @@ async function enterOutcome(t, text, { hover = false } = {}) {
       name === 'fly_to_location'
         ? `fly(${args.query})`
         : name === 'control_radio'
-            ? `radio(${args.action}${args.locationQuery ? `@${args.locationQuery}` : ''})`
-            : name === 'track_entity'
-              ? `follow(${args.query})`
-              : name,
+          ? `radio(${args.action}${args.locationQuery ? `@${args.locationQuery}` : ''})`
+          : name === 'track_entity'
+            ? `follow(${args.query})`
+            : name,
     ),
     ...m.switched.map(([id, on]) => `layer(${id},${on ? 'on' : 'off'})`),
     ...m.acted.map((act) => `globe(${act})`),

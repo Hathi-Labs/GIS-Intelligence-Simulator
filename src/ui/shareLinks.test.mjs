@@ -551,9 +551,10 @@ test('the share button links to /share/<code>, following the followed entity', (
   const manager = new ShareLinkManager(bindFakeCesiumCamera(fakeViewer()));
   // A fresh session's look, as the app reports it at start-up.
   manager.onToggleChange(false, true, {
-    hudVisible: true,
-    detectionMode: 'DENSE',
+    hudVisible: false,
+    detectionMode: 'OFF',
     detectionDensity: 75,
+    scopeEnabled: false,
   });
   // No entity: a place view at the live camera.
   const place = manager.buildLink({ nowMs: NOW_MS });
@@ -580,7 +581,9 @@ test('the share button links to /share/<code>, following the followed entity', (
     lastKnown: { ...FIX, observedAtMs: Math.floor(NOW_MS / 1000) * 1000 },
   });
   // The followed aircraft's layer is implied; the camera is derived.
-  assert.ok(code.length <= 45, `${code.length} characters`);
+  // A first load is a plain globe (HUD, detection and scope off), which the
+  // frozen share defaults do not describe, so each of those travels in the code.
+  assert.ok(code.length <= 50, `${code.length} characters`);
   assert.equal(href, shareLinkUrl(code, 'https://gev.example/'));
   manager.destroy();
 });
