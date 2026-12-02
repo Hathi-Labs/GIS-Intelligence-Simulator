@@ -11,8 +11,16 @@ import { applyDocumentTranslations, followPageLocale } from '../i18n/page.js';
 import { mountApplicationViews } from '../ui/views/index.js';
 import { createGoogleTokenSource } from '../maps/googleTokens.js';
 
-/** Views the standalone page leaves out: the first-launch Welcome card. */
-const STANDALONE_OMITTED_VIEWS = Object.freeze(['welcome']);
+/**
+ * Views the standalone page leaves out: the first-launch Welcome card. Only an
+ * explicit `?welcome=1` brings it back, so the first-run QA scripts that
+ * replay it keep running; a bare address shows no card.
+ */
+const STANDALONE_OMITTED_VIEWS = Object.freeze(
+  new URLSearchParams(globalThis.location?.search ?? '').get('welcome') === '1'
+    ? []
+    : ['welcome'],
+);
 
 // The existing controls and layer catalog contain page-scoped state.
 let constructed = false;

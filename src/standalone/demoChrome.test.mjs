@@ -6,14 +6,13 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('the standalone page leaves the Welcome card out of both view mounts', () => {
   const source = read('./application.js');
-  assert.match(
-    source,
-    /STANDALONE_OMITTED_VIEWS = Object\.freeze\(\['welcome'\]\)/,
-  );
+  assert.match(source, /STANDALONE_OMITTED_VIEWS = Object\.freeze\(/);
   assert.match(
     source,
     /mountApplicationViews\(document, \{ omit: STANDALONE_OMITTED_VIEWS \}\)/,
   );
+  assert.match(source, /'welcome'/);
+  assert.match(source, /get\('welcome'\) === '1'/);
   assert.match(source, /omitViews: STANDALONE_OMITTED_VIEWS/);
 });
 

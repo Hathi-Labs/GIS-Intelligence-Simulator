@@ -5194,7 +5194,8 @@ browser code; Node configuration stays under `server/`.
 The standalone entry composes scene setup, controls, layer registration and
 tools through the reusable application lifecycle, including map defaults, layer
 order, share restoration, voice setup and the running debug handle.
-The welcome card waits for restoration and the loading-cover transition.
+The welcome card (only where mounted; the standalone page omits it unless
+`?welcome=1`) waits for restoration and the loading-cover transition.
 
 Application scene setup owns request services, terrain/floor caches and
 annotation lookup state. Controls, layers and voice share those owners, and
@@ -5641,8 +5642,9 @@ which embeds the MAP_KEY.
 
 ## First-run mission launcher
 
-> **Not mounted in the standalone app.** The standalone page omits the `welcome`
-> view (`src/standalone/application.js`), so no first-run card shows and
+> **Not mounted in the standalone app unless `?welcome=1`.** The standalone page
+> omits the `welcome` view (`src/standalone/application.js`), so no first-run
+> card shows and
 > `initFirstRunExperience` finds no `#first-run-launcher` and returns. The Authoring
 > panel (`#scene-panel`) is `hidden` (absent from the left rail, element kept for
 > Stories and the director). The module and view below remain for other hosts.
