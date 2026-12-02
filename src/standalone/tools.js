@@ -2,7 +2,9 @@ import { createAssetDirectorySource } from '../director/packs/source.js';
 import { createApplicationTools } from '../app/tools.js';
 import { startStandaloneChrome } from './startupChrome.js';
 import { loadToolCatalog } from './toolCatalog.js';
+import { configuredAiProvider } from './aiProvider.js';
 export function createStandaloneTools(options) {
+  const defaultProvider = configuredAiProvider();
   return createApplicationTools({
     startChrome: startStandaloneChrome,
     sceneDataPacks: {
@@ -19,6 +21,7 @@ export function createStandaloneTools(options) {
     ...options,
     voice: {
       supportedProviders: ['openai', 'gemini'],
+      ...(defaultProvider && { defaultProvider }),
       panel: true,
       toolCatalog: loadToolCatalog,
       ...options?.voice,
