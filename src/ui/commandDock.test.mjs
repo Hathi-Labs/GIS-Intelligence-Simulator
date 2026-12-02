@@ -1328,10 +1328,10 @@ test('the radio and sharing are never Enter defaults unless named in full', asyn
     assert.deepEqual(acted, [], text);
   }
   await type('radio');
-  // Not asked outright: the place row leads, the Radio layer follows.
+  // Not asked outright: the place row leads, a fixture layer named by id follows (the app has no Radio layer).
   assert.deepEqual(omnibarRows().slice(0, 2), [
     'place: Go to Radio',
-    'layer: Radio',
+    'layer: radio',
   ]);
   assert.equal(
     input.getAttribute('aria-activedescendant'),
