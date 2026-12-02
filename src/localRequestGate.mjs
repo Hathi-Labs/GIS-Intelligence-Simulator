@@ -5,7 +5,8 @@
  * keySetupCore.mjs): loopback socket + local Host + exact Origin + JSON
  * Content-Type. The endpoints behind this gate — `/api/realtime/token` (mints
  * an OpenAI Realtime token = spends money), `/api/openai/hud-summary` (OpenAI
- * spend), `/api/google/nearby-places` (Google spend),
+ * spend), `/api/gemini/hud-summary` (Gemini spend), `/api/google/nearby-places`
+ * (Google spend),
  * `/api/realtime/debug-log` (appends to a local JSONL) and the quota-bearing
  * routes SECURITY.md lists with them — were previously ungated, so a hostile
  * web page open in the same browser could reach them cross-site: a `fetch`
