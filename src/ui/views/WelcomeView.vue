@@ -73,7 +73,7 @@ function onPrimary(event) {
   if (step.value < STEPS) go(step.value + 1);
   else if (event.detail <= 1) controls.value?.choose(start.value);
 }
-// GEV Stories opens in place: the card closes as Skip would, then Explore
+// Stories opens in place: the card closes as Skip would, then Explore
 // takes the globe. The Stories announcement stays hidden while Stories loads,
 // so it does not flash up between the card closing and Explore opening; it is
 // still not marked seen. The card is left out where Stories is not offered.

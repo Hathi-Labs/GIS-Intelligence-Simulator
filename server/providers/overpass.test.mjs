@@ -10,8 +10,14 @@ import { Readable } from 'node:stream';
 import createViteConfig from '../standalone/vite.config.js';
 import { isOverpassBoundaryQuery } from './overpass/query.js';
 import { simplifyOverpassPayloadBody } from './overpass/geometry.js';
-import { readOverpassDisk, resolveOverpassPreflight } from './overpass/cache.js';
-import { fetchOverpassPayload, overpassPayloadIsData } from './overpass/transport.js';
+import {
+  readOverpassDisk,
+  resolveOverpassPreflight,
+} from './overpass/cache.js';
+import {
+  fetchOverpassPayload,
+  overpassPayloadIsData,
+} from './overpass/transport.js';
 import { resolveOverpassUpstreamTag } from './overpass/constants.js';
 
 test('preflight checks memory, in-flight, then disk before consuming limiter quota', async () => {
@@ -21,13 +27,21 @@ test('preflight checks memory, in-flight, then disk before consuming limiter quo
   const disk = { id: 'disk', status: 200, cachedAt: 975 };
   let diskReads = 0;
   let limiterCalls = 0;
-  const allowUpstream = () => { limiterCalls += 1; return true; };
+  const allowUpstream = () => {
+    limiterCalls += 1;
+    return true;
+  };
 
   const memoryHit = await resolveOverpassPreflight({
     cacheKey: key,
     memoryCache: new Map([[key, fresh]]),
-    inFlight: new Map([[key, Promise.resolve({ source: 'UPSTREAM', payload: joined })]]),
-    readDisk: async () => { diskReads += 1; return disk; },
+    inFlight: new Map([
+      [key, Promise.resolve({ source: 'UPSTREAM', payload: joined })],
+    ]),
+    readDisk: async () => {
+      diskReads += 1;
+      return disk;
+    },
     allowUpstream,
     now: 1000,
     cacheMs: 200,
@@ -40,8 +54,13 @@ test('preflight checks memory, in-flight, then disk before consuming limiter quo
   const inFlightHit = await resolveOverpassPreflight({
     cacheKey: key,
     memoryCache: new Map([[key, { id: 'stale', status: 200, cachedAt: 0 }]]),
-    inFlight: new Map([[key, Promise.resolve({ source: 'UPSTREAM', payload: joined })]]),
-    readDisk: async () => { diskReads += 1; return disk; },
+    inFlight: new Map([
+      [key, Promise.resolve({ source: 'UPSTREAM', payload: joined })],
+    ]),
+    readDisk: async () => {
+      diskReads += 1;
+      return disk;
+    },
     allowUpstream,
     now: 1000,
     cacheMs: 200,
@@ -49,28 +68,47 @@ test('preflight checks memory, in-flight, then disk before consuming limiter quo
   assert.equal(inFlightHit.source, 'INFLIGHT');
   assert.equal(inFlightHit.payload, joined);
   assert.equal(diskReads, 0, 'in-flight join must short-circuit before disk');
-  assert.equal(limiterCalls, 0, 'in-flight join must not consume limiter quota');
+  assert.equal(
+    limiterCalls,
+    0,
+    'in-flight join must not consume limiter quota',
+  );
 
   const diskMemory = new Map();
   const diskHit = await resolveOverpassPreflight({
     cacheKey: key,
     memoryCache: diskMemory,
     inFlight: new Map(),
-    readDisk: async () => { diskReads += 1; return disk; },
+    readDisk: async () => {
+      diskReads += 1;
+      return disk;
+    },
     allowUpstream,
   });
   assert.equal(diskHit.source, 'DISK');
   assert.equal(diskHit.payload, disk);
   assert.equal(diskReads, 1);
   assert.equal(limiterCalls, 0, 'disk hit must not consume limiter quota');
-  const publishedDisk = await resolveOverpassPreflight({ cacheKey: key, memoryCache: diskMemory, inFlight: new Map(), now: 1000, readDisk: async () => { throw new Error('disk result was not published'); }, allowUpstream });
+  const publishedDisk = await resolveOverpassPreflight({
+    cacheKey: key,
+    memoryCache: diskMemory,
+    inFlight: new Map(),
+    now: 1000,
+    readDisk: async () => {
+      throw new Error('disk result was not published');
+    },
+    allowUpstream,
+  });
   assert.equal(publishedDisk.source, 'HIT');
 
   const upstreamMiss = await resolveOverpassPreflight({
     cacheKey: key,
     memoryCache: new Map(),
     inFlight: new Map(),
-    readDisk: async () => { diskReads += 1; return null; },
+    readDisk: async () => {
+      diskReads += 1;
+      return null;
+    },
     allowUpstream,
   });
   assert.equal(upstreamMiss.source, 'UPSTREAM');
@@ -88,14 +126,20 @@ test('preflight checks memory, in-flight, then disk before consuming limiter quo
 });
 
 test('preflight treats cached refusals as misses without spending extra quota', async () => {
-  for (const invalid of [{ status: 406 }, { status: 200, runtimeError: true }]) {
+  for (const invalid of [
+    { status: 406 },
+    { status: 200, runtimeError: true },
+  ]) {
     let admissions = 0;
     const result = await resolveOverpassPreflight({
       cacheKey: 'refused',
       memoryCache: new Map([['refused', { ...invalid, cachedAt: Date.now() }]]),
       inFlight: new Map(),
       readDisk: async () => ({ ...invalid, cachedAt: Date.now() }),
-      allowUpstream: () => { admissions++; return true; },
+      allowUpstream: () => {
+        admissions++;
+        return true;
+      },
     });
     assert.equal(result.source, 'UPSTREAM');
     assert.equal(admissions, 1);
@@ -123,11 +167,19 @@ const TEST_OPTS = { minBytes: 0, minPoints: 200, toleranceDeg: 0.0004 };
 
 test('simplify: giant way geometry is decimated, endpoints preserved', () => {
   const ring = denseRing(4000);
-  const body = JSON.stringify({ elements: [{ type: 'way', id: 1, geometry: ring }] });
+  const body = JSON.stringify({
+    elements: [{ type: 'way', id: 1, geometry: ring }],
+  });
   const out = JSON.parse(simplifyOverpassPayloadBody(body, TEST_OPTS));
   const g = out.elements[0].geometry;
-  assert.ok(g.length < ring.length * 0.5, `should shed most redundant points, got ${g.length}/${ring.length}`);
-  assert.ok(g.length >= 16, `must keep enough points to stay a ring, got ${g.length}`);
+  assert.ok(
+    g.length < ring.length * 0.5,
+    `should shed most redundant points, got ${g.length}/${ring.length}`,
+  );
+  assert.ok(
+    g.length >= 16,
+    `must keep enough points to stay a ring, got ${g.length}`,
+  );
   assert.deepEqual(g[0], ring[0]);
   assert.deepEqual(g[g.length - 1], ring[ring.length - 1]);
 });
@@ -135,14 +187,16 @@ test('simplify: giant way geometry is decimated, endpoints preserved', () => {
 test('simplify: relation member geometries are decimated too', () => {
   const ring = denseRing(3000);
   const body = JSON.stringify({
-    elements: [{
-      type: 'relation',
-      id: 2,
-      members: [
-        { type: 'way', role: 'outer', geometry: ring },
-        { type: 'node', role: 'admin_centre' }, // no geometry — must survive untouched
-      ],
-    }],
+    elements: [
+      {
+        type: 'relation',
+        id: 2,
+        members: [
+          { type: 'way', role: 'outer', geometry: ring },
+          { type: 'node', role: 'admin_centre' }, // no geometry — must survive untouched
+        ],
+      },
+    ],
   });
   const out = JSON.parse(simplifyOverpassPayloadBody(body, TEST_OPTS));
   assert.ok(out.elements[0].members[0].geometry.length < ring.length * 0.5);
@@ -151,18 +205,24 @@ test('simplify: relation member geometries are decimated too', () => {
 
 test('simplify: small geometries (building footprints) pass through untouched', () => {
   const square = [
-    { lat: 30.27, lon: -97.74 }, { lat: 30.271, lon: -97.74 },
-    { lat: 30.271, lon: -97.741 }, { lat: 30.27, lon: -97.741 },
+    { lat: 30.27, lon: -97.74 },
+    { lat: 30.271, lon: -97.74 },
+    { lat: 30.271, lon: -97.741 },
+    { lat: 30.27, lon: -97.741 },
     { lat: 30.27, lon: -97.74 },
   ];
-  const body = JSON.stringify({ elements: [{ type: 'way', id: 3, geometry: square }] });
+  const body = JSON.stringify({
+    elements: [{ type: 'way', id: 3, geometry: square }],
+  });
   const out = JSON.parse(simplifyOverpassPayloadBody(body, TEST_OPTS));
   assert.deepEqual(out.elements[0].geometry, square);
 });
 
 test('simplify: geometry stays within tolerance of the original shape', () => {
   const ring = denseRing(4000);
-  const body = JSON.stringify({ elements: [{ type: 'way', id: 4, geometry: ring }] });
+  const body = JSON.stringify({
+    elements: [{ type: 'way', id: 4, geometry: ring }],
+  });
   const out = JSON.parse(simplifyOverpassPayloadBody(body, TEST_OPTS));
   const g = out.elements[0].geometry;
   // Douglas-Peucker keeps every dropped vertex within tolerance of the kept
@@ -174,31 +234,54 @@ test('simplify: geometry stays within tolerance of the original shape', () => {
       const d = pointSegDistDeg(p, g[j - 1], g[j]);
       if (d < best) best = d;
     }
-    assert.ok(best <= TEST_OPTS.toleranceDeg * 1.01, `vertex ${i} deviates ${best} deg`);
+    assert.ok(
+      best <= TEST_OPTS.toleranceDeg * 1.01,
+      `vertex ${i} deviates ${best} deg`,
+    );
   }
 });
 
 test('simplify: sub-threshold bodies and non-JSON pass through byte-identical', () => {
-  const tiny = JSON.stringify({ elements: [{ type: 'way', geometry: denseRing(3000) }] });
-  assert.equal(simplifyOverpassPayloadBody(tiny, { ...TEST_OPTS, minBytes: tiny.length + 1 }), tiny);
+  const tiny = JSON.stringify({
+    elements: [{ type: 'way', geometry: denseRing(3000) }],
+  });
+  assert.equal(
+    simplifyOverpassPayloadBody(tiny, {
+      ...TEST_OPTS,
+      minBytes: tiny.length + 1,
+    }),
+    tiny,
+  );
   const junk = 'this is not json {';
   assert.equal(simplifyOverpassPayloadBody(junk, TEST_OPTS), junk);
 });
 
 test('boundary-class queries detected for the long disk TTL', () => {
-  assert.equal(isOverpassBoundaryQuery(
-    '[out:json][timeout:25];is_in(37.5,14.2)->.a;area.a["boundary"="administrative"]["admin_level"];out tags;',
-  ), true);
-  assert.equal(isOverpassBoundaryQuery(
-    '[out:json][timeout:25];area(3600039152)->.x;rel(pivot.x);out geom;',
-  ), true);
+  assert.equal(
+    isOverpassBoundaryQuery(
+      '[out:json][timeout:25];is_in(37.5,14.2)->.a;area.a["boundary"="administrative"]["admin_level"];out tags;',
+    ),
+    true,
+  );
+  assert.equal(
+    isOverpassBoundaryQuery(
+      '[out:json][timeout:25];area(3600039152)->.x;rel(pivot.x);out geom;',
+    ),
+    true,
+  );
   // The enclosing-compound sweep and road fetches keep the default TTL.
-  assert.equal(isOverpassBoundaryQuery(
-    '[out:json][timeout:25];( way(around:1200,30.27,-97.74)["leisure"]["name"]; );out geom;',
-  ), false);
-  assert.equal(isOverpassBoundaryQuery(
-    '[out:json][timeout:12];way["highway"~"motorway|trunk"](30.1,-97.9,30.5,-97.5);out geom;',
-  ), false);
+  assert.equal(
+    isOverpassBoundaryQuery(
+      '[out:json][timeout:25];( way(around:1200,30.27,-97.74)["leisure"]["name"]; );out geom;',
+    ),
+    false,
+  );
+  assert.equal(
+    isOverpassBoundaryQuery(
+      '[out:json][timeout:12];way["highway"~"motorway|trunk"](30.1,-97.9,30.5,-97.5);out geom;',
+    ),
+    false,
+  );
 });
 
 /** Perpendicular distance (deg, planar approx) from p to segment a-b. */
@@ -215,20 +298,36 @@ function pointSegDistDeg(p, a, b) {
   return Math.hypot(wx - t * vx, wy - t * vy);
 }
 
-
 test('cold disk lookup is single-flight through upstream publication and quota admission', async () => {
   const inFlight = new Map();
   let release;
-  const disk = new Promise((resolve) => { release = resolve; });
-  let reads = 0, admissions = 0, upstreams = 0;
+  const disk = new Promise((resolve) => {
+    release = resolve;
+  });
+  let reads = 0,
+    admissions = 0,
+    upstreams = 0;
   const payload = { status: 200, body: '{"elements":[]}' };
   const options = {
-    cacheKey: 'cold', memoryCache: new Map(), inFlight,
-    readDisk: () => { reads++; return disk; },
-    allowUpstream: () => { admissions++; return true; },
-    loadUpstream: async () => { upstreams++; return payload; },
+    cacheKey: 'cold',
+    memoryCache: new Map(),
+    inFlight,
+    readDisk: () => {
+      reads++;
+      return disk;
+    },
+    allowUpstream: () => {
+      admissions++;
+      return true;
+    },
+    loadUpstream: async () => {
+      upstreams++;
+      return payload;
+    },
   };
-  const pending = Array.from({ length: 4 }, () => resolveOverpassPreflight(options));
+  const pending = Array.from({ length: 4 }, () =>
+    resolveOverpassPreflight(options),
+  );
   await Promise.resolve();
   assert.equal(inFlight.size, 1);
   release(null);
@@ -237,30 +336,60 @@ test('cold disk lookup is single-flight through upstream publication and quota a
   assert.equal(admissions, 1);
   assert.equal(upstreams, 1);
   assert.ok(results.every((result) => result.payload === payload));
-  assert.deepEqual(results.map((result) => result.source), ['UPSTREAM', 'INFLIGHT', 'INFLIGHT', 'INFLIGHT']);
+  assert.deepEqual(
+    results.map((result) => result.source),
+    ['UPSTREAM', 'INFLIGHT', 'INFLIGHT', 'INFLIGHT'],
+  );
   assert.equal(inFlight.size, 0);
-  const failed = { ...options, readDisk: async () => { throw new Error('disk failed'); } };
-  const rejected = await Promise.allSettled([resolveOverpassPreflight(failed), resolveOverpassPreflight(failed)]);
+  const failed = {
+    ...options,
+    readDisk: async () => {
+      throw new Error('disk failed');
+    },
+  };
+  const rejected = await Promise.allSettled([
+    resolveOverpassPreflight(failed),
+    resolveOverpassPreflight(failed),
+  ]);
   assert.ok(rejected.every((result) => result.status === 'rejected'));
   assert.equal(inFlight.size, 0);
   await resolveOverpassPreflight({ ...options, readDisk: async () => null });
-  assert.equal(upstreams, 2, 'a rejected reservation does not poison the next retry');
+  assert.equal(
+    upstreams,
+    2,
+    'a rejected reservation does not poison the next retry',
+  );
 });
 
 test('a joined client retries admission with its own quota after another client is rate limited', async () => {
   const inFlight = new Map();
   let release;
-  const disk = new Promise((resolve) => { release = resolve; });
-  let reads = 0, upstreams = 0;
+  const disk = new Promise((resolve) => {
+    release = resolve;
+  });
+  let reads = 0,
+    upstreams = 0;
   const admissions = { a: 0, b: 0, c: 0 };
   const quota = { a: false, b: true, c: false };
   const payload = { status: 200, body: '{"elements":[]}' };
-  const client = (name) => resolveOverpassPreflight({
-    cacheKey: 'quota', memoryCache: new Map(), inFlight,
-    readDisk: () => { reads++; return reads === 1 ? disk : null; },
-    allowUpstream: () => { admissions[name]++; return quota[name]; },
-    loadUpstream: async () => { upstreams++; return payload; },
-  });
+  const client = (name) =>
+    resolveOverpassPreflight({
+      cacheKey: 'quota',
+      memoryCache: new Map(),
+      inFlight,
+      readDisk: () => {
+        reads++;
+        return reads === 1 ? disk : null;
+      },
+      allowUpstream: () => {
+        admissions[name]++;
+        return quota[name];
+      },
+      loadUpstream: async () => {
+        upstreams++;
+        return payload;
+      },
+    });
   // A (quota exhausted) owns the cold reservation; B (quota available) and
   // C (quota exhausted) join it while the disk lookup is pending.
   const pending = [client('a'), client('b'), client('c')];
@@ -375,7 +504,7 @@ test('configured failover accepts empty data and keeps the application identity'
       seen.push(url);
       assert.equal(
         options.headers['User-Agent'],
-        'gods-eye-view/0.1 (+https://github.com/bilawalsidhu/gods-eye-view)',
+        'gis-intelligence-simulator/0.1 (+https://github.com/Hathi-Labs/GIS-Intelligence-Simulator)',
       );
       assert.equal(options.redirect, 'error');
       return new Response(seen.length === 1 ? url : DATA.body, {
@@ -472,13 +601,25 @@ test('production reader rejects oversized, malformed and runtime-failure bodies'
 });
 
 test('element data that mentions a failure phrase is data, and sets no cooldown', async () => {
-  const names = ['Timed Out Escape Rooms', 'Runtime Error Bar', 'Out of Memory Lane', 'Too Many Requests Cafe', 'rate_limited'];
+  const names = [
+    'Timed Out Escape Rooms',
+    'Runtime Error Bar',
+    'Out of Memory Lane',
+    'Too Many Requests Cafe',
+    'rate_limited',
+  ];
   for (const [i, name] of names.entries()) {
-    const body = JSON.stringify({ elements: [{ type: 'node', id: 1, lat: 1, lon: 2, tags: { name } }] });
+    const body = JSON.stringify({
+      elements: [{ type: 'node', id: 1, lat: 1, lon: 2, tags: { name } }],
+    });
     let count = 0;
-    const options = { endpoints: [`https://phrase-${i}.example/`], fetchImpl: async () => {
-      count++; return new Response(body);
-    } };
+    const options = {
+      endpoints: [`https://phrase-${i}.example/`],
+      fetchImpl: async () => {
+        count++;
+        return new Response(body);
+      },
+    };
     const payload = await fetchOverpassPayload('first', 1024, options);
     assert.equal(payload.status, 200, name);
     assert.ok(overpassPayloadIsData(payload), name);
@@ -486,13 +627,24 @@ test('element data that mentions a failure phrase is data, and sets no cooldown'
     await fetchOverpassPayload('different', 1024, options);
     assert.equal(count, 2, name);
   }
-  const remark = JSON.stringify({ elements: [], remark: 'runtime error: rate_limited' });
-  const limited = await fetchOverpassPayload('x', 1024, { endpoints: ['https://remark.example/'],
-    fetchImpl: async () => new Response(remark, { headers: { 'Retry-After': '90' } }) });
+  const remark = JSON.stringify({
+    elements: [],
+    remark: 'runtime error: rate_limited',
+  });
+  const limited = await fetchOverpassPayload('x', 1024, {
+    endpoints: ['https://remark.example/'],
+    fetchImpl: async () =>
+      new Response(remark, { headers: { 'Retry-After': '90' } }),
+  });
   assert.equal(limited.status, 429);
   assert.equal(limited.retryAfterMs, 90_000);
-  const error = await fetchOverpassPayload('x', 1024, { endpoints: ['https://error.example/'],
-    fetchImpl: async () => new Response('{"error":"rate_limited"}', { headers: { 'Retry-After': '120' } }) });
+  const error = await fetchOverpassPayload('x', 1024, {
+    endpoints: ['https://error.example/'],
+    fetchImpl: async () =>
+      new Response('{"error":"rate_limited"}', {
+        headers: { 'Retry-After': '120' },
+      }),
+  });
   assert.equal(error.status, 429);
   assert.equal(error.retryAfterMs, 120_000);
 });
@@ -653,7 +805,11 @@ test('a disk entry is not served after OVERPASS_UPSTREAMS is repointed', async (
     // stale path either: the key is the query alone, so it would otherwise hit.
     process.env.OVERPASS_UPSTREAMS = 'https://second.example/api/interpreter';
     assert.notEqual(resolveOverpassUpstreamTag(), first, 'tag follows the env');
-    assert.equal(await readOverpassDisk(key, 60000), null, 'fresh read refused');
+    assert.equal(
+      await readOverpassDisk(key, 60000),
+      null,
+      'fresh read refused',
+    );
     assert.equal(
       await readOverpassDisk(key, Infinity),
       null,
@@ -663,7 +819,10 @@ test('a disk entry is not served after OVERPASS_UPSTREAMS is repointed', async (
     // With nothing configured there is no instance to contradict, and serving
     // last-good data is what the not-configured path exists for.
     delete process.env.OVERPASS_UPSTREAMS;
-    assert.ok(await readOverpassDisk(key, Infinity), 'unconfigured still serves');
+    assert.ok(
+      await readOverpassDisk(key, Infinity),
+      'unconfigured still serves',
+    );
   } finally {
     await unlink(file);
   }

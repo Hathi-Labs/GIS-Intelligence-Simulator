@@ -300,7 +300,7 @@ export class RealtimeTurns {
         // Never replay: the rejected turn is dropped, not retried. Re-arming
         // here is how one collision becomes the same sentence twice.
         this.pendingUserTextResponse = false;
-        console.warn('[GEV Realtime] Skipped overlapping response.create');
+        console.warn('[GIS Realtime] Skipped overlapping response.create');
         this.debugLog('response.create.skipped_active', {
           eventId: payload.event_id,
           activeResponseMessage: payload.error?.message || null,
@@ -315,7 +315,7 @@ export class RealtimeTurns {
       // event_id of a delete we issued.
       if (this.viewport.consumeDeleteError(payload)) {
         console.warn(
-          '[GEV Realtime] Ignored stale viewport item_not_found',
+          '[GIS Realtime] Ignored stale viewport item_not_found',
           payload.error?.code || null,
         );
         this.debugLog('viewport_delete.item_not_found', {

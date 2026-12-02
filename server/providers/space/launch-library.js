@@ -15,7 +15,7 @@ export function launchLibraryRequestHeaders(token = process.env.LL2_API_TOKEN) {
   return {
     Accept: 'application/json',
     'User-Agent':
-      'gods-eye-view-launch-library-proxy/1.0 (+https://github.com/bilawalsidhu/gods-eye-view)',
+      'gis-intelligence-simulator-launch-library-proxy/1.0 (+https://github.com/Hathi-Labs/GIS-Intelligence-Simulator)',
     ...(normalized ? { Authorization: `Token ${normalized}` } : {}),
   };
 }

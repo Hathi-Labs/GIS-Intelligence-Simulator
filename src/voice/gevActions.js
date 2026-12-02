@@ -7657,7 +7657,7 @@ function logSlowContext(startedAt, scope) {
   const durationMs = Math.round(performance.now() - startedAt);
   if (durationMs >= 500) {
     console.info(
-      `[GEV Voice] ${scope} scene context completed in ${durationMs}ms`,
+      `[GIS Voice] ${scope} scene context completed in ${durationMs}ms`,
     );
   }
 }
