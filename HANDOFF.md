@@ -66,6 +66,12 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Check:** `git grep -c VITE_AI_PROVIDER feat/mt-021f77b7-google-models -- .env.example` → no output means still pending
 - **Added:** 2026-12-02 by the Claude session that built #31
 
+### H-8 · Merge the verified PRs (#2 Gemini, #3 brand, #4 welcome) · [OWNER]
+- **Task:** Hathi Labs #31, #11, #12. The owner approved the PR #2 merge in chat, but plan-guard blocks agent merges without a grant.
+- **Action:** merge by hand (squash), or hand-write `ALLOW-UNTIL <date> merge — reason` into `.claude/OWNER_GRANTS.md`. PR #2's evidence is on #31: its unit failures match main, apart from one flaky test.
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists 2, 3 or 4 means pending
+- **Added:** 2026-12-03 by the overnight coordinator session
+
 ### H-5 · Take rebrand slices #11 (brand, logo, splash) and #12 (welcome, no halfpixel or social links) to open PRs · [AGENT]
 - **Task:** Hathi Labs #11 `mt-5119ab22` and #12 `mt-edf2297e`, both claimed overnight on the owner's chat direction ("GIS Intelligence Simulator", generated logo). Worktrees: `../wt-GIS-Intelligence-Simulator-mt-5119ab22-brand` (dev :4175) and `../wt-GIS-Intelligence-Simulator-mt-edf2297e-welcome` (dev :4176). Logo source: `scratchpad/logo/gis-logo.svg` of session eb880c01 (Gemini concept, redrawn as SVG).
 - **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-5119ab22 OR mt-edf2297e" --json number -q length` → less than `2` means still pending
