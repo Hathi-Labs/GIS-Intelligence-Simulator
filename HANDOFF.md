@@ -53,15 +53,10 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 
 <!-- Add entries below, newest last. Delete an entry when its Check passes. -->
 
-### H-2 · Take Google models (#31) to an open pull request · [AGENT]
-- **Task:** Hathi Labs #31 `mt-021f77b7`. Branch `feat/mt-021f77b7-google-models` at 15b142b7a. Worktree `../GIS-Intelligence-Simulator.worktrees/mt-021f77b7-google-models`: it has no `.env`, and its `node_modules` is a junction to this checkout.
-- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --head feat/mt-021f77b7-google-models --state all --json number -q length` → `0` means still pending
-- **Left (2026-12-03 session):** the branch is at e2727f761 (changelog fragment `2-gemini-default-provider.md` predicts PR #2). Done: track test (fails identically on main at line 1226, now task #32), the Brave check (voice, chat and HUD probe on Gemini; HUD labels gap is task #33), and diff-reviewer APPROVE (its 2 should-fix items fixed in e2727f761). Left: read the ws-verifier verdict on e2727f761, push, open the PR, post evidence on #31, move #31 to review. The worktree now holds a copy of `.env` (copied 2026-12-02 on the owner's chat word; plan-guard says chat permission is not a grant).
-- **Known:** `src/voice/providerCommands.test.mjs:909` fails on Windows on the base commit too. It passes on Linux.
-- **Added:** 2026-12-02 by the Claude session that built #31
-
 ### H-3 · Build the demo UI cut, starting with removing the first-launch Welcome card and the Radio layer · [AGENT]
-- **Task:** none yet. Create it in Hathi Labs → "GIS Intelligence Simulator". It overlaps rebrand epic #4 (#11/#12/#13). Plan and inventory: `C:\Users\VIJAYR~1\AppData\Local\Temp\claude\f7a0963fd9b5f69f\c027eb71-44f6-42e2-8d4b-00c4a468690a\scratchpad\ui-cut-plan.md`. Copy it onto the task first.
+- **Task:** Hathi Labs #34 `mt-e8811e35`, which holds the full inventory. Slice C+D is #35 `mt-032299ab` (no fake classification chrome, no look picker), in build in `../wt-GIS-Intelligence-Simulator-mt-032299ab-uicut-cd` (dev :4177). Still to create as subtasks of #34:
+  - slice A (unmount the Welcome card, hide Stories and AUTHORING), after #12 lands;
+  - slice B (Radio layer), in the same lane as the war-game layer registration, because both touch the layer catalog.
 - **Check:** `grep -c 'data-gev-view="welcome"' index.html` → `1` means still pending
 - **Added:** 2026-12-02 by the Claude session that built #31
 
@@ -79,4 +74,17 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 ### H-6 · Build #13 (product-name strings and prompts), then a local preview merging #31, #11, #12 and #13 · [AGENT]
 - **Task:** Hathi Labs #13 `mt-b0ea88df`. The preview is a local branch only (no PR), so the owner sees everything in one place in the morning.
 - **Check:** `git branch --list 'preview/*'` → empty means still pending
+- **Added:** 2026-12-03 by the overnight coordinator session
+- **Progress (2026-12-03 00:40 IST):** #13 is claimed and in build on `mt-b0ea88df-strings`, which is stacked on #11's `mt-5119ab22-brand`, in `../wt-GIS-Intelligence-Simulator-mt-b0ea88df-strings` (dev :4178). #11 is built (5c61e4a9a) and its verifier is running. The preview must also merge #35 and the war-game slices (H-7).
+
+### H-7 · Build the war-game demo mode (epic #36) as thin slices, then fold it into the preview · [AGENT]
+- **Task:** Hathi Labs #36 `mt-13cf72ee` (an Epic with its contract). The owner asked 2026-12-03:
+  - simulated tanks, aircraft, drones, loitering munitions, infantry and regiments over 3D terrain at the India–Pakistan border;
+  - playback;
+  - drone and tank camera feeds;
+  - a one-click demo mode;
+  - icons like the aircraft and satellite icons;
+  - everything labelled simulated.
+- **Facts:** keyless terrain renders over Poonch (screenshot `scratchpad/terrain-4175.png` of session eb880c01). A Plan agent's placement and slice plan is due. Scenario names are an open owner decision ("Sindhu" read as Sindoor); the data is notional only.
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-13cf72ee" --json number -q length` → `0` means still pending
 - **Added:** 2026-12-03 by the overnight coordinator session
