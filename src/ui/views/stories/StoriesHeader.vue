@@ -141,7 +141,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('Back to GEV') }}</span>
+        <span>{{ t('Back to the globe') }}</span>
       </UiButton>
       <UiButton
         v-else
@@ -158,7 +158,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('GEV Stories') }}</span>
+        <span>{{ t('Stories') }}</span>
       </UiButton>
     </div>
   </header>

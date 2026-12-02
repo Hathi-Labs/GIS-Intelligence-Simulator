@@ -3087,7 +3087,7 @@ export function createGevActionRunner({
       return clearAnnotations(annotations);
     }
 
-    throw new Error(`Unknown GEV tool: ${name}`);
+    throw new Error(`Unknown tool: ${name}`);
   };
   // Lifetimes: the runner lives for the page (area handles included, so an
   // outline stays countable across mic sessions); conversation state — the

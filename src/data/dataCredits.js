@@ -109,7 +109,7 @@ export const DATA_CREDITS = [
   {
     key: 'tiangong-model',
     html:
-      "Tiangong model: made for God's Eye View; dimensions from " +
+      'Tiangong model: made for GIS Intelligence Simulator; dimensions from ' +
       '<a href="https://doi.org/10.34133/space.0035" target="_blank" rel="noopener">Wang, Zhang &amp; Wang 2023</a> ' +
       '(CC BY 4.0) and eoPortal',
   },
@@ -200,12 +200,12 @@ export const DATA_CREDITS = [
     key: 'eea-aqi-bands',
     html:
       'Air quality. Pollutant bands: ' +
-      '<a href="https://airindex.eea.europa.eu/AQI/" target="_blank" rel="noopener">European Air Quality Index (EEA)</a> · CC BY 4.0 · colours adapted by GEV · ' +
+      '<a href="https://airindex.eea.europa.eu/AQI/" target="_blank" rel="noopener">European Air Quality Index (EEA)</a> · CC BY 4.0 · colours adapted by GIS Intelligence Simulator · ' +
       'Carbon monoxide: WHO air quality guidelines',
   },
   {
     key: 'us-aqi',
-    html: "US AQI: computed by GEV from station readings with the US EPA's breakpoints and colours; not an official reading.",
+    html: "US AQI: computed by GIS Intelligence Simulator from station readings with the US EPA's breakpoints and colours; not an official reading.",
   },
   {
     key: 'overture-military-names',

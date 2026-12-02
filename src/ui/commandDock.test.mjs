@@ -793,7 +793,7 @@ test('a command leads only on its exact name, and never the mic or cockpit', asy
   }
   // Still offered, after the first row.
   await type('mic');
-  assert.ok(omnibarRows().includes('mic: Talk to GEV'));
+  assert.ok(omnibarRows().includes('mic: Talk to GIS Simulator'));
   await type('Fly');
   assert.ok(omnibarRows().includes('plan: Enter cockpit'));
   // A search word alone only finds its command, after the first row.
@@ -1390,7 +1390,7 @@ test('a radio verb must apply to the radio', async (t) => {
   ]);
 });
 
-test('Ask GEV is no default for a word or two, and CJK names are places from two characters', async (t) => {
+test('Ask GIS Simulator is no default for a word or two, and CJK names are places from two characters', async (t) => {
   const { enter, voiceEvents, searched, input, type } = recordingOmnibar(t);
   // Two letters are too few for a place or a question; "help" may be a
   // place, so it searches rather than asking.
@@ -1628,7 +1628,7 @@ const ENTER_TABLE = [
   ['Cockpit Country', 'search(Cockpit Country)'],
   ['enter cockpit', 'control_cockpit'],
   ['mic', 'search(mic)'],
-  ['Talk to GEV', 'mic'],
+  ['Talk to GIS Simulator', 'mic'],
   ['display', 'nothing'],
   ['turn on', 'nothing'],
   ['flights', 'layer(flights,on)'],
@@ -1756,7 +1756,7 @@ for (const [text, expected] of ENTER_TABLE)
     assert.equal(await enterOutcome(t, text), expected);
   });
 
-// The pointer last on the Ask GEV row, or on a guarded plan, changes
+// The pointer last on the Ask GIS Simulator row, or on a guarded plan, changes
 // nothing: Enter still runs the default (or nothing).
 for (const [text, expected] of [
   ['radio near tokyo', 'search(tokyo)'],
@@ -1806,10 +1806,10 @@ test('a row chosen with the keys stays chosen when rows arrive above it', async 
   ]);
   const { type, key, voiceEvents, searched } = recordingOmnibar(t);
   await type('Paris');
-  // Choose Ask GEV, the second row, before the suggestions come in.
+  // Choose Ask GIS Simulator, the second row, before the suggestions come in.
   assert.deepEqual(omnibarRows(), [
     'place: Go to Paris',
-    'ask: Ask GEV: “Paris”',
+    'ask: Ask GIS Simulator: “Paris”',
   ]);
   await key('ArrowDown');
   await settle();
