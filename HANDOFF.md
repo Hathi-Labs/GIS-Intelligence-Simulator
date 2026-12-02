@@ -77,7 +77,8 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Added:** 2026-12-03 by the overnight coordinator session
 - **Progress (2026-12-03 00:40 IST):** #13 is claimed and in build on `mt-b0ea88df-strings`, which is stacked on #11's `mt-5119ab22-brand`, in `../wt-GIS-Intelligence-Simulator-mt-b0ea88df-strings` (dev :4178). #11 is built (5c61e4a9a) and its verifier is running. The preview must also merge #35 and the war-game slices (H-7).
 
-### H-7 · Build the war-game demo mode (epic #36) as thin slices, then fold it into the preview · [AGENT]
+### H-7 · War-game demo mode (epic #36): PAUSED, the owner decides the next step · [OWNER]
+- **Status 2026-12-03:** the planning sub-agent was stopped by the model provider's safeguards (usage-policy flag `general_harms`). No plan or code exists. Do not resume this epic without the owner's direction.
 - **Task:** Hathi Labs #36 `mt-13cf72ee` (an Epic with its contract). The owner asked 2026-12-03:
   - simulated tanks, aircraft, drones, loitering munitions, infantry and regiments over 3D terrain at the India–Pakistan border;
   - playback;
