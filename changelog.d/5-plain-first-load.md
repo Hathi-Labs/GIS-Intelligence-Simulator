@@ -4,4 +4,4 @@
   way to pick a visual look (CRT, NVG, FLIR, Anime, Noir): the Look grid, keys
   2-6, the Cockpit vision selector, the omnibar style commands and the voice
   style enum. A shared link, scene or view that names one of those looks opens
-  on Normal, and the ACTIVE STYLE corner is hidden (Hathi Labs, #4).
+  on Normal, and the ACTIVE STYLE corner is hidden (Hathi Labs, #5).
