@@ -80,7 +80,7 @@ const PANEL_NAMES = [
     'utilities-panel',
     msg('Utilities'),
   ],
-  [/authoring( panel)?|scenes? panel/, 'left', 'scene-panel', msg('Authoring')],
+  // Authoring is hidden in the standalone app: no panel name matches it.
   [/display( panel)?|visual( panel)?/, 'left', 'pp-toggles', msg('Visual')],
   // The CCTV and Street Level panels are retired: cameras' cards open in
   // Context, and their tools are its Camera settings tab (the runner shows

@@ -1534,6 +1534,11 @@ export function createGevActionRunner({
         error: say,
         ...extra,
       });
+      // A hidden panel (Authoring in the standalone app) is not offered.
+      if (open && globalThis.document?.getElementById?.(panelId)?.hidden)
+        return refusePanel("That panel isn't available in this build.", {
+          unavailable: true,
+        });
       // Cockpit hides Context. Refuse requests to open its camera, Radio
       // or Street Level views while Cockpit is active.
       if (open && inContext && styleManager?.getCockpitState?.()?.active)

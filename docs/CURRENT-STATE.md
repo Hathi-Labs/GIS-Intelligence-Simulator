@@ -6030,7 +6030,7 @@ links, embedded views, reduced motion and `?intro=0`.
 A press, click, key, touch or wheel event lands the opening immediately.
 Another camera move stops the opening where the camera stands. During the
 flight the address keeps the destination and globe-in-view recovery waits.
-Welcome appears once the opening ends and the loading cover has faded.
+Welcome (where mounted; the standalone page omits it unless `?welcome=1`) appears once the opening ends and the loading cover has faded.
 
 ## Data attribution panel
 
