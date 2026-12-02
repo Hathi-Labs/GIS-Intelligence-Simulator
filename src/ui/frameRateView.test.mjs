@@ -7,6 +7,7 @@ import { createApp, nextTick } from 'vue';
 import { createPinia } from 'pinia';
 import { useStatusStore } from './stores/status.js';
 import { createFrameRateMonitor } from './frameRateMonitor.js';
+import { BRAND } from '../brand.js';
 import SceneChromeView from './views/SceneChromeView.vue';
 import { bindRenderer } from '../render/rendererOf.js';
 import { fakeSceneFrame } from '../testSupport/fakeCesiumScene.mjs';
@@ -78,5 +79,8 @@ test('the title heading keeps its own name beside the logo button', async (t) =>
   const named = document.getElementById(
     heading.getAttribute('aria-labelledby'),
   );
-  assert.equal(named.textContent.replace(/\s+/g, ' ').trim(), "GOD'S EYE VIEW");
+  assert.equal(
+    named.textContent.replace(/\s+/g, ' ').trim(),
+    BRAND.name.toUpperCase(),
+  );
 });
