@@ -67,12 +67,12 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Check:** `git grep -c VITE_AI_PROVIDER feat/mt-021f77b7-google-models -- .env.example` → no output means still pending
 - **Added:** 2026-12-02 by the Claude session that built #31
 
-### H-8 · Merge the verified PRs (2 Gemini, 3 brand, 4 welcome, 5 plain first load) · [OWNER]
-- **Task:** Hathi Labs #31, #11, #12, #35.
-  - Merge order: PR 5 and #13's PR both re-pin the voice tool-contract hashes in `src/firstRunExperience.test.mjs` and `src/voice/actionSchemas.test.mjs`. Whichever merges second keeps both changes and recomputes the hash.
+### H-8 · Merge the verified PRs (2 Gemini, 3 brand, 4 welcome, 5 plain first load, 6 no old name, 7 no Welcome card) · [OWNER]
+- **Task:** Hathi Labs #31, #11, #12, #35, #13, #37.
+  - Merge order: PR 3, then 4, then 6 (6 is stacked on 3 and 4). PR 5 and PR 6 both re-pin the voice tool-contract hashes in `src/firstRunExperience.test.mjs` and `src/voice/actionSchemas.test.mjs`. Whichever merges second keeps both changes and recomputes the hash.
   - The owner approved the PR #2 merge in chat, but plan-guard blocks agent merges without a grant.
 - **Action:** merge by hand (squash), or hand-write `ALLOW-UNTIL <date> merge — reason` into `.claude/OWNER_GRANTS.md`. PR #2's evidence is on #31: its unit failures match main, apart from one flaky test.
-- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists 2, 3, 4 or 5 means pending
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists any of 2-7 means pending
 - **Added:** 2026-12-03 by the overnight coordinator session
 
 ### H-6 · Build #13 (product-name strings and prompts), then a local preview merging #31, #11, #12 and #13 · [AGENT]
