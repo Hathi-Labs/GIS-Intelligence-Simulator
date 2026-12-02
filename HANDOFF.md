@@ -75,11 +75,6 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 - **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists 2, 3, 4 or 5 means pending
 - **Added:** 2026-12-03 by the overnight coordinator session
 
-### H-5 · Take rebrand slices #11 (brand, logo, splash) and #12 (welcome, no halfpixel or social links) to open PRs · [AGENT]
-- **Task:** Hathi Labs #11 `mt-5119ab22` and #12 `mt-edf2297e`, both claimed overnight on the owner's chat direction ("GIS Intelligence Simulator", generated logo). Worktrees: `../wt-GIS-Intelligence-Simulator-mt-5119ab22-brand` (dev :4175) and `../wt-GIS-Intelligence-Simulator-mt-edf2297e-welcome` (dev :4176). Logo source: `scratchpad/logo/gis-logo.svg` of session eb880c01 (Gemini concept, redrawn as SVG).
-- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-5119ab22 OR mt-edf2297e" --json number -q length` → less than `2` means still pending
-- **Added:** 2026-12-03 by the overnight coordinator session
-
 ### H-6 · Build #13 (product-name strings and prompts), then a local preview merging #31, #11, #12 and #13 · [AGENT]
 - **Task:** Hathi Labs #13 `mt-b0ea88df`. The preview is a local branch only (no PR), so the owner sees everything in one place in the morning.
 - **Check:** `git branch --list 'preview/*'` → empty means still pending
