@@ -1876,11 +1876,3 @@ body.first-run-opening-stories #gev-stories #hPop {
   visibility: hidden;
   pointer-events: none;
 }
-
-/* The quiet credit footnote under the publisher links. */
-.first-run-credit {
-  margin: 0.15rem 0 0;
-  color: rgba(171, 210, 220, 0.5);
-  font-size: 0.62rem;
-  line-height: 1.4;
-}

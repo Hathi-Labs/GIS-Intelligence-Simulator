@@ -286,7 +286,6 @@ function onSuppress(event) {
             <span class="first-run-link-body"><strong translate="no">GitHub</strong></span>
           </a>
         </div>
-        <p class="first-run-credit">{{ t("Based on God's Eye View by Bilawal Sidhu (MIT)") }}</p>
       </section>
       </div>
      </Transition>
