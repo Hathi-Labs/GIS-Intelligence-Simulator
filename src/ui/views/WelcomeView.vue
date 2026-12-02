@@ -266,7 +266,7 @@ function onSuppress(event) {
         <div v-if="stories.available" class="first-run-link-card first-run-stories">
           <div class="first-run-preview first-run-preview--stories" aria-hidden="true"><UiIcon name="movie" :size="null" /></div>
           <div class="first-run-link-body">
-            <p class="first-run-mode-title"><strong translate="no">GEV Stories</strong> <span class="first-run-tag">{{ t('NEW') }}</span></p>
+            <p class="first-run-mode-title"><strong>{{ t('Stories') }}</strong> <span class="first-run-tag">{{ t('NEW') }}</span></p>
             <p class="first-run-mode-copy">{{ t('Curated, interactive views of what is happening on Earth. Play one, take over the map whenever you like, then pick the story back up.') }}</p>
           </div>
           <UiButton class="first-run-link-button" data-first-run-stories :aria-disabled="String(settling || launcher?.busy === 'true')" @click="openStories">{{ t('BROWSE STORIES') }}</UiButton>
