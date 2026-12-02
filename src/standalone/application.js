@@ -11,6 +11,9 @@ import { applyDocumentTranslations, followPageLocale } from '../i18n/page.js';
 import { mountApplicationViews } from '../ui/views/index.js';
 import { createGoogleTokenSource } from '../maps/googleTokens.js';
 
+/** Views the standalone page leaves out: the first-launch Welcome card. */
+const STANDALONE_OMITTED_VIEWS = Object.freeze(['welcome']);
+
 // The existing controls and layer catalog contain page-scoped state.
 let constructed = false;
 
@@ -43,13 +46,14 @@ export function createStandaloneApplication({
   // and the page's static data-i18n* markup (the loading screen) is
   // translated here and after every language switch.
   // Views render the page's markup; wiring reads it.
-  mountApplicationViews(document);
+  mountApplicationViews(document, { omit: STANDALONE_OMITTED_VIEWS });
   applyDocumentTranslations(document);
   const loadingScreen = document.getElementById('loading-screen');
   const loaderStatus = loadingScreen.querySelector('.loader-status');
   let placeSearch;
   let catalog;
   return createApplication({
+    omitViews: STANDALONE_OMITTED_VIEWS,
     createScene: async (context) => {
       // A language switch applies in place; the page's own markup follows.
       context.defer(followPageLocale(document));

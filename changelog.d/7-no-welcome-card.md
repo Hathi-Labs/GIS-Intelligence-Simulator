@@ -1,0 +1,1 @@
+- A first launch opens straight on the globe: the Welcome / "Mission Control, first launch" card no longer mounts, and the Authoring panel is hidden from the left rail (its element stays, so Stories playback and the director keep working). Stories is unchanged (Hathi Labs, #7).

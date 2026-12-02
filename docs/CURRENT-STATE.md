@@ -5641,6 +5641,12 @@ which embeds the MAP_KEY.
 
 ## First-run mission launcher
 
+> **Not mounted in the standalone app.** The standalone page omits the `welcome`
+> view (`src/standalone/application.js`), so no first-run card shows and
+> `initFirstRunExperience` finds no `#first-run-launcher` and returns. The Authoring
+> panel (`#scene-panel`) is `hidden` (absent from the left rail, element kept for
+> Stories and the director). The module and view below remain for other hosts.
+
 `src/firstRunExperience.js`, `#first-run-launcher`, styles in
 `src/ui/styles/first-run.css`. After startup settles, a fresh session gets three
 steps: mode introduction, a starting mission, then quick tips and links. Default

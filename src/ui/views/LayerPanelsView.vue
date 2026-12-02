@@ -100,8 +100,10 @@ onBeforeUnmount(() => stopOpenClass?.());
   </RailPanel>
 
 
-  <!-- Scene Director Panel -->
-  <RailPanel id="scene-panel" start-collapsed v-class-toggle="{ running: scene?.running, 'has-shots': scene?.hasShots }" :title="t('AUTHORING')" :hint="t('Create and edit scenes')" scroll>
+  <!-- Scene Director Panel. `hidden` keeps it out of the rail and the page
+       (an unavailable panel); the element stays because Stories playback and
+       the director read it. -->
+  <RailPanel id="scene-panel" start-collapsed hidden v-class-toggle="{ running: scene?.running, 'has-shots': scene?.hasShots }" :title="t('AUTHORING')" :hint="t('Create and edit scenes')" scroll>
       <p class="scene-step-heading">{{ t('SCENE') }}</p>
       <div class="scene-controls">
         <UiSelect class="gev-field" id="scene-select" :aria-label="t('Scene')" :disabled="off('select')" @update:model-value="scenes.act('selectScene', $event)"><SceneOptions /></UiSelect>

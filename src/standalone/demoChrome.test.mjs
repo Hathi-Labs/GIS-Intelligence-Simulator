@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('the standalone page leaves the Welcome card out of both view mounts', () => {
+  const source = read('./application.js');
+  assert.match(
+    source,
+    /STANDALONE_OMITTED_VIEWS = Object\.freeze\(\['welcome'\]\)/,
+  );
+  assert.match(
+    source,
+    /mountApplicationViews\(document, \{ omit: STANDALONE_OMITTED_VIEWS \}\)/,
+  );
+  assert.match(source, /omitViews: STANDALONE_OMITTED_VIEWS/);
+});
+
+test('the Authoring panel stays in the page but is hidden from the rail', () => {
+  const source = read('../ui/views/LayerPanelsView.vue');
+  assert.match(source, /<RailPanel id="scene-panel" start-collapsed hidden /);
+});
