@@ -62,6 +62,8 @@ owed. If you are not sure it matters, add it. One line costs nothing.
 ### H-8 · Merge the verified PRs (2 Gemini, 3 brand, 4 welcome, 5 plain first load, 6 no old name, 7 no Welcome card) · [OWNER]
 - **Task:** Hathi Labs #31, #11, #12, #35, #13, #37.
   - Merge order: PR 3, then 4, then 6 (6 is stacked on 3 and 4). PR 5 and PR 6 both re-pin the voice tool-contract hashes in `src/firstRunExperience.test.mjs` and `src/voice/actionSchemas.test.mjs`. Whichever merges second keeps both changes and recomputes the hash.
+  - PR 7 prunes two strings in 13 locale files, and so does PR 5. Whichever of them merges second conflicts on one line per locale: keep both lines, then run `npm run i18n -- --prune`.
+  - To clear a conflict, merge `main` into the PR branch and push. Never rebase a pushed branch. The local preview branch shows each resolution already done.
   - The owner approved the PR #2 merge in chat, but plan-guard blocks agent merges without a grant.
 - **Action:** merge by hand (squash), or hand-write `ALLOW-UNTIL <date> merge — reason` into `.claude/OWNER_GRANTS.md`. PR #2's evidence is on #31: its unit failures match main, apart from one flaky test.
 - **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists any of 2-7 means pending
