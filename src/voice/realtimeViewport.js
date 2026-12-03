@@ -38,7 +38,7 @@ export async function captureViewportImage() {
   const canvas = ctx.canvas;
   try {
     if (isNearlyBlackFrame(ctx, canvas.width, canvas.height)) {
-      console.warn('[GEV Voice] Skipped black Cesium viewport capture');
+      console.warn('[GIS Voice] Skipped black Cesium viewport capture');
       return null;
     }
     const dataUrl = canvas.toDataURL('image/jpeg', 0.74);
@@ -46,7 +46,7 @@ export async function captureViewportImage() {
     // would still overflow the data channel, skip the image rather than let the
     // send throw and strand the turn. The caller falls through without it.
     if (estimateDataUrlBytes(dataUrl) > VIEWPORT_MAX_ENCODED_BYTES) {
-      console.warn('[GEV Voice] Skipped oversized viewport capture', {
+      console.warn('[GIS Voice] Skipped oversized viewport capture', {
         bytes: estimateDataUrlBytes(dataUrl),
         limit: VIEWPORT_MAX_ENCODED_BYTES,
       });
@@ -469,7 +469,7 @@ export class RealtimeViewport {
         });
       return await this.sendRetainedImage(
         () => this.capture(),
-        "Current God's Eye View viewport screenshot. Read any clearly visible street, building, and place labels in the image and combine them with the structured nearbyPlaces, streetLabels, and scene context. Do not invent labels that are not legible.",
+        'Current GIS Intelligence Simulator viewport screenshot. Read any clearly visible street, building, and place labels in the image and combine them with the structured nearbyPlaces, streetLabels, and scene context. Do not invent labels that are not legible.',
         'client.viewport_context',
         { kind: 'viewport', diag },
       );

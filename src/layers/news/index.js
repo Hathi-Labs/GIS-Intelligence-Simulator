@@ -1522,7 +1522,7 @@ export function createNewsLayer({
     id: NEWS_LAYER_ID,
     name: 'News',
     icon: '◆',
-    source: 'GEV news',
+    source: 'News',
     updateInterval: 120_000,
 
     init(nextViewer, { panel = null } = {}) {
@@ -1803,7 +1803,7 @@ export function createNewsLayer({
         ...(unavailable
           ? { status: 'unavailable', sourceUnavailable: true }
           : {}),
-        source: 'GEV news',
+        source: 'News',
       };
     },
     destroy() {

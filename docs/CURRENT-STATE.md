@@ -1,4 +1,4 @@
-# God's Eye View Current State
+# GIS Intelligence Simulator Current State
 
 This is the current runtime/source-of-truth snapshot for the project.
 Which module owns each part of the UI is in [UI ownership](UI-OWNERSHIP.md).
@@ -1343,7 +1343,7 @@ chosen. With nothing picked, Context reads only the spot's weather
 (`/api/weather-effects`), not the full regional brief.
 
 The card's Ask opens the Chat with the item attached rather than sending a
-question; Context has no "Ask GEV what's here" button or towns chips (the
+question; Context has no "Ask GIS Simulator what's here" button or towns chips (the
 omnibar asks about the view). On a selected card, the slider above Nearby adjusts the
 shared Context radius. A satellite card with a known swath width uses that
 width for Nearby and omits the slider. Fly to is offered only for what cannot be followed;
@@ -1565,12 +1565,12 @@ physical side as the cockpit's other windows do. The phone keeps its own
 cockpit layout, with the Display and Radio launchers, and edge mode
 does not apply in the cockpit.
 
-## God's Eye View in conversations
+## GIS Intelligence Simulator in conversations
 
-Tool answers that can be shown in God's Eye View include a view: camera, layers,
+Tool answers that can be shown in GIS Intelligence Simulator include a view: camera, layers,
 style, map, marks and an aircraft or satellite to follow, written in the
 share-link format (`gods-eye-view/view`). `show_in_gods_eye_view` shows a view as live
-God's Eye View inside clients that display MCP Apps, and as a link everywhere.
+GIS Intelligence Simulator inside clients that display MCP Apps, and as a link everywhere.
 The panel runs the app's panel build (`npm run build:panel`, served at
 `/panel/`) and loads it, with its data, through the MCP server, so it works
 in Claude Desktop and in the Codex and ChatGPT desktop apps with a local
@@ -8892,7 +8892,7 @@ by the mounted table in `src/ui/commandDock.test.mjs`. Only the first row can be
 empty field and a bare `>` have none; the pointer never chooses a row
 (hovering then pressing Enter runs the default, a click runs the row), and
 the arrow keys choose any row. Enter performs an action (a plan, a layer
-switch, a command, Ask GEV) only when the line asks for it outright:
+switch, a command, Ask GIS Simulator) only when the line asks for it outright:
 
 - the action's own clause starts with a verb from the one list
   (`ACTION_VERB` in `src/ui/omnibarIntent.js`, read in any letter case by
@@ -8921,12 +8921,12 @@ switch, a command, Ask GEV) only when the line asks for it outright:
   verb ("hide", "turn off", "disable") only lists what it could switch;
 - or a data layer's whole shown name or synonym alone, which names that
   layer as a command's label does ("flights", "earthquakes", "Satellite");
-- or, for Ask GEV, it is a real question: it ends with "?" (full-width
+- or, for Ask GIS Simulator, it is a real question: it ends with "?" (full-width
   "？" and Arabic "؟" too), has a word of two letters or more, and has a
   question's form (below), or two words in a
   non-Latin script; or five Han, Kana or Hangul characters ("what?", "??",
   "N Y?", "New York?", "Truth or Consequences?" and "東京都？" are not:
-  Ask GEV is offered first and Enter runs nothing; small talk such as "what's up" or "how's it going" is never one); or, without "?", it
+  Ask GIS Simulator is offered first and Enter runs nothing; small talk such as "what's up" or "how's it going" is never one); or, without "?", it
   starts with
   what/where/when/who/why/how/which followed by is, are, was, do, does,
   did, can, could, should, would, will, 's, many, much, far, long or to,
@@ -8934,14 +8934,14 @@ switch, a command, Ask GEV) only when the line asks for it outright:
   "what is", "how to", "who is it"), and is not written as a name (three
   words or more, each capitalised: "Where Is My Mind"). A line starting
   with an auxiliary and a pronoun or determiner (is it, can you, do it…)
-  asks only with "?": without it, Ask GEV is offered first and Enter runs
+  asks only with "?": without it, Ask GIS Simulator is offered first and Enter runs
   nothing ("can you show me", "is it raining in tokyo"), and with a capital
   after its first two words it is a name and searches the place ("Can You
   Imagine", "Do it Best Hardware"). "Can Tho City" and "Is Kinabalu Park"
   are places. A line
   with a comma and no "?" is a place ("Why, Arizona"), never a question.
   Any other line, small talk and question words included ("why", "help",
-  "what cheer", "List"), still offers the place row first, with Ask GEV
+  "what cheer", "List"), still offers the place row first, with Ask GIS Simulator
   after it.
 
 A whole layer name with a place after near, in, around, over, across or
@@ -8970,7 +8970,7 @@ stations", "show flights here"); without the switch the line may be a name
 ("Train Station"). A line of more than six words left over as a
 place (ten with a number in it), or of more than eight words that asks for
 nothing outright, is a sentence (pasted text, a remark): it is never sent to
-Photon, Ask GEV is offered, and so is a row that searches the whole line as a
+Photon, Ask GIS Simulator is offered, and so is a row that searches the whole line as a
 place when picked ("San Miguel de las Piedras Primera Sección"); Enter runs
 neither. A word that is
 both a bundled place's name and, alone, a command, style or layer word
@@ -8982,7 +8982,7 @@ Omnibar; a test samples about 2,000 of them. Some actions need more: sound (the 
 clearing the map, closing panels and the cockpit need a verb or their exact
 label ("turn on radio", "close all panels", "enter cockpit"; not "radio near
 tokyo" or "Radio, Tokyo"), and the microphone, sharing the view, resetting
-it and the globe view need their exact label ("Talk to GEV", "Share this
+it and the globe view need their exact label ("Talk to GIS Simulator", "Share this
 view", "Reset view", "Globe view"; not "mic", "share", "home" or "start
 over").
 Otherwise the place row is the default and moves first ("Thermal,
@@ -8991,7 +8991,7 @@ offered after it; a line with neither ("hi", "NY", "?") runs nothing. "hide ever
 Tokyo. "hide everything except flights" (or "all but", "other than", with
 "turn off", "clear" or "remove") switches off every layer that is on but
 the ones named, on Enter, or says no other layers are on; with a layer to
-keep that is not read, nothing is switched off and only Ask GEV is offered.
+keep that is not read, nothing is switched off and only Ask GIS Simulator is offered.
 While Space Missions is on, keeping either it or Satellites keeps both,
 since Space Missions draws through Satellites. "remove flights from the
 map" is "remove flights", after hide, remove,
@@ -9007,7 +9007,7 @@ after it ("Goto" is a town). A row chosen with the arrow keys is kept by its key
 arrive above it, and the default comes back if it goes away. After a row
 runs with Enter, the field empties and keeps focus for the next line on
 desktop; a tapped or clicked row lets go of it, and on the phone shell any
-row does (so the keyboard does not stay over the map), and so do Ask GEV, the mic, the cockpit, following, a guided
+row does (so the keyboard does not stay over the map), and so do Ask GIS Simulator, the mic, the cockpit, following, a guided
 walk, and any row while drawing is on (the draw tool reads Enter, Backspace
 and Esc). Escape closes the list, and on an empty, closed field lets go of
 it, so the app's own keys work again. While voice
@@ -9031,7 +9031,7 @@ with "and" are offered as their own rows. Things loaded on the map that
 match the line are offered too: a callsign, tail number or transponder
 code puts them first, and otherwise the place row keeps the top, so
 "Hamburg" goes to the city before the ship HAMBURG. An unrecognized explicit command
-stays in search. Questions can be sent through Ask GEV, which uses the
+stays in search. Questions can be sent through Ask GIS Simulator, which uses the
 existing typed chat.
 
 A host that passes `entityLookup` to `createApplicationControls`
@@ -9094,7 +9094,7 @@ range (about 1.7 km up), a park or neighbourhood from 1.4 km, a street from
 900 m, and a house or shop from 250 m, as typed coordinates are. A city or
 region with no extent is seen from 12 km or 400 km. Nothing typed is held
 back as private: what is typed goes to place suggestions, the place search
-and Ask GEV as any other line does. A place's name is six words at most, or ten
+and Ask GIS Simulator as any other line does. A place's name is six words at most, or ten
 when it has a number in it (an address: "1600 Pennsylvania Ave NW
 Washington DC 20500"). The places picked from the Omnibar's rows and chips that carry a position
 (a typed name searched as a place, or a plan's place, is not kept; the last 20:
@@ -9584,7 +9584,7 @@ apply to `public/` assets or built-preview serving.
 - A successful Pinokio install writes the owner-only `pinokio/.installed`
   marker. The nested launcher menu resolves that marker from its own directory:
   an absent marker exposes Install, a present marker exposes Start, and a
-  running server with a captured ready URL exposes Open God's Eye View. That
+  running server with a captured ready URL exposes Open GIS Intelligence Simulator. That
   default item uses Pinokio's `popout` option to open the system browser; the
   Server item keeps the launcher console. The app's framing headers are not
   relaxed for Pinokio. This does not assume all Pinokio desktop versions enforce

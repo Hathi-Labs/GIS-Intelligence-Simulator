@@ -115,7 +115,7 @@ function chat(t, { pinia, session = typedSession(), dataManager } = {}) {
   return { ui, session, control, send, reply, texts };
 }
 
-test('Ask GEV keeps a feed title in the selected map reference', async (t) => {
+test('Ask GIS Simulator keeps a feed title in the selected map reference', async (t) => {
   const { ui, session, texts } = chat(t);
   const question = 'Tell me about this map item and what is around it.';
   const reference = {
@@ -165,7 +165,7 @@ test('Ask GEV keeps a feed title in the selected map reference', async (t) => {
   assert.equal(session.sent[2], 'Tell me about Tokyo.');
 });
 
-test('Ask GEV uses the approved precision and omits unconfirmed wildlife positions', async (t) => {
+test('Ask GIS Simulator uses the approved precision and omits unconfirmed wildlife positions', async (t) => {
   const pinia = createPinia();
   const { ui, session, send } = chat(t, { pinia });
   const viewer = { scene: {} };

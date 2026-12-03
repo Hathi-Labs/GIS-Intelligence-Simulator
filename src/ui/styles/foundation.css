@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   GOD'S EYE VIEW — Dark Sci-Fi UI
+   GIS INTELLIGENCE SIMULATOR — Dark Sci-Fi UI
    Apple meets Blade Runner
    ═══════════════════════════════════════════════ */
 
@@ -701,7 +701,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
    non-compliant footage. The line keeps only what must be on the map
    (Google's, while its content is shown) and the "Data attribution" link
    that opens every other credit; it stays on screen, already styled small
-   and unobtrusive above. The GEV chrome (panels/HUD) still fades via its own
+   and unobtrusive above. The GIS chrome (panels/HUD) still fades via its own
    rules; only the required notice is exempt. (Note: Cesium re-applies inline
    styles on the credit elements each frame, so the on-screen credit content
    is owned by Cesium's update loop, not CSS overrides — we deliberately don't

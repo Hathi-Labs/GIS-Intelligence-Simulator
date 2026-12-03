@@ -96,7 +96,7 @@ export function createApplicationTools({
     }),
   );
   onSceneDirector?.(sceneDirector);
-  // Stories: GEV scenes on this globe, from a Stories button. Its screens,
+  // Stories: Scenes on this globe, from a Stories button. Its screens,
   // styles, story data and controller load on first use.
   const storiesStore = useStoriesStore(applicationPinia());
   let voiceCommands;
