@@ -23,6 +23,7 @@ import StoriesHeader from './StoriesHeader.vue';
 import StoryTimeline from './StoryTimeline.vue';
 import StoryContext from './StoryContext.vue';
 import StoryRail from './StoryRail.vue';
+import SimulatedBanner from './SimulatedBanner.vue';
 import UiButton from '../../kit/UiButton.vue';
 
 /**
@@ -560,6 +561,7 @@ watch([k, page], () => nextTick(sizeCard));
             <span>{{ t('Context') }}</span>
           </UiButton>
           <div v-if="hint" id="ovHint" class="ov ov-hint glass">{{ hint }}</div>
+          <SimulatedBanner />
           <StoryRail />
         </div>
         <StoryTimeline ref="timelineRef" :story="story" @anchor="goAnchor" />

@@ -4,6 +4,7 @@
  */
 
 import { expandNepalEvidencePack } from './nepalEvidencePack.js';
+import { EXERCISE_SAND_LATTICE_RECIPE } from './exerciseRecipe.js';
 import { msg, t } from '../i18n/index.js';
 
 const BHOTE_KOSHI_NEPAL_BASE_RECIPE = Object.freeze({
@@ -617,7 +618,12 @@ const BHOTE_KOSHI_NEPAL_BOOTSTRAP_RECIPE = BHOTE_KOSHI_NEPAL_APPEND_RECIPE
     })
   : null;
 
-const EVENT_RECIPES = [BHOTE_KOSHI_NEPAL_BOOTSTRAP_RECIPE].filter(Boolean);
+// Local demo scenes, in Stories' order. The fictional exercise follows the
+// Nepal scene, which it installs beside in a saved project.
+const EVENT_RECIPES = [
+  BHOTE_KOSHI_NEPAL_BOOTSTRAP_RECIPE,
+  EXERCISE_SAND_LATTICE_RECIPE,
+].filter(Boolean);
 
 const PUBLIC_SCENE_RECIPES = [
   {
@@ -1035,6 +1041,14 @@ const BUILTIN_SHOT_TITLES = new Set([
   msg('Dandagaun viewpoint restaurant'),
   msg('Devighat / Taadi Khola Bridge'),
   msg('Final view'),
+  msg('Exercise area overview'),
+  msg('Blue Force staging area'),
+  msg('Armour advances north-east'),
+  msg('Red Force defensive line'),
+  msg('Forces converge'),
+  msg('Red Force repositions east'),
+  msg('Wide tactical view'),
+  msg('Exercise concludes'),
 ]);
 
 /**

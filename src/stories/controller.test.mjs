@@ -1157,6 +1157,47 @@ test('place names name only a shipped scene’s untitled shots', () => {
   controller.destroy();
 });
 
+test('a shipped story carries its chapter captions, also from the installed shots', async () => {
+  const { metaFor } = await import('./storyMeta.js');
+  const listed = listStories().find(
+    (s) => s.id === 'gev:exercise-sand-lattice',
+  );
+  assert.ok(listed, 'the fictional exercise is listed');
+  assert.equal(listed.chapters.length, 4);
+  const captions = listed.chapters.map((c) => c.caption);
+  assert.ok(captions.every(Boolean), 'every chapter has a caption');
+  assert.match(captions[0], /fictional/);
+  assert.match(captions[0], /All units/);
+  assert.deepEqual(metaFor(listed).topics, [], 'no topic chip');
+  assert.deepEqual(
+    listed.legend.map((l) => l[2]),
+    ['Simulated units (fictional)'],
+  );
+  const { controller, director, store } = setup();
+  director.listShots = () =>
+    listed.chapters.map((c, i) => ({
+      id: `shot-${i}`,
+      title: c.title,
+      startSec: c.wallMs / 1000,
+      durationSec: 4,
+    }));
+  controller.openStory('gev:exercise-sand-lattice');
+  assert.deepEqual(
+    store.byId('gev:exercise-sand-lattice').chapters.map((c) => c.caption),
+    captions,
+  );
+  // A story without captions keeps empty ones.
+  director.listShots = () => [
+    { id: 'a', title: 'Shot 1', startSec: 0, durationSec: 5 },
+  ];
+  controller.openStory('gev:flights-radar');
+  assert.deepEqual(
+    store.byId('gev:flights-radar').chapters.map((c) => c.caption),
+    [''],
+  );
+  controller.destroy();
+});
+
 test('new navigation cancels a delayed initial story link', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   for (const action of ['back', 'open', 'close']) {

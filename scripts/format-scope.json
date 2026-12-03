@@ -1817,5 +1817,10 @@
   "src/voice/layerTurnOn.test.mjs",
   "src/openSkyTrackGovernor.test.mjs",
   "src/adsbdbCacheGovernor.test.mjs",
-  "src/layers/enrichmentRateLimitRetry.test.mjs"
+  "src/layers/enrichmentRateLimitRetry.test.mjs",
+  "src/layers/simulatedExercise/tracks.test.mjs",
+  "src/layers/simulatedExercise/scenario.test.mjs",
+  "src/layers/simulatedExercise/index.test.mjs",
+  "src/layers/simulatedExercise/scenarios/sand-lattice.json",
+  "scripts/qa-exercise-story.mjs"
 ]

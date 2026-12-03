@@ -48,6 +48,7 @@ import { createInfrastructureLayers } from '../data/infrastructure.js';
 import { localGeoJsonServices } from './localGeojsonServices.js';
 import { createBhoteKoshiEventLayer } from '../data/bhoteKoshiEvent.js';
 import { createBhoteKoshiLocatorLayer } from '../data/bhoteKoshiLocator.js';
+import { createApplicationSimulatedExercise } from './layers/simulatedExercise.js';
 
 /**
  * Hardware-local layers are registered like any other but never enter share
@@ -57,6 +58,8 @@ const LOCAL_ONLY_LAYER_METADATA = Object.freeze([
   Object.freeze({ id: 'local-adsb', disposition: 'local-only' }),
   // Voice search results belong to this session, like a receiver to this machine.
   Object.freeze({ id: 'osm-places', disposition: 'local-only' }),
+  // A fictional exercise exists only inside its own story: never shared.
+  Object.freeze({ id: 'simulated-exercise', disposition: 'local-only' }),
 ]);
 
 /** Serialization metadata for every layer the application catalog constructs. */
@@ -153,6 +156,7 @@ export function createApplicationCatalog({
         createBhoteKoshiLocatorLayer({
           boundaryResolver: nepalBoundaryResolver,
         }),
+        createApplicationSimulatedExercise(),
         flights,
         military,
         createApplicationLocalAdsb({

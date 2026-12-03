@@ -1,3 +1,4 @@
+import { watch } from 'vue';
 import { onFollowChanged } from '../data/followed.js';
 import {
   bootStories,
@@ -46,6 +47,10 @@ import {
 } from '../renderGovernor.js';
 import { entityRecord, readEntityRecord } from '../data/entityRecords.js';
 import { overlayHost } from './layers/overlayHost.js';
+import {
+  SAND_LATTICE_STORY_ID,
+  SIMULATED_EXERCISE_LAYER_ID,
+} from '../layers/simulatedExercise/model.js';
 
 /**
  * Attach scene tools, rendering listeners and the application debug handle.
@@ -85,6 +90,8 @@ export function createApplicationTools({
   dataManager.layers
     .get('bhote-koshi-2026')
     ?.module.attachSceneController(sceneDirector);
+  const exercise = dataManager.layers.get(SIMULATED_EXERCISE_LAYER_ID)?.module;
+  exercise?.attachSceneController(sceneDirector);
   defer(() => sceneDirector.destroy());
   defer(
     installGlobeInViewRecovery(viewer, {
@@ -116,6 +123,25 @@ export function createApplicationTools({
       ),
   });
   defer(() => stories.destroy());
+  // The fictional exercise is drawn only inside its own story. Its layer is
+  // local-only, so the share restore on leaving a story does not turn it
+  // off (that restore walks the shared layers only): leaving the story does.
+  if (exercise)
+    defer(
+      watch(
+        () =>
+          storiesStore.mode === 'story' &&
+          storiesStore.storyId === SAND_LATTICE_STORY_ID,
+        (inStory) => {
+          if (inStory) return;
+          Promise.resolve(
+            dataManager.setEnabled(SIMULATED_EXERCISE_LAYER_ID, false, {
+              origin: 'scene',
+            }),
+          ).catch(() => {});
+        },
+      ),
+    );
   const annotations = initAnnotations({
     viewer,
     tileset,
