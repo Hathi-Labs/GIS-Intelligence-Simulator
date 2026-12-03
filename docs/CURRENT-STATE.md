@@ -722,7 +722,7 @@ A Stories button (top right, `#hStories`) opens Explore: a feed of stories
 over GEV's own globe with their pins, then a Story screen with a
 timeline, chapters and context. Every GEV page loads only what the
 closed state needs: the boot shell (`src/stories/boot.js`), the store,
-`StoriesView.vue` with the Stories button, first-visit popup and
+`StoriesView.vue` with the Stories button and
 back-to-story toast, and their styles (`stories-entry.css`). The screens
 (`ExploreScreen.vue`, `StoryScreen.vue` and their parts), their styles
 (`stories.css`), the story data (`storyMeta.js`, `catalog.js`) and the
@@ -843,8 +843,8 @@ ACTIVE STYLE readout (`#style-indicator`), or an element marked with
 `data-stories-corner` (with or beside the readout; one added after Stories
 mounts is found within 20 s). On GEV's phone layout,
 where neither shows, it is icon-only under the corner-actions column
-(`#corner-actions`), aligned with its right edge. The first-visit popup
-is a labelled region that does not take focus. The story page's rail offers
+(`#corner-actions`), aligned with its right edge. There is no first-visit
+"New: Stories" popup. The story page's rail offers
 Open in GEV and Share only. Share on Explore reopens the list with the same
 shipped story selected. A story link opens paused at the shared
 point on its timeline. A scene of the person's own (saved or draft)
@@ -3512,8 +3512,7 @@ without one, Cockpit takes the aircraft as drawn.
 There is no separate floating map entry or topline exit in Cockpit: the
 bottom-center `EXIT COCKPIT` control, at the compass position (offset downward
 by a `-95px` bottom margin), plus `Escape` own exit, with entry/exit focus
-transfer and failure-safe shortcut routing. The first-visit Stories
-announcement waits, unread, until Cockpit closes.
+transfer and failure-safe shortcut routing.
 
 - **Ground-safe cockpit:** the first-person anchor and final camera position
   are clamped to the shared mesh-first rendered-surface floor with 12 m of
@@ -5663,8 +5662,7 @@ its author's channels (YouTube, X, Instagram, LinkedIn, bilawal.ai) and
 halfpixel.ai; each opens in a new tab with `rel="noopener noreferrer"`, and
 the addresses live in `FIRST_RUN_LINKS` (`src/firstRunCopy.js`). The GEV
 Stories card's BROWSE STORIES button closes the card (a session dismissal,
-like Skip) and opens the in-app Stories Explore view, keeping the Stories
-announcement hidden while Stories loads. Next and Back preserve that selection without starting
+like Skip) and opens the in-app Stories Explore view. Next and Back preserve that selection without starting
 a mission. Only **Enter Default mode** runs it; Back is inert while it is loading.
 Step changes focus the main action, announce the new heading separately from
 mission progress, and refresh the scrolling affordance after the transition. Repeated Enter keys,
@@ -5673,8 +5671,7 @@ click on Next still moves to the next step. Tab cycles inside the card, and move
 the page only when focus has nowhere else to be: Tab from the search bar or another control
 follows the page's order.
 No layer and no optional API call happens until the final action is clicked.
-The Stories announcement waits, from startup until onboarding closes, without
-marking it seen.
+Stories shows no first-visit announcement popup.
 The right-hand DISPLAY rail (`pp-toggles`) starts **collapsed** on a first run;
 a stored collapse state wins.
 

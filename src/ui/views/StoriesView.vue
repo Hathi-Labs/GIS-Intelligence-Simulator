@@ -134,28 +134,8 @@ function watchCredit() {
   }
 }
 
-// ── One onboarding popup in GEV ──
-const POP_KEY = 'gevStoriesPopSeen';
-const popOpen = ref(false);
-function readPopSeen() {
-  try {
-    return localStorage.getItem(POP_KEY) === '1';
-  } catch {
-    return store.popSeen;
-  }
-}
-function markPopSeen() {
-  store.popSeen = true;
-  popOpen.value = false;
-  try {
-    localStorage.setItem(POP_KEY, '1');
-  } catch {
-    /* storage off: the popup comes back next visit */
-  }
-}
 async function openExplore() {
-  // A refused open (Cockpit) leaves the announcement unread.
-  if (await store.controller.open()) markPopSeen();
+  await store.controller.open();
 }
 
 // ── Opened in GEV: a toast that leads back to the story ──
@@ -286,7 +266,6 @@ onMounted(() => {
       mode.value !== 'closed' ||
       document.body.classList.contains('stories-mode'),
   });
-  popOpen.value = !readPopSeen();
   watchCredit();
 });
 onBeforeUnmount(() => {
@@ -319,7 +298,6 @@ watch(mode, (m, previous) => {
     });
   } else {
     if (previous === 'closed') returnFocus = document.activeElement;
-    popOpen.value = false;
   }
 });
 // Each screen (and each story, keyed) mounts its own map slot.
@@ -330,7 +308,7 @@ watch([mode, storyId], () => nextTick(watchCredit));
   <div id="gev-stories" ref="rootEl">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" v-html="GEV_LOGO_SYMBOL"></svg>
 
-    <!-- GEV: the Stories entry, its first-visit popup and the Opened-in-GEV toast -->
+    <!-- GEV: the Stories entry and the Opened-in-GEV toast -->
     <template v-if="mode === 'closed' && store.available">
       <UiButton
         id="hStories"
@@ -343,22 +321,6 @@ watch([mode, storyId], () => nextTick(watchCredit));
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" /></svg>
         <span>{{ t('Stories') }}</span>
       </UiButton>
-      <div
-        v-if="popOpen"
-        id="hPop"
-        class="h-pop gs-pop"
-        role="region"
-        aria-labelledby="hPopT"
-        :style="{ top: `${entry.top + 52}px`, right: `${Math.max(12, entry.right - 40)}px` }"
-      >
-        <span class="k">{{ t('NEW') }}</span>
-        <h2 id="hPopT">{{ t('GEV Stories') }}</h2>
-        <p>{{ t('Curated, interactive views of what is happening on Earth. Play one, take over the map whenever you like, then pick the story back up.') }}</p>
-        <div class="row">
-          <UiButton class="tbtn solid" @click="openExplore">{{ t('Browse stories') }}</UiButton>
-          <UiButton class="tbtn" @click="markPopSeen">{{ t('Not now') }}</UiButton>
-        </div>
-      </div>
       <div v-if="openedToast" id="hToast" class="h-toast glass gs-opened-toast" role="status">
         <b>{{ t('Opened in GEV') }}</b>
         <span>{{ openedToast.title }} · {{ openedWhen }}</span>
