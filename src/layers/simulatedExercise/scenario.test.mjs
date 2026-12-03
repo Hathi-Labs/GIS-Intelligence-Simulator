@@ -3,6 +3,7 @@ import test from 'node:test';
 import raw from './scenarios/sand-lattice.json' with { type: 'json' };
 import { SAND_LATTICE, ScenarioError, validateScenario } from './scenario.js';
 import { EXERCISE_SAND_LATTICE_RECIPE } from '../../scenes/exerciseRecipe.js';
+import { SAND_LATTICE_SCENE_ID, SIMULATED_EXERCISE_LAYER_ID } from './model.js';
 
 const clone = () => JSON.parse(JSON.stringify(raw));
 const rejects = (mutate, path) => {
@@ -63,6 +64,14 @@ test('malformed scenarios are refused, naming the field', () => {
 });
 
 test('the scenario fits inside the story that plays it', () => {
+  assert.equal(EXERCISE_SAND_LATTICE_RECIPE.id, SAND_LATTICE_SCENE_ID);
+  assert.deepEqual(EXERCISE_SAND_LATTICE_RECIPE.releaseLayerIds, [
+    SIMULATED_EXERCISE_LAYER_ID,
+  ]);
+  assert.equal(
+    EXERCISE_SAND_LATTICE_RECIPE.layers[SIMULATED_EXERCISE_LAYER_ID],
+    true,
+  );
   const sceneSec = EXERCISE_SAND_LATTICE_RECIPE.cameraPath.reduce(
     (sum, shot) => sum + shot.duration + shot.hold,
     0,

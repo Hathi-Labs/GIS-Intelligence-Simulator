@@ -16,7 +16,7 @@ caption says the exercise and its units are fictional.
 
 | File | What it owns |
 | --- | --- |
-| `model.js` | The layer, scene and story ids the recipe and the wiring share |
+| `model.js` | The layer, scene and story ids the wiring shares (the recipe spells them out; `scenario.test.mjs` holds them equal) |
 | `scenario.js` | The scenario checks (`validateScenario`) and the shipped scenario |
 | `scenarios/sand-lattice.json` | The scenario: exercise box, units and their timed waypoints |
 | `tracks.js` | Where each unit is at a scene second (`stateAt`); pure |
@@ -49,7 +49,9 @@ box:
 - no village, hamlet or primary/secondary road mapped inside the box.
 
 OpenStreetMap can be incomplete there, and these are straight-line figures.
-The story draws no boundary and labels no place.
+The Esri imagery of the box shows rain-fed fields, tracks and scattered
+homesteads rather than open dunes; OpenStreetMap maps none of them as a
+settlement. The story draws no boundary and labels no place.
 
 `scenario.test.mjs` keeps the box clear of the boundary points nearest it and
 of the three towns, and keeps every waypoint and every story camera inside the

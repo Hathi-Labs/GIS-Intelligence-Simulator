@@ -12,10 +12,12 @@
  * stands inside the exercise box.
  */
 import { msg } from '../i18n/index.js';
-import {
-  SAND_LATTICE_SCENE_ID,
-  SIMULATED_EXERCISE_LAYER_ID,
-} from '../layers/simulatedExercise/model.js';
+
+// Spelled out, as every recipe names its layers, so scenes do not import
+// from a layer family; scenario.test.mjs holds them equal to
+// src/layers/simulatedExercise/model.js.
+const SAND_LATTICE_SCENE_ID = 'exercise-sand-lattice';
+const SIMULATED_EXERCISE_LAYER_ID = 'simulated-exercise';
 
 /** Live layers the story turns off while it plays (each restored on exit). */
 export const EXERCISE_LIVE_LAYERS_OFF = Object.freeze([
