@@ -1,0 +1,91 @@
+# HANDOFF — what the last session left unfinished
+
+**This file is a QUEUE OF ACTIONS, not a status board.** A session hook, or the
+first lines of `AGENTS.md`, point every new session here so that nobody has to
+remember what was in flight.
+
+## The one rule that keeps it honest
+
+> Never restate state here. Point at it, and carry the command that re-derives it.
+
+Your task board (or work plan) holds the current state. A handoff that also
+described state would be a second board. One of the two stops being updated
+first, and the stale one gets trusted because it is the one loaded into the
+prompt.
+
+So every entry carries a **Check**: a command whose output tells you whether
+the entry is still real. You do not trust this file. You run the Check.
+
+## The protocol
+
+**At the start of a session**, before the work you were asked to do:
+
+1. Run the **Check** of every entry.
+2. **Delete every entry whose Check shows it is done.** Do it in your first
+   commit. Close its task on the board too.
+3. Tell the user what is left, in one short list. Then go on.
+
+**During a session**, the moment you create an obligation, add its entry. Do it
+then, while you remember why. Do not wait for the end, when context is short.
+
+**Before you end a session**, add an entry for anything you hand over: work you
+started, an owner gate you hit, a finding you scoped out, a decision you are
+owed. If you are not sure it matters, add it. One line costs nothing.
+
+## Entry shape
+
+```
+### H-<n> · <one line, imperative> · [AGENT|OWNER]
+- **Task:** <task id or URL. The task holds the full text.>
+- **Check:** `<command>` → <what its output means STILL PENDING>
+- **Added:** <YYYY-MM-DD> by <session or person>
+```
+
+- `[AGENT]`: any session can do it. `[OWNER]`: only a human can (a gate, a
+  decision, a secret).
+- The Check must be runnable and cheap. "Ask Sam" is not a Check. If you cannot
+  write one, the entry is state, and it belongs on the board.
+- **Ids are never reused.** Take the next number from the highest `H-n` in this
+  file and in `git log -p -- HANDOFF.md`. Check `origin/main` again right
+  before you merge, because two branches can pick the same number.
+
+## Queue
+
+<!-- Add entries below, newest last. Delete an entry when its Check passes. -->
+
+### H-4 · Add the Gemini settings to `.env.example` (#31 branch) and to `.env` · [OWNER]
+- **Task:** Hathi Labs #31. Plan-guard blocks agents from writing `.env*` files.
+- **Lines:** under `GEMINI_LIVE_MODEL` in `.env.example`, add `# VITE_AI_PROVIDER=gemini` and `# GEMINI_HUD_SUMMARY_MODEL=gemini-3.5-flash-lite`, each with a one-line comment. The meanings are in `docs/CURRENT-STATE.md` on the branch. In your own `.env`, add `VITE_AI_PROVIDER=gemini`.
+- **Check:** `git grep -c VITE_AI_PROVIDER feat/mt-021f77b7-google-models -- .env.example` → no output means still pending
+- **Added:** 2026-12-02 by the Claude session that built #31
+
+### H-8 · Merge the verified PRs (2 Gemini, 3 brand, 4 welcome, 5 plain first load, 6 no old name, 7 no Welcome card) · [OWNER]
+- **Task:** Hathi Labs #31, #11, #12, #35, #13, #37.
+  - Merge order: PR 3, then 4, then 6 (6 is stacked on 3 and 4). PR 5 and PR 6 both re-pin the voice tool-contract hashes in `src/firstRunExperience.test.mjs` and `src/voice/actionSchemas.test.mjs`. Whichever merges second keeps both changes and recomputes the hash.
+  - PR 7 prunes two strings in 13 locale files, and so does PR 5. Whichever of them merges second conflicts on one line per locale: keep both lines, then run `npm run i18n -- --prune`.
+  - To clear a conflict, merge `main` into the PR branch and push. Never rebase a pushed branch. The local preview branch shows each resolution already done.
+  - The owner approved the PR #2 merge in chat, but plan-guard blocks agent merges without a grant.
+- **Action:** merge by hand (squash), or hand-write `ALLOW-UNTIL <date> merge — reason` into `.claude/OWNER_GRANTS.md`. PR #2's evidence is on #31: its unit failures match main, apart from one flaky test.
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state open --json number -q 'map(.number)'` → still lists any of 2-7 means pending
+- **Added:** 2026-12-03 by the overnight coordinator session
+
+### H-7 · War-game demo mode (epic #36): PAUSED, the owner decides the next step · [OWNER]
+- **Status 2026-12-03:** the planning sub-agent was stopped by the model provider's safeguards (usage-policy flag `general_harms`). No plan or code exists. Do not resume this epic without the owner's direction.
+- **Task:** Hathi Labs #36 `mt-13cf72ee` (an Epic with its contract). The owner asked 2026-12-03:
+  - simulated tanks, aircraft, drones, loitering munitions, infantry and regiments over 3D terrain at the India–Pakistan border;
+  - playback;
+  - drone and tank camera feeds;
+  - a one-click demo mode;
+  - icons like the aircraft and satellite icons;
+  - everything labelled simulated.
+- **Facts:** keyless terrain renders over Poonch (screenshot `scratchpad/terrain-4175.png` of session eb880c01). A Plan agent's placement and slice plan is due. Scenario names are an open owner decision ("Sindhu" read as Sindoor); the data is notional only.
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-13cf72ee" --json number -q length` → `0` means still pending
+- **Added:** 2026-12-03 by the overnight coordinator session
+
+### H-9 · Decide how #38 (no Radio layer) lands: it breaks the Cockpit Display button · [OWNER]
+- **Task:** Hathi Labs #38 `mt-f02f9a3d`. The question is on the task, with three options; the recommended one is one more round that moves the Display disclosure into `src/ui/cockpitCoordinator.js`.
+  - The branch `mt-f02f9a3d-radio-off` is pushed and has no PR. Worktree: `../wt-GIS-Intelligence-Simulator-mt-f02f9a3d-radio-off`, dev :4182.
+  - After the decision: verify, open PR 8, then merge it into the local preview `preview/overnight-2026-12-03`. The preview lives in `../GIS-Intelligence-Simulator.worktrees/mt-021f77b7-google-models`, served on :4180, and already holds PRs 2-7.
+  - Expect a third voice tool-contract hash re-pin and an "Audio" catalog prune in that merge.
+- **Check:** `gh pr list --repo Hathi-Labs/GIS-Intelligence-Simulator --state all --search "mt-f02f9a3d" --json number -q length` → `0` means still pending
+- **Added:** 2026-12-03 by the overnight coordinator session

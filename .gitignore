@@ -18,8 +18,17 @@ output/
 qa-artifacts/
 # Playwright MCP session logs: browser consoles can carry tokens in URLs.
 .playwright-mcp/
-# Local Claude Code settings and preview configs.
-.claude/
+# Local Claude Code settings and preview configs. The shared agent setup
+# (agents, commands, hooks, skills, plan-guard config) is committed;
+# everything else under .claude/, including settings.json, stays local.
+.claude/*
+!.claude/agents/
+!.claude/commands/
+!.claude/hooks/
+!.claude/skills/
+!.claude/CLAUDE.md
+!.claude/plan-guard.config.json
+!.claude/task-board.md
 .DS_Store
 pinokio/ENVIRONMENT
 pinokio/.installed
@@ -29,3 +38,8 @@ changelog.d/.assembling/
 
 # Fork-only package boundary additions (npm run check:boundaries -- --local).
 scripts/package-boundaries.local.json
+
+# coding-agent-setup: per-worktree local stack state, and the Graphify code
+# graph (36 MB; rebuild locally with `graphify extract . --code-only`).
+.dev_up/
+graphify-out/
