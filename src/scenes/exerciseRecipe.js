@@ -44,7 +44,7 @@ export const EXERCISE_SAND_LATTICE_RECIPE = Object.freeze({
     bloom: 0,
     sharpen: true,
     detectionMode: 'OFF',
-    mapStack: 'esri-imagery',
+    mapStack: 'photoreal',
   },
   // Installed beside the Nepal scene in a saved project (or the flights
   // radar, in one without it); a new project has it from the start.
