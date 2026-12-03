@@ -250,6 +250,21 @@ try {
   );
   await shot(page, '2-playing');
 
+  // The banner stays fully shown without any pointer input (opacity through
+  // every ancestor; getClientRects alone would pass a faded banner).
+  const bannerShown = () =>
+    page.evaluate(() => {
+      let el = document.querySelector('#ovSimulated');
+      if (!el?.getClientRects().length) return 0;
+      let opacity = 1;
+      for (; el; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (style.visibility === 'hidden' || style.display === 'none') return 0;
+        opacity *= Number(style.opacity);
+      }
+      return opacity;
+    });
+  assert.equal(await bannerShown(), 1, 'the banner is fully opaque');
   // 7. Captions change between chapters.
   const caption = () =>
     page.evaluate(() => {
@@ -388,6 +403,8 @@ try {
   const third = await caption();
   assert.ok(third.caption && third.caption !== second.caption);
   await shot(page, '3-later-chapter');
+  assert.equal(await bannerShown(), 1, 'the banner is still fully opaque');
+  console.log('The banner stays fully opaque through the story');
   console.log(`A later chapter: "${third.title}"`);
 
   // 10. Leaving the story turns the layer and its banner off.
