@@ -2260,6 +2260,16 @@ The Mailung Bazzar, Dandaguan YouTube embed follows the provider's playback cloc
 
 Persistent media-led Nepal shots preserve their completed upstream flood path during camera travel. The next reach still reveals after arrival; direct loads reconstruct the prefix and backward replay trims downstream history.
 
+## Simulated exercise story
+
+Stories lists "Exercise Sand Lattice (simulated)", a fictional training exercise for an internal demo, after the Nepal scene. Its units, routes and timings are invented and self-authored (`src/layers/simulatedExercise/scenarios/sand-lattice.json`, checked by `scenario.js`); only the Esri imagery and the terrain under them are real. The exercise box is 27.19–27.31° N, 73.11–73.24° E in the Thar desert, on the Indian side about 140 km from the international boundary and over 100 km from Pokhran, Jaisalmer and Barmer; the story draws no boundary and labels no place (`src/layers/simulatedExercise/README.md` says how the site was checked).
+
+The scene (`src/scenes/exerciseRecipe.js`, a `localDemoRecipes` entry) has four chapters of 72 s in all. It turns on the `simulated-exercise` layer and turns off Live Flights, Military Flights, Global Context, Mapped Installations, Live AIS Vessels and Street Traffic, which the share restore puts back on leaving Stories. A saved project gets the scene beside the Nepal scene, or beside Global Flights Radar without it.
+
+The layer draws five Blue Force and five Red Force units (tanks and infantry, plan-view glyphs tinted blue and red) through the draw port, on terrain heights sampled once. Their positions follow the scene's own clock (`stateAt(scenario, t)` in `tracks.js`): while the scene runs each 50 ms tick gives each icon a short motion segment on the renderer's live clock, and paused, seeking or stopped each holds where the scene's time puts it, so a seek and a played run agree. While the layer is on, the Story page shows a "Simulated exercise · fictional units and data" banner (`SimulatedBanner.vue`, from `ui/stores/simulatedExercise.js`), and the first chapter's caption says the exercise and its units are fictional. The layer is local-only (never in share links or stored layer state), absent from Data Layers and outside voice; leaving the story turns it off (`src/app/tools.js`). Playing the scene from Authoring draws the units without the Stories banner.
+
+Shipped stories carry captions per chapter (`captions` beside `places` in `src/stories/catalog.js`); the controller keeps them when it reads the installed shots.
+
 ## Source and layer exports
 
 Transit snapshot and selected-history reads use an explicit source interface. The standalone source uses the server's transit routes; rendering, playback and selection have their own owners. A portable request service owns registered-feed admission, bounded decoding, cache/revalidation, backoff and history; development and preview use the same thin adapter. Compatibility exports and source attribution remain.
