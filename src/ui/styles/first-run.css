@@ -636,7 +636,7 @@ a.first-run-link-card:focus-visible {
   padding: 0.3rem 0.6rem;
 }
 
-/* More from Halfpixel: one-line link chips. */
+/* Publisher links: one-line link chips. */
 .first-run-link-card--quiet {
   padding: 0.28rem 0.6rem 0.28rem 0.4rem;
   border-radius: 999px;
@@ -707,7 +707,7 @@ a.first-run-link-card:focus-visible {
   min-height: 1.9rem;
 }
 
-/* More from Halfpixel: a wrapping row of link chips. */
+/* Publisher links: a wrapping row of link chips. */
 .first-run-link-row--chips {
   display: flex;
   flex-wrap: wrap;

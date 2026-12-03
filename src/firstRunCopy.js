@@ -10,12 +10,8 @@ export const ENVIRONMENTAL_TITLE = msg('ENVIRONMENTAL');
  * @type {Readonly<Record<string, string>>}
  */
 export const FIRST_RUN_LINKS = Object.freeze({
-  /** The open-source repository. */
-  source: 'https://github.com/bilawalsidhu/gods-eye-view',
-  youtube: 'https://www.youtube.com/@bilawalsidhu',
-  x: 'https://x.com/bilawalsidhu',
-  instagram: 'https://www.instagram.com/bilawal.ai',
-  linkedin: 'https://www.linkedin.com/in/bilawalsidhu',
-  website: 'https://bilawal.ai',
-  halfpixel: 'https://halfpixel.ai',
+  /** The publisher's website. */
+  website: 'https://hathilabs.com',
+  /** The open-source repository (the team's fork). */
+  source: 'https://github.com/Hathi-Labs/GIS-Intelligence-Simulator',
 });
