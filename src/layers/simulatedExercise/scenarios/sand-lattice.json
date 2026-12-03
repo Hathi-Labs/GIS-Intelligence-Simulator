@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "id": "sand-lattice",
+  "name": "Exercise Sand Lattice",
+  "fictional": true,
+  "note": "Fictional training exercise. Every unit, position, route and timing is invented and self-authored for a Hathi Labs demo. No real operation, unit or installation.",
+  "box": { "west": 73.11, "south": 27.19, "east": 73.24, "north": 27.31 },
+  "durationSec": 72,
+  "units": [
+    {
+      "id": "blue-armour-1",
+      "side": "blue",
+      "kind": "tank",
+      "track": [
+        { "t": 0, "lat": 27.2, "lon": 73.122 },
+        { "t": 16, "lat": 27.212, "lon": 73.14 },
+        { "t": 36, "lat": 27.238, "lon": 73.165 },
+        { "t": 50, "lat": 27.25, "lon": 73.176 }
+      ]
+    },
+    {
+      "id": "blue-armour-2",
+      "side": "blue",
+      "kind": "tank",
+      "track": [
+        { "t": 0, "lat": 27.196, "lon": 73.132 },
+        { "t": 16, "lat": 27.207, "lon": 73.15 },
+        { "t": 36, "lat": 27.231, "lon": 73.174 },
+        { "t": 50, "lat": 27.242, "lon": 73.184 }
+      ]
+    },
+    {
+      "id": "blue-armour-3",
+      "side": "blue",
+      "kind": "tank",
+      "track": [
+        { "t": 0, "lat": 27.206, "lon": 73.115 },
+        { "t": 16, "lat": 27.218, "lon": 73.131 },
+        { "t": 36, "lat": 27.244, "lon": 73.155 },
+        { "t": 50, "lat": 27.257, "lon": 73.166 }
+      ]
+    },
+    {
+      "id": "blue-infantry-1",
+      "side": "blue",
+      "kind": "infantry",
+      "track": [
+        { "t": 0, "lat": 27.198, "lon": 73.118 },
+        { "t": 16, "lat": 27.206, "lon": 73.128 },
+        { "t": 36, "lat": 27.226, "lon": 73.15 },
+        { "t": 56, "lat": 27.24, "lon": 73.164 },
+        { "t": 64, "lat": 27.244, "lon": 73.17 }
+      ]
+    },
+    {
+      "id": "blue-infantry-2",
+      "side": "blue",
+      "kind": "infantry",
+      "track": [
+        { "t": 0, "lat": 27.203, "lon": 73.126 },
+        { "t": 16, "lat": 27.21, "lon": 73.137 },
+        { "t": 36, "lat": 27.229, "lon": 73.16 },
+        { "t": 56, "lat": 27.236, "lon": 73.172 }
+      ]
+    },
+    {
+      "id": "red-armour-1",
+      "side": "red",
+      "kind": "tank",
+      "facingDeg": 225,
+      "track": [
+        { "t": 0, "lat": 27.292, "lon": 73.212 },
+        { "t": 36, "lat": 27.292, "lon": 73.212 },
+        { "t": 52, "lat": 27.288, "lon": 73.226 }
+      ]
+    },
+    {
+      "id": "red-armour-2",
+      "side": "red",
+      "kind": "tank",
+      "facingDeg": 225,
+      "track": [
+        { "t": 0, "lat": 27.284, "lon": 73.2 },
+        { "t": 36, "lat": 27.284, "lon": 73.2 },
+        { "t": 52, "lat": 27.279, "lon": 73.218 }
+      ]
+    },
+    {
+      "id": "red-infantry-1",
+      "side": "red",
+      "kind": "infantry",
+      "track": [
+        { "t": 0, "lat": 27.28, "lon": 73.19 },
+        { "t": 12, "lat": 27.272, "lon": 73.185 },
+        { "t": 36, "lat": 27.272, "lon": 73.185 },
+        { "t": 52, "lat": 27.27, "lon": 73.203 }
+      ]
+    },
+    {
+      "id": "red-infantry-2",
+      "side": "red",
+      "kind": "infantry",
+      "track": [
+        { "t": 0, "lat": 27.296, "lon": 73.196 },
+        { "t": 12, "lat": 27.288, "lon": 73.192 },
+        { "t": 36, "lat": 27.288, "lon": 73.192 },
+        { "t": 52, "lat": 27.284, "lon": 73.21 }
+      ]
+    },
+    {
+      "id": "red-infantry-3",
+      "side": "red",
+      "kind": "infantry",
+      "facingDeg": 225,
+      "track": [{ "t": 0, "lat": 27.3, "lon": 73.23 }]
+    }
+  ]
+}
