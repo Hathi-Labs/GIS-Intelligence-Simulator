@@ -129,7 +129,7 @@ export const ACTION_DESCRIPTIONS = {
   },
   set_panel_open: {
     description:
-      'Camera settings/tools=camera-settings (requires an open camera card). Street Level=street-level-panel. Open Context preserves the selected card. Contacts/show nearby requires set_context_mode nearby. Visual/Visual Presets/styles/filters/map sources=pp-toggles; Scenes/saved scenes=scene-panel; Voice Settings=voice-settings; voice control/Preview=voice-preview; Provider Settings/API keys=provider-settings. Voice panels exit Cockpit directly. radio/cctv/weather/recent-imagery open Context (radio/cctv turn their layer on); space-missions-panel turns on the Space Missions layer and opens its list in Context when available.',
+      'Camera settings/tools=camera-settings (requires an open camera card). Street Level=street-level-panel. Open Context preserves the selected card. Contacts/show nearby requires set_context_mode nearby. Visual/Visual Presets/styles/filters/map sources=pp-toggles; Scenes/saved scenes=scene-panel; Voice Settings=voice-settings; voice control/Preview=voice-preview; Provider Settings/API keys=provider-settings. Voice panels exit Cockpit directly. cctv/weather/recent-imagery open Context (cctv turns its layer on); space-missions-panel turns on the Space Missions layer and opens its list in Context when available.',
     $position: 1,
   },
   set_voice_inactivity_timeout: {
@@ -394,47 +394,6 @@ export const ACTION_DESCRIPTIONS = {
           description:
             'Explicit on/off for coverage/viewshed/adjust/projection/autohop; omit to toggle.',
           $position: 1,
-        },
-      },
-    },
-  },
-  control_radio: {
-    description:
-      'Internet Radio. play starts sound from the current or nearest station; select starts sound from a station picked by category, name, country, coordinates or nearby place; enable shows the stations on the map with no sound; disable hides them and stops the sound. Also resume, pause, stop, next/previous, volume and status. The map does not move.',
-    $position: 1,
-    parameters: {
-      properties: {
-        action: {
-          description:
-            'play and select start sound (play with a category, place or station picks that station, as select does); enable and disable only show or hide the station markers.',
-          $position: 2,
-        },
-        volumePct: {
-          description:
-            'Required for volume; sets the persistent Radio playback volume.',
-          $position: 3,
-        },
-        category: {
-          description: 'Station category used by select, next and previous.',
-          $position: 2,
-        },
-        locationId: {
-          description: 'Known nearby-city anchor for select.',
-          $position: 2,
-        },
-        locationQuery: {
-          description:
-            'Place to search near, such as "Austin, Texas" or "Seattle". Selection does not fly the camera.',
-          $position: 2,
-        },
-        country: {
-          description:
-            'Country code or name filter, for example US or United States.',
-          $position: 2,
-        },
-        stationQuery: {
-          description: 'Optional station name/tag substring.',
-          $position: 2,
         },
       },
     },

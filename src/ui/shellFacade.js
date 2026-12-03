@@ -400,11 +400,11 @@ export class ShellFacade {
   }
 
   _setCockpitDisclosure(...args) {
-    return this._radioControls?._setCockpitDisclosure?.(...args);
+    return this._cockpitCoordinator?._setCockpitDisclosure(...args);
   }
 
   _cockpitDisclosureOpen(kind) {
-    return Boolean(this._radioControls?._cockpitDisclosureOpen?.(kind));
+    return Boolean(this._cockpitCoordinator?._cockpitDisclosureOpen(kind));
   }
 
   _renderRadioState(...args) {

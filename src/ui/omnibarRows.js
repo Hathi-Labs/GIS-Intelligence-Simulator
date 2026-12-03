@@ -210,8 +210,6 @@ export const ALIASES = Object.freeze({
   bikes: ['bikeshare'],
   trains: ['transit'],
   buses: ['transit'],
-  'radio stations': ['radio'],
-  'radio station': ['radio'],
 });
 
 export const escapeRegExp = (text) =>
@@ -653,9 +651,6 @@ const COMMANDS = Object.freeze([
     'flight',
     { kind: 'nearest' },
   ),
-  cmd('radio', msg('Enable Radio'), 'radio music news listen', 'radio', {
-    kind: 'radio',
-  }),
   cmd('voice', msg('Talk to GEV'), 'voice mic microphone talk speak', 'radar', {
     kind: 'mic',
   }),
@@ -1097,8 +1092,8 @@ export function createOmnibar({
     const featureIds = wantOff
       ? ['clear', 'hud-off', 'stop']
       : toggle
-        ? ['hud-on', 'hud-off', 'radio']
-        : ['hud-on', 'radio', 'orbit'];
+        ? ['hud-on', 'hud-off']
+        : ['hud-on', 'orbit'];
     const features = COMMANDS.filter((command) =>
       featureIds.includes(command.id),
     )

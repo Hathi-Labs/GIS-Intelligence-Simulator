@@ -477,11 +477,14 @@ camera authority and search providers remain supplied by the application.
 
 ### Radio controls
 
-`ui/radio` owns Radio input, disclosures, tuner state and presentation. It
-receives the existing Radio port and explicit layer/layout actions, without
-importing the renderer or station providers. Pure tuner calculations retain
-compatibility exports from the data layer. Disposal revokes DOM listeners and
-subscriptions before ending the active tuning interaction.
+`ui/radio` owns Radio input, tuner state and presentation. The Cockpit's
+Display and Radio disclosure belongs to the Cockpit coordinator
+(`src/ui/cockpitUtilityDisclosure.js`), and Radio reaches it through its
+actions. It receives the existing Radio port and explicit layer/layout
+actions, without importing the renderer or station providers. Pure tuner
+calculations retain compatibility exports from the data layer. Disposal
+revokes DOM listeners and subscriptions before ending the active tuning
+interaction.
 
 ### Camera controls
 

@@ -52,37 +52,53 @@ const layersOf = (steps) =>
       : step,
   );
 
-test('turning the radio off is a radio step, and its verb is never a place', () => {
+test('turning the radio off is a radio step while the layer is listed, and its verb is never a place', () => {
   assert.deepEqual(
-    layersOf(parseOmnibar('tokyo and turn off the radio', matchLayers).steps),
+    layersOf(parseOmnibar('tokyo and turn off the radio', matchNamed).steps),
     [
       { kind: 'place', place: 'tokyo' },
       { kind: 'radio', action: 'disable' },
     ],
   );
   assert.deepEqual(
-    layersOf(
-      parseOmnibar('show flights and stop the radio', matchLayers).steps,
-    ),
+    layersOf(parseOmnibar('show flights and stop the radio', matchNamed).steps),
     [
       { kind: 'layer', id: 'flights', enabled: true },
       { kind: 'radio', action: 'disable' },
     ],
   );
   assert.deepEqual(
-    layersOf(parseOmnibar('go to austin, mute radio', matchLayers).steps),
+    layersOf(parseOmnibar('go to austin, mute radio', matchNamed).steps),
     [
       { kind: 'place', place: 'austin' },
       { kind: 'radio', action: 'disable' },
     ],
   );
   assert.deepEqual(
-    layersOf(parseOmnibar('play radio in tokyo', matchLayers).steps),
+    layersOf(parseOmnibar('play radio in tokyo', matchNamed).steps),
     [
       { kind: 'place', place: 'tokyo' },
       { kind: 'radio', action: 'enable' },
     ],
   );
+});
+
+test('no radio step is read while the Radio layer is not in the catalog', () => {
+  const noRadio = (term) =>
+    matchNamed(term).filter((match) => match.id !== 'radio');
+  for (const line of [
+    'play radio',
+    'turn off the radio',
+    'stop the radio',
+    'play radio in tokyo',
+  ]) {
+    const { steps } = parseOmnibar(line, noRadio);
+    assert.equal(
+      steps.some((step) => step.kind === 'radio'),
+      false,
+      line,
+    );
+  }
 });
 
 // Layers as the Omnibar matches them: whole names are `exact`, a name's

@@ -865,6 +865,13 @@ export function registerDynamicCredit(viewer, credit) {
 }
 
 /**
+ * Credits of sources whose layer is not in the application catalog
+ * (UNREGISTERED_LAYER_IDS in app/constructCatalog.js): nothing is fetched
+ * from them, so they are not listed. Remove a key when its layer returns.
+ */
+export const UNREGISTERED_CREDIT_KEYS = Object.freeze(['radio-browser']);
+
+/**
  * Register every per-layer data credit through the renderer's credits
  * port. Safe to call once at init. Credits are static catalog entries
  * listed under "All sources", not on the map's credit line.
@@ -872,8 +879,10 @@ export function registerDynamicCredit(viewer, credit) {
  */
 export function registerDataCredits(viewer, credits = DATA_CREDITS) {
   if (!viewer) return;
-  for (const credit of credits)
+  for (const credit of credits) {
+    if (UNREGISTERED_CREDIT_KEYS.includes(credit.key)) continue;
     addDataCredit(viewer, credit, { catalog: true });
+  }
 }
 
 /** The credits registered under each replaceable key: viewer, markup, and their removers. */

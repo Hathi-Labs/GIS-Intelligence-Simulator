@@ -92,7 +92,8 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // resolve_area's AREA_TIMEOUT describe what they do.
     // control_cockpit's aircraft says analyst_query can find one to name,
     // and that in Cockpit it switches the ride.
-    '7672f137458ee060b6f681bafa8c9a8c276e52f00ff905072c930e446c1b508f',
+    // Re-pinned: control_radio and the radio-panel id left the tool contract (Radio withdrawn, #8); set_panel_open no longer says radio opens Context (#38).
+    'e5c13d1ce4e755b8f80bab634fe710ac38d90d4de089237c0857bb384a11de0f',
   );
 });
 
@@ -313,7 +314,8 @@ test('all legacy action arguments are byte-identical after removing the delibera
   // Derived by applying the same removals to the 4b56d0e9 actionSchemas.
   assert.equal(
     createHash('sha256').update(JSON.stringify(legacy)).digest('hex'),
-    '9d91bffa0fc2b03bb6a6de276e0c08efba3d6836c5c2111207d5b4c6b06ceae2',
+    // Re-pinned: the legacy set no longer has control_radio (Radio withdrawn, #8).
+    '1b7b833dc9188187684db13e61de797761e6b857b32a9ebe1e5fb59d610e5f11',
   );
 });
 

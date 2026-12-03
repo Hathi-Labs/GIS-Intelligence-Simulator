@@ -545,6 +545,9 @@ export function parseOmnibar(
   const question = asks || /[?？؟]$/.test(line) || isUnmarkedQuestion(raw);
   if (!line || question) return { steps: [], question, asks, asked: new Set() };
 
+  const radioListed = (matchLayers?.('radio') || []).some(
+    (match) => match.id === 'radio',
+  );
   const steps = [];
   // The steps whose own clause asked for them with a verb, and the clause
   // each step came from.
@@ -808,8 +811,10 @@ export function parseOmnibar(
       add({ kind: 'cockpit' });
       clause = tidy(clause.replace(cockpit[0], ' '));
     }
-    const radioOff = clause.match(RADIO_OFF);
-    const radio = radioOff || clause.match(RADIO_ON);
+    // No radio step while the Radio layer is not in the catalog: the step
+    // would offer a command nothing can run.
+    const radioOff = radioListed ? clause.match(RADIO_OFF) : null;
+    const radio = radioOff || (radioListed ? clause.match(RADIO_ON) : null);
     if (radio) {
       // "turn off the radio", "stop the radio", "mute radio": radio off. The
       // verbs are never a place.

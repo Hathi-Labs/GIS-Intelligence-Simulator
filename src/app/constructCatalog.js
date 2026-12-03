@@ -13,7 +13,6 @@ import { createApplicationFlights } from './layers/flights.js';
 import { createApplicationMilitary } from './layers/militaryFlights.js';
 import { createApplicationVessels } from './layers/aisLiveVessels.js';
 import { createApplicationCctv } from './layers/cctv.js';
-import { createApplicationRadio } from './layers/radio.js';
 import { createApplicationTraffic } from './layers/traffic.js';
 import { createApplicationBikeshare } from './layers/bikeshare.js';
 import { createApplicationDirections } from './layers/directions.js';
@@ -59,9 +58,18 @@ const LOCAL_ONLY_LAYER_METADATA = Object.freeze([
   Object.freeze({ id: 'osm-places', disposition: 'local-only' }),
 ]);
 
+/**
+ * Layers the share-link registry still knows but the catalog no longer builds.
+ * Radio is withdrawn from this app; its registry entry stays so an old link
+ * that has it on still decodes, and the restore ignores the unregistered id.
+ */
+const UNREGISTERED_LAYER_IDS = Object.freeze(['radio']);
+
 /** Serialization metadata for every layer the application catalog constructs. */
 export const APPLICATION_LAYER_METADATA = Object.freeze([
-  ...LAYER_STATE_REGISTRY,
+  ...LAYER_STATE_REGISTRY.filter(
+    ({ id }) => !UNREGISTERED_LAYER_IDS.includes(id),
+  ),
   ...LOCAL_ONLY_LAYER_METADATA,
 ]);
 
@@ -209,7 +217,6 @@ export function createApplicationCatalog({
         createApplicationLaunches({ source: sources.launches, satellites }),
         createApplicationTraffic({ source: sources.traffic, surface }),
         createApplicationCctv({ surface, source: sources.cctv }),
-        createApplicationRadio({ surface, source: sources.radio }),
         createApplicationTransit({
           surface,
           source: sources.transit,

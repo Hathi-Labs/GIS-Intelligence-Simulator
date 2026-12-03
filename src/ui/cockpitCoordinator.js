@@ -1,6 +1,7 @@
 import { followedOf } from '../data/followed.js';
 import { nextTick } from 'vue';
 import { CockpitViewController, CockpitDisplayPortal } from './cockpit.js';
+import { CockpitUtilityDisclosure } from './cockpitUtilityDisclosure.js';
 import {
   COCKPIT_AIRCRAFT_LAYER_IDS,
   entryAllowed,
@@ -17,11 +18,15 @@ import { enterCockpitWithTracking } from '../cockpitTracking.js';
 import { cockpitVisionModeForStyle } from '../cockpitVisionPolicy.js';
 import { readEntityRecord } from '../data/entityRecords.js';
 
-/** Own Cockpit entry/rollback, readouts and the single Display portal. */
+/**
+ * Own Cockpit entry/rollback, readouts, the single Display portal and the
+ * utility disclosure (which of Display and Radio is open).
+ */
 export class CockpitCoordinator {
   constructor({
     viewer,
     cockpitStore,
+    utilityStore = null,
     services,
     elements,
     operations,
@@ -37,6 +42,7 @@ export class CockpitCoordinator {
       {
         viewer,
         services,
+        utilityStore,
         readDataManager,
         readContext,
         readActiveStyle,
@@ -72,6 +78,7 @@ export class CockpitCoordinator {
       cockpitSubjects,
     } = services;
     this._cockpitDisplayPortal = null;
+    this._cockpitUtilityDisclosure = null;
     // The application's own subjects (services.cockpitSubjects), checked once.
     const subjectProviders = cockpitSubjectProviders(cockpitSubjects ?? []);
     this.cockpitView = new CockpitViewController(viewer, {
@@ -602,6 +609,47 @@ export class CockpitCoordinator {
     });
   }
 
+  /**
+   * Build the utility disclosure: Display and Radio share one state, so
+   * opening one closes the other. CockpitUtilityControls reaches it through
+   * the utility store, with or without a Radio layer.
+   */
+  _initCockpitUtilityDisclosure() {
+    this._cockpitUtilityDisclosure?.destroy();
+    this._cockpitUtilityDisclosure = new CockpitUtilityDisclosure({
+      elements: {
+        _cockpitUtilityControls: this._cockpitUtilityControls,
+        _cockpitDisplayToggleBtn: this._cockpitDisplayToggleBtn,
+        _cockpitRadioToggleBtn: this._cockpitRadioToggleBtn,
+      },
+      store: this.utilityStore,
+      actions: {
+        setSignalCollapsed: (value) =>
+          this.cockpitView?.setSignalCollapsed(value),
+        revealStyleParameters: () => this._revealCockpitStyleParameters?.(),
+        isCockpitActive: () => this.cockpitView?.active,
+        signalUserCollapsed: () => this.cockpitView?.signalUserCollapsed,
+        layoutCockpit: () => this.cockpitView?.scheduleContextLayout(),
+      },
+    });
+  }
+
+  /**
+   * @param {'display'|'radio'} kind
+   * @param {boolean} open
+   * @param {{ returnFocus?: boolean }} [options]
+   */
+  _setCockpitDisclosure(kind, open, options) {
+    this._cockpitUtilityDisclosure?._setCockpitDisclosure(kind, open, options);
+  }
+
+  /** @param {'display'|'radio'} kind @returns {boolean} Whether it is open. */
+  _cockpitDisclosureOpen(kind) {
+    return Boolean(
+      this._cockpitUtilityDisclosure?._cockpitDisclosureOpen(kind),
+    );
+  }
+
   _setCockpitDisplayPortalActive(active) {
     this._cockpitDisplayPortal?.setActive(active);
   }
@@ -619,11 +667,14 @@ export class CockpitCoordinator {
   }
   stop() {
     this._detachCardActions?.();
+    this._cockpitUtilityDisclosure?.destroy();
     this.cockpitView?.stop();
     this._cockpitDisplayPortal?.stop();
   }
   destroy() {
     this._detachCardActions?.();
+    this._cockpitUtilityDisclosure?.destroy();
+    this._cockpitUtilityDisclosure = null;
     this.cockpitView?.dispose();
     this._cockpitDisplayPortal?.destroy();
     this._cockpitDisplayPortal = null;

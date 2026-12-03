@@ -22,11 +22,11 @@ const css = readStylesheet(new URL('../style.css', import.meta.url));
 
 function realtimeTools() { return GEV_REALTIME_TOOLS; }
 
-test('Realtime schema exposes the authoritative 38-tool inventory', () => {
+test('Realtime schema exposes the authoritative 37-tool inventory', () => {
   const tools = realtimeTools();
-  assert.equal(tools.length, 38);
+  assert.equal(tools.length, 37);
   const names = tools.map((tool) => tool.name);
-  assert.equal(new Set(names).size, 38, 'tool names are unique');
+  assert.equal(new Set(names).size, 37, 'tool names are unique');
   assert.ok(names.includes('control_time'));
   assert.ok(names.includes('filter_flights'));
   assert.ok(names.includes('resolve_area'));
@@ -38,7 +38,8 @@ test('Realtime schema exposes the authoritative 38-tool inventory', () => {
   assert.ok(names.includes('control_cockpit'));
   assert.ok(names.includes('set_voice_inactivity_timeout'));
   assert.ok(names.includes('select_nearest_aircraft'));
-  assert.ok(names.includes('control_radio'));
+  // Radio is withdrawn (#8): no control_radio tool.
+  assert.ok(!names.includes('control_radio'));
   assert.ok(names.includes('next_satellite_pass'));
   assert.ok(names.includes('next_iss_pass'));
   // Every tool closes its parameter object: an open schema lets the model
@@ -173,7 +174,7 @@ test('the edited existing tools changed exactly as intended', () => {
   const panel = byName.get('set_panel_open');
   assert.deepEqual(
     panel.parameters.properties.panelId.enum,
-    ['data-panel', 'cctv-panel', 'camera-settings', 'radio-panel', 'scene-panel', 'utilities-panel', 'pp-toggles', 'global-context-panel', 'street-level-panel', 'space-missions-panel', 'weather-panel', 'recent-imagery-panel', 'voice-settings', 'voice-preview', 'provider-settings'],
+    ['data-panel', 'cctv-panel', 'camera-settings', 'scene-panel', 'utilities-panel', 'pp-toggles', 'global-context-panel', 'street-level-panel', 'space-missions-panel', 'weather-panel', 'recent-imagery-panel', 'voice-settings', 'voice-preview', 'provider-settings'],
   );
   assert.deepEqual(panel.parameters.required, ['panelId', 'open']);
 
@@ -302,13 +303,14 @@ test('no unchanged Realtime tool definition drifts silently', () => {
     ' Turns the framed layer on if off.',
     '',
   );
-  assert.equal(unchanged.length, 13);
+  assert.equal(unchanged.length, 12);
   const digest = createHash('sha256')
     .update(JSON.stringify(unchanged))
     .digest('hex')
     .slice(0, 16);
   // Analyst additions and ISS wording correction are explicitly excluded above; all other tool definitions retain their pin.
-  assert.equal(digest, '7f38a59a6a0ba4d0', 'an unchanged Realtime tool definition drifted');
+  // Re-pinned: control_radio left the set (Radio withdrawn, #8).
+  assert.equal(digest, 'beefdeebff4b69b7', 'an unchanged Realtime tool definition drifted');
 });
 
 test('Radio volume and mission speed share the Sharpen slider visual language', () => {
@@ -401,14 +403,13 @@ test('panel collapse is presentation-only and Radio exposes explicit voice playb
   const start = ui.lastIndexOf('\n  setPanelCollapsed(panelId');
   const method = ui.slice(start, ui.indexOf('toggleCleanView(forceEnabled)', start));
   assert.doesNotMatch(method, /stopRadio|stopPlayback|setEnabled\('radio'/);
-  assert.match(voice, /'radio-panel'/);
+  assert.doesNotMatch(voice, /'radio-panel'/);
   assert.ok(
-    realtimeTools()
+    !realtimeTools()
       .find((tool) => tool.name === 'set_layer_visibility')
       .parameters.properties.layerId.enum.includes('radio'),
   );
-  assert.match(voice, /name:\s*'control_radio'/);
-  assert.deepEqual(realtimeTools().find(tool => tool.name === 'control_radio').parameters.properties.action.enum, ['enable', 'disable', 'play', 'resume', 'pause', 'stop', 'next', 'previous', 'volume', 'select', 'status']);
+  assert.doesNotMatch(voice, /name:\s*'control_radio'/);
   const enableMethod = radioBindings;
   assert.doesNotMatch(enableMethod, /playSelectedRadio|togglePlayback\(\).*radio-enable/i);
   assert.doesNotMatch(enableMethod, /contextRadio/);

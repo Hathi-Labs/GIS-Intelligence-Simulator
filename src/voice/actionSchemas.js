@@ -192,7 +192,6 @@ const schemas = [
             'data-panel',
             'cctv-panel',
             'camera-settings',
-            'radio-panel',
             'scene-panel',
             'utilities-panel',
             'pp-toggles',
@@ -561,85 +560,6 @@ const schemas = [
         },
         enabled: {
           type: 'boolean',
-        },
-      },
-      required: ['action'],
-    },
-  },
-  {
-    name: 'control_radio',
-    parameters: {
-      type: 'object',
-      additionalProperties: false,
-      properties: {
-        action: {
-          type: 'string',
-          enum: [
-            'enable',
-            'disable',
-            'play',
-            'resume',
-            'pause',
-            'stop',
-            'next',
-            'previous',
-            'volume',
-            'select',
-            'status',
-          ],
-        },
-        volumePct: {
-          type: 'number',
-          minimum: 0,
-          maximum: 100,
-        },
-        category: {
-          type: 'string',
-          enum: [
-            'all',
-            'news',
-            'talk',
-            'weather',
-            'public-safety',
-            'aviation-marine',
-            'traffic-transit',
-            'music',
-          ],
-        },
-        locationId: {
-          type: 'string',
-          enum: [
-            'austin',
-            'sf',
-            'nyc',
-            'tokyo',
-            'london',
-            'paris',
-            'dubai',
-            'dc',
-          ],
-        },
-        locationQuery: {
-          type: 'string',
-          maxLength: 120,
-        },
-        latitude: {
-          type: 'number',
-          minimum: -90,
-          maximum: 90,
-        },
-        longitude: {
-          type: 'number',
-          minimum: -180,
-          maximum: 180,
-        },
-        country: {
-          type: 'string',
-          maxLength: 80,
-        },
-        stationQuery: {
-          type: 'string',
-          maxLength: 120,
         },
       },
       required: ['action'],

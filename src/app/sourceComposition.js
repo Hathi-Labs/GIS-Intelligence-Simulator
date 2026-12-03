@@ -20,7 +20,6 @@ export const CATALOG_SOURCE_CONTRACTS = Object.freeze({
   military: contract(['military'], ['getSnapshot']),
   vessels: contract(['ais-live-vessels'], ['getSnapshot']),
   cctv: contract(['cctv'], CCTV_SOURCE_METHODS),
-  radio: contract(['radio'], ['getDirectory', 'recordClick']),
   traffic: contract(
     ['traffic'],
     [

@@ -1374,6 +1374,14 @@ choose Internet stations. Esc clears the
 pick first on Inspect, then closes search and finally collapses the panel.
 Controls marked `data-owns-escape` can handle Esc first.
 
+**Radio is withdrawn from the standalone app (Hathi Labs, #8).** The catalog,
+the standalone sources, Data Layers (no Audio group), the omnibar, the voice
+and chat tool lists (`control_radio` and the `radio-panel` id are gone) and
+Context (no mini player) no longer offer it. `src/layers/radio/` and
+`src/data/radio*.js` stay, and the share-link token `r` stays reserved, so an
+old link with Radio on loads with no radio and no error. The text below
+describes the retired surface.
+
 Radio has no panel of its own. With its layer on and nothing picked,
 Context shows the available stations in a list card, five per page by
 default. A single expandable strip puts the All and station tag filters
@@ -3604,7 +3612,11 @@ Contact and Live Signals.
 
 Cockpit side surfaces use one expanded body per side: Display or Radio
 collapses Live Signals and vice versa. When both utilities close, Live
-Signals reopens unless the user explicitly collapsed it. Expansion
+Signals reopens unless the user explicitly collapsed it. The Cockpit
+coordinator owns this utility disclosure (`src/ui/cockpitUtilityDisclosure.js`):
+the open state, the launchers' and rail's toggles, and the outside-press,
+Escape, Cockpit-exit and Live Signals closes, so Display works in an
+application without a Radio layer. Expansion
 notifications fire only on a real collapsed-to-expanded transition, so
 repeated close synchronization cannot re-enter the disclosure coordinator.
 Changing the top vision style does not close an open Display or Radio

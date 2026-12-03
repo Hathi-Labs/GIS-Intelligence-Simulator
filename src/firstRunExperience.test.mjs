@@ -370,7 +370,7 @@ test('an overlay with NO class to watch still disarms the launcher', () => {
 
 test('one ESC does one thing — a Cockpit utility disclosure stops later document listeners', () => {
   const ui = fs.readFileSync(
-    new URL('./ui/radioBindings.js', import.meta.url),
+    new URL('./ui/cockpitUtilityDisclosure.js', import.meta.url),
     'utf8',
   );
 
@@ -1026,7 +1026,8 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
       .createHash('sha256')
       .update(JSON.stringify(GEV_REALTIME_TOOLS))
       .digest('hex'),
-    '51161f914c6873a9253ff708a0bd382379e831c80ed41e9cbd0afe07cc426c95',
+    // Re-pinned: control_radio left the voice tool payload (Radio withdrawn, #8); set_panel_open lost its radio words (#38).
+    '7baea272e07d6f90adabecb79bfe26c3c233d6bf8da571ab25965b0a5488ef6f',
     'the production voice tool contract changed',
   );
   const legacyTools = structuredClone(GEV_REALTIME_TOOLS).filter(
@@ -1155,10 +1156,11 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
   // what they do. track_entity says a named layer that is off is turned on.
   // control_radio says what each action does (which ones make sound).
   // fly_to_location takes the place by name only; the city preset IDs are gone.
-  assert.equal(block.length, 31223, 'serialized tool schema length drifted');
+  assert.equal(block.length, 29396, 'serialized tool schema length drifted');
   assert.equal(
     crypto.createHash('sha256').update(block).digest('hex'),
-    'fbe6dbede221e9351c5b9cf5b7f23f9bd7d9441a0a976480abcdc223abbbcc04',
+    // Re-pinned with the length above: control_radio left the tool schema (Radio withdrawn, #8).
+    '1fd977330147794e81be47210722a72c1a8a9c23a55eb330f442f9ae6a6da3c7',
     'the first-run missions must ride EXISTING tools: no schema edit, no cache bust',
   );
   const instructions = fs.readFileSync(

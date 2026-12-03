@@ -1,6 +1,7 @@
 // src/ui/cockpitUtilityControls.test.mjs — the Cockpit's Display and Radio
-// launchers and the compact Radio controls render what RadioControls
-// presents, over happy-dom with the real controls bound to them.
+// launchers and the compact Radio controls render what the utility
+// disclosure and RadioControls present, over happy-dom with the real
+// controls bound to them.
 import '../testSupport/registerDom.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +9,7 @@ import { createPinia } from 'pinia';
 import { createApp, nextTick } from 'vue';
 import { setLocale } from '../i18n/index.js';
 import { onKeyDown as cockpitKeyDown } from './cockpitInput.js';
+import { CockpitUtilityDisclosure } from './cockpitUtilityDisclosure.js';
 import { RadioControls } from './radioControls.js';
 import { renderRadioState } from './radioPresentation.js';
 import { syncSignalLayout } from './cockpitLayout.js';
@@ -53,7 +55,21 @@ function fixture(t) {
     signalUserCollapsed: () => false,
     scheduleLayout() {},
     getLifecycle: () => null,
+    // RadioControls reaches the Cockpit's utility disclosure through these.
+    setCockpitDisclosure: (...args) =>
+      disclosure._setCockpitDisclosure(...args),
+    cockpitDisclosureOpen: (kind) => disclosure._cockpitDisclosureOpen(kind),
   };
+  // The Cockpit coordinator builds the disclosure the same way.
+  const disclosure = new CockpitUtilityDisclosure({
+    elements: {
+      _cockpitUtilityControls: $('cockpit-utility-controls'),
+      _cockpitDisplayToggleBtn: $('cockpit-display-toggle-btn'),
+      _cockpitRadioToggleBtn: $('cockpit-radio-toggle-btn'),
+    },
+    store: useRadioStore(pinia),
+    actions,
+  });
   const controls = new RadioControls({
     elements: {
       _radioPanel: document.createElement('section'),
@@ -61,9 +77,6 @@ function fixture(t) {
       _radioTunerSlider: Object.assign(document.createElement('input'), {
         type: 'range',
       }),
-      _cockpitUtilityControls: $('cockpit-utility-controls'),
-      _cockpitDisplayToggleBtn: $('cockpit-display-toggle-btn'),
-      _cockpitRadioToggleBtn: $('cockpit-radio-toggle-btn'),
       _cockpitRadioEnableBtn: $('cockpit-radio-enable-btn'),
     },
     radio: {
@@ -81,6 +94,7 @@ function fixture(t) {
   });
   t.after(() => {
     controls.destroy();
+    disclosure.destroy();
     app.unmount();
   });
   const render = async (state) => {
@@ -463,4 +477,28 @@ test('collapsing an open panel hands focus to the rail when its toggle is hidden
   await nextTick();
   assert.equal($('cockpit-radio-panel').hidden, true);
   assert.equal(document.activeElement, railItem);
+});
+
+test('without a Radio layer the Cockpit draws no Radio launcher, controls or rail item', async (t) => {
+  document.body.replaceChildren();
+  const host = document.body.appendChild(document.createElement('div'));
+  const pinia = createPinia();
+  useRadioStore(pinia).setAvailable(false);
+  const app = createApp(CockpitUtilityControls).use(pinia);
+  app.mount(host);
+  t.after(() => app.unmount());
+  await nextTick();
+  assert.equal(host.querySelector('#cockpit-radio-toggle-btn'), null);
+  assert.equal(host.querySelector('#cockpit-radio-panel'), null);
+  assert.equal(host.querySelector('#cockpit-radio-enable-btn'), null);
+  assert.equal(host.querySelector('#cockpit-radio-volume'), null);
+  assert.equal(host.querySelector('[data-cockpit-rail-item="radio"]'), null);
+  assert.equal(host.querySelector('[data-cockpit-launcher="radio"]'), null);
+  assert.equal(host.querySelectorAll('.cockpit-utility-control').length, 1);
+  assert.equal(host.querySelectorAll('.cockpit-utility-rail__item').length, 1);
+  assert.doesNotMatch(host.textContent, /radio/i);
+  assert.doesNotMatch(
+    host.querySelector('aside').getAttribute('aria-label'),
+    /radio/i,
+  );
 });

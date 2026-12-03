@@ -1863,7 +1863,6 @@
   "Events": "事件",
   "Weather": "天氣",
   "Utilities": "工具",
-  "Audio": "音頻",
   "Other layers": "其他圖層",
   "{state} · {source}": "{state} · {source}",
   "UNCERTAIN · {source} · lifecycle state requires reconciliation": "不確定 · {source} · 生命週期狀態需要核對",

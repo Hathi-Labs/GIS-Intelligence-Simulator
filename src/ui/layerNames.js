@@ -20,7 +20,6 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'rocket-launches': msg('Space Missions (30d)'),
   traffic: msg('Street Traffic'),
   cctv: msg('CCTV'),
-  radio: msg('Radio'),
   bikeshare: msg('Bikeshare'),
   'ais-live-vessels': msg('Live AIS Vessels'),
   'military-installations': msg('Mapped Installations'),

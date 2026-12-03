@@ -86,3 +86,12 @@ Dataset files and source/license notices remain under `src/data/local_data/`.
 Their input counts are 4,352 datacenter features and 706 dam features. A multipart
 geometry draws as several parts, each with its own stem; part and stem counts are
 different measurements from feature counts.
+
+## Withdrawn layers
+
+Radio is withdrawn from the standalone app. `createApplicationCatalog` does not
+build it (its id is in `UNREGISTERED_LAYER_IDS` in `src/app/constructCatalog.js`),
+`src/standalone/layerSources.js` supplies no radio source, and Data Layers has
+no Audio group. `src/layers/radio/` stays, and its share-link registry entry
+and reserved token `r` stay so an old link with Radio on decodes and loads
+without radio.

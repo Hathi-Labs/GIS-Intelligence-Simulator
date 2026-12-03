@@ -466,14 +466,14 @@ async function utilitiesFixture({
   return { container, utilities, panel, layers, headings, rowIds, restore };
 }
 
-test('Directions renders in the Utilities list without a heading, and Radio under Audio', async () => {
+test('Directions renders in the Utilities list without a heading, and no Audio group remains', async () => {
   const { container, utilities, panel, headings, rowIds, restore } =
-    await utilitiesFixture();
+    await utilitiesFixture({ ids: ['directions', 'flights'] });
   try {
     assert.deepEqual(rowIds(utilities), ['directions']);
     assert.deepEqual(headings(utilities), []);
-    assert.deepEqual(rowIds(container), ['flights', 'radio']);
-    assert.deepEqual(headings(container), ['Movement', 'Audio']);
+    assert.deepEqual(rowIds(container), ['flights']);
+    assert.deepEqual(headings(container), ['Movement']);
     panel.mount(container);
     assert.deepEqual(
       rowIds(utilities),
@@ -912,10 +912,11 @@ test("destroy and remount disconnect the row lists' observers", async () => {
 test('without the Utilities list, Directions stays in Data Layers under Utilities', async () => {
   const { container, headings, rowIds, restore } = await utilitiesFixture({
     withUtilities: false,
+    ids: ['directions', 'flights'],
   });
   try {
-    assert.deepEqual(rowIds(container), ['flights', 'directions', 'radio']);
-    assert.deepEqual(headings(container), ['Movement', 'Utilities', 'Audio']);
+    assert.deepEqual(rowIds(container), ['flights', 'directions']);
+    assert.deepEqual(headings(container), ['Movement', 'Utilities']);
   } finally {
     restore();
   }
