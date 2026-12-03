@@ -370,7 +370,7 @@ test('an overlay with NO class to watch still disarms the launcher', () => {
 
 test('one ESC does one thing — a Cockpit utility disclosure stops later document listeners', () => {
   const ui = fs.readFileSync(
-    new URL('./ui/radioBindings.js', import.meta.url),
+    new URL('./ui/cockpitUtilityDisclosure.js', import.meta.url),
     'utf8',
   );
 

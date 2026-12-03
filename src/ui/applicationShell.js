@@ -483,6 +483,9 @@ export class StyleManager extends ShellFacade {
     this._cockpitCoordinator = new CockpitCoordinator({
       viewer,
       cockpitStore: useCockpitStore(pinia),
+      // CockpitUtilityControls reads which utility is open from the Radio
+      // store, which is there with or without a Radio layer.
+      utilityStore: useRadioStore(pinia),
       services: {
         flightsLayer: services.flightsLayer,
         militaryFlightsLayer: services.militaryFlightsLayer,
@@ -525,6 +528,9 @@ export class StyleManager extends ShellFacade {
       elements: {
         _ppToggles: this._ppToggles,
         _cockpitDisplayPanel: this._cockpitDisplayPanel,
+        _cockpitUtilityControls: this._cockpitUtilityControls,
+        _cockpitDisplayToggleBtn: this._cockpitDisplayToggleBtn,
+        _cockpitRadioToggleBtn: this._cockpitRadioToggleBtn,
         _hudBtn: this._hudBtn,
         _detectionBtn: this._detectionBtn,
         _sliderPanel: this._sliderPanel,
@@ -556,6 +562,8 @@ export class StyleManager extends ShellFacade {
         publishCockpitPortal: (slots) =>
           useDisplayStore(applicationPinia()).publishCockpitPortal(slots),
         _layoutRightPanels: (...args) => this._layoutRightPanels(...args),
+        _revealCockpitStyleParameters: () =>
+          this._revealCockpitStyleParameters(),
         _setCockpitVision: (...args) => this._setCockpitVision(...args),
         _stampNavigation: (...args) => this._stampNavigation(...args),
         getAircraftTrackingTarget: (...args) =>
@@ -745,6 +753,7 @@ export class StyleManager extends ShellFacade {
     this._sizeDisplayLabelColumn();
     this._initLeftPanelAdaptiveLayout();
     this._initRightPanelAdaptiveLayout();
+    this._cockpitCoordinator._initCockpitUtilityDisclosure();
     this._initRadioPanel();
     this._initCctvPanel();
     this._initStreetLevelControls();
@@ -1126,10 +1135,7 @@ export class StyleManager extends ShellFacade {
     if (radioLayer)
       this._radioControls = new RadioControls({
         elements: {
-          _cockpitDisplayToggleBtn: this._cockpitDisplayToggleBtn,
           _cockpitRadioEnableBtn: this._cockpitRadioEnableBtn,
-          _cockpitRadioToggleBtn: this._cockpitRadioToggleBtn,
-          _cockpitUtilityControls: this._cockpitUtilityControls,
           _radioPanel: this._radioPanel,
           _radioTunerSlider: this._radioTunerSlider,
           _radioVolume: this._radioVolume,
@@ -1148,12 +1154,11 @@ export class StyleManager extends ShellFacade {
           runUserAction: (...args) => this._runUserFacingContextAction(...args),
           setPanelCollapsed: (...args) => this.setPanelCollapsed(...args),
           revealPanel: (id) => this.revealPanel(id),
-          revealStyleParameters: () => this._revealCockpitStyleParameters(),
-          setSignalCollapsed: (value) =>
-            this.cockpitView?.setSignalCollapsed(value),
+          // The Cockpit coordinator owns the utility disclosure.
+          setCockpitDisclosure: (...args) =>
+            this._setCockpitDisclosure(...args),
+          cockpitDisclosureOpen: (kind) => this._cockpitDisclosureOpen(kind),
           isCockpitActive: () => this.cockpitView?.active,
-          signalUserCollapsed: () => this.cockpitView?.signalUserCollapsed,
-          layoutCockpit: () => this.cockpitView?.scheduleContextLayout(),
           scheduleLayout: () => this._scheduleRightPanelLayout(),
         },
       });

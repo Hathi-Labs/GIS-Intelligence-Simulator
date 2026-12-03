@@ -12,10 +12,12 @@ import UiIcon from '../../kit/UiIcon.vue';
 
 // The Cockpit's Display and Radio launchers and their popovers, and the
 // desktop look's rail, whose icons stay at the edge and open one panel at a
-// time as the main page's rails do. RadioControls presents which popover is
-// open and the compact Radio controls; until it does, both are closed and the
-// controls show their initial state. The controls call RadioControls through
-// the store. The Display popover's slots
+// time as the main page's rails do. The Cockpit coordinator's utility
+// disclosure presents which popover is open and answers the launchers, with
+// or without a Radio layer; RadioControls presents the compact Radio
+// controls. Until they do, both are closed and the controls show their
+// initial state. The controls call both through the store. The Display
+// popover's slots
 // are static: the Display panel teleports its real controls into them while
 // the Cockpit display portal publishes them.
 const store = useRadioStore();

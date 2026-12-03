@@ -32,7 +32,6 @@ export class RadioControls {
     this._radioState = null;
     this._radioView = null;
     this._radioVolumeShown = null;
-    this._cockpitDisclosure = { display: false, radio: false };
     this._radioTunerView = createRadioTunerState();
     this._radioTunerStations = [];
     this._radioTunerPool = [];
@@ -65,6 +64,20 @@ export class RadioControls {
       ...options,
       signal: this.listeners.signal,
     });
+  }
+
+  /**
+   * Open or close a Cockpit utility popover. The Cockpit coordinator owns
+   * the disclosure; Radio reaches it through its actions.
+   */
+  _setCockpitDisclosure(...args) {
+    if (this.destroyed) return;
+    this.actions.setCockpitDisclosure?.(...args);
+  }
+
+  /** @param {'display'|'radio'} kind @returns {boolean} Whether it is open. */
+  _cockpitDisclosureOpen(kind) {
+    return Boolean(this.actions.cockpitDisclosureOpen?.(kind));
   }
 
   connect() {

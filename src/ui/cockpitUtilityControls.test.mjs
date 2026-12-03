@@ -1,6 +1,7 @@
 // src/ui/cockpitUtilityControls.test.mjs — the Cockpit's Display and Radio
-// launchers and the compact Radio controls render what RadioControls
-// presents, over happy-dom with the real controls bound to them.
+// launchers and the compact Radio controls render what the utility
+// disclosure and RadioControls present, over happy-dom with the real
+// controls bound to them.
 import '../testSupport/registerDom.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,6 +9,7 @@ import { createPinia } from 'pinia';
 import { createApp, nextTick } from 'vue';
 import { setLocale } from '../i18n/index.js';
 import { onKeyDown as cockpitKeyDown } from './cockpitInput.js';
+import { CockpitUtilityDisclosure } from './cockpitUtilityDisclosure.js';
 import { RadioControls } from './radioControls.js';
 import { renderRadioState } from './radioPresentation.js';
 import { syncSignalLayout } from './cockpitLayout.js';
@@ -53,7 +55,21 @@ function fixture(t) {
     signalUserCollapsed: () => false,
     scheduleLayout() {},
     getLifecycle: () => null,
+    // RadioControls reaches the Cockpit's utility disclosure through these.
+    setCockpitDisclosure: (...args) =>
+      disclosure._setCockpitDisclosure(...args),
+    cockpitDisclosureOpen: (kind) => disclosure._cockpitDisclosureOpen(kind),
   };
+  // The Cockpit coordinator builds the disclosure the same way.
+  const disclosure = new CockpitUtilityDisclosure({
+    elements: {
+      _cockpitUtilityControls: $('cockpit-utility-controls'),
+      _cockpitDisplayToggleBtn: $('cockpit-display-toggle-btn'),
+      _cockpitRadioToggleBtn: $('cockpit-radio-toggle-btn'),
+    },
+    store: useRadioStore(pinia),
+    actions,
+  });
   const controls = new RadioControls({
     elements: {
       _radioPanel: document.createElement('section'),
@@ -61,9 +77,6 @@ function fixture(t) {
       _radioTunerSlider: Object.assign(document.createElement('input'), {
         type: 'range',
       }),
-      _cockpitUtilityControls: $('cockpit-utility-controls'),
-      _cockpitDisplayToggleBtn: $('cockpit-display-toggle-btn'),
-      _cockpitRadioToggleBtn: $('cockpit-radio-toggle-btn'),
       _cockpitRadioEnableBtn: $('cockpit-radio-enable-btn'),
     },
     radio: {
@@ -81,6 +94,7 @@ function fixture(t) {
   });
   t.after(() => {
     controls.destroy();
+    disclosure.destroy();
     app.unmount();
   });
   const render = async (state) => {

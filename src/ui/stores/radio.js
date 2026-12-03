@@ -5,10 +5,12 @@ import { createOwners } from './owners.js';
 /**
  * The Radio panel as its view renders it. RadioControls presents the
  * directory row, station card, transport, volume and playback line and the
- * Cockpit's compact radio controls (`renderRadioState()`), which Cockpit
- * utility popover is open, and the directory tuner, and publishes them here;
- * it keeps its listeners. LocalSdrControls publishes the Local SDR card
- * beside it, and the card's controls reach it through act().
+ * Cockpit's compact radio controls (`renderRadioState()`) and the directory
+ * tuner, and publishes them here; it keeps its listeners. The Cockpit
+ * coordinator's utility disclosure publishes which Cockpit utility popover
+ * is open and answers the launchers' toggles, with or without a Radio layer.
+ * LocalSdrControls publishes the Local SDR card beside it, and the card's
+ * controls reach it through act().
  */
 export const useRadioStore = defineStore('gev-radio', () => {
   /**
