@@ -48,7 +48,7 @@ import {
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 const USER_AGENT =
-  'gods-eye-view-places-builder/0.2 (offline data pack; one-off build; https://github.com/bilawalsidhu/gods-eye-view)';
+  'gis-intelligence-simulator-places-builder/0.2 (offline data pack; one-off build; https://github.com/Hathi-Labs/GIS-Intelligence-Simulator)';
 const SETTLEMENT = 'Q486972';
 const PAUSE_MS = 1500;
 const LABEL_BATCH = 400;

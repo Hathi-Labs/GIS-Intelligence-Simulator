@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   GOD'S EYE VIEW — Dark Sci-Fi UI
+   GIS INTELLIGENCE SIMULATOR — Dark Sci-Fi UI
    Apple meets Blade Runner
    ═══════════════════════════════════════════════ */
 
@@ -701,7 +701,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
    non-compliant footage. The line keeps only what must be on the map
    (Google's, while its content is shown) and the "Data attribution" link
    that opens every other credit; it stays on screen, already styled small
-   and unobtrusive above. The GEV chrome (panels/HUD) still fades via its own
+   and unobtrusive above. The GIS chrome (panels/HUD) still fades via its own
    rules; only the required notice is exempt. (Note: Cesium re-applies inline
    styles on the credit elements each frame, so the on-screen credit content
    is owned by Cesium's update loop, not CSS overrides — we deliberately don't
@@ -844,9 +844,10 @@ body.cockpit-mode #cockpit-cloud-effects.active {
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 26px;
+  /* The name is long: smaller type keeps it clear of the top-centre toolbar. */
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 8px;
+  letter-spacing: 3px;
   color: var(--text-primary);
   text-shadow: 0 0 30px var(--accent-glow);
   position: relative;
@@ -855,7 +856,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 #title-bar .title-logo {
   position: relative;
   display: block;
-  width: 52px;
+  width: 56px;
   height: auto;
   filter: drop-shadow(0 0 12px rgba(0, 246, 255, 0.5));
 }
@@ -933,7 +934,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 }
 
 .brand-logo {
-  aspect-ratio: 775 / 520;
+  aspect-ratio: 1062 / 631.625;
   overflow: visible;
   pointer-events: none;
 }

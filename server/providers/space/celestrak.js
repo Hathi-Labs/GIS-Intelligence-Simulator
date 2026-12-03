@@ -141,7 +141,7 @@ export function celestrakProxy() {
         // descriptive User-Agent with a contact point.
         headers: {
           'User-Agent':
-            'gods-eye-view-celestrak-proxy/1.0 (+https://github.com/bilawalsidhu/gods-eye-view)',
+            'gis-intelligence-simulator-celestrak-proxy/1.0 (+https://github.com/Hathi-Labs/GIS-Intelligence-Simulator)',
         },
       });
       if (!res.ok) {

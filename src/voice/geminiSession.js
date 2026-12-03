@@ -1804,7 +1804,7 @@ export class GeminiSessionController {
         error:
           error?.name === 'AbortError'
             ? 'Action cancelled by a newer request'
-            : error?.message || 'GEV command failed',
+            : error?.message || 'Command failed',
       };
     } finally {
       deadline.removeEventListener('abort', expire);

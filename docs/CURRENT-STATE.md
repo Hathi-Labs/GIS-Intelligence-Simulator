@@ -1,4 +1,4 @@
-# God's Eye View Current State
+# GIS Intelligence Simulator Current State
 
 This is the current runtime/source-of-truth snapshot for the project.
 Which module owns each part of the UI is in [UI ownership](UI-OWNERSHIP.md).
@@ -1349,7 +1349,7 @@ chosen. With nothing picked, Context reads only the spot's weather
 (`/api/weather-effects`), not the full regional brief.
 
 The card's Ask opens the Chat with the item attached rather than sending a
-question; Context has no "Ask GEV what's here" button or towns chips (the
+question; Context has no "Ask GIS Simulator what's here" button or towns chips (the
 omnibar asks about the view). On a selected card, the slider above Nearby adjusts the
 shared Context radius. A satellite card with a known swath width uses that
 width for Nearby and omits the slider. Fly to is offered only for what cannot be followed;
@@ -1571,12 +1571,12 @@ physical side as the cockpit's other windows do. The phone keeps its own
 cockpit layout, with the Display and Radio launchers, and edge mode
 does not apply in the cockpit.
 
-## God's Eye View in conversations
+## GIS Intelligence Simulator in conversations
 
-Tool answers that can be shown in God's Eye View include a view: camera, layers,
+Tool answers that can be shown in GIS Intelligence Simulator include a view: camera, layers,
 style, map, marks and an aircraft or satellite to follow, written in the
 share-link format (`gods-eye-view/view`). `show_in_gods_eye_view` shows a view as live
-God's Eye View inside clients that display MCP Apps, and as a link everywhere.
+GIS Intelligence Simulator inside clients that display MCP Apps, and as a link everywhere.
 The panel runs the app's panel build (`npm run build:panel`, served at
 `/panel/`) and loads it, with its data, through the MCP server, so it works
 in Claude Desktop and in the Codex and ChatGPT desktop apps with a local
@@ -4759,7 +4759,7 @@ zoom the page. While the on-screen keyboard is up, the shell writes its
 height to `--mobile-keyboard-inset` (from `visualViewport`) and the dock rises
 above it. An open sheet hides the dock.
 
-The phone logo is 58px wide (about 39px high), aligned with the top controls.
+The phone logo is 58px wide (about 35px high), aligned with the top controls.
 The shared contact picker preserves exact picks. For a coarse primary pointer
 that misses onto the map surface, it searches at most eight hits in a 14px square
 and accepts the first registered layer hit, stopping at non-map objects. Civil
@@ -4850,7 +4850,8 @@ the `configured: false` response.
 
 The cost-bearing proxies are throttled per client IP without configuration:
 `/api/realtime/token` and `/api/openai/hud-summary` share 30 requests per
-minute per IP, `/api/google/nearby-places` and `/api/google/text-search` share
+minute per IP, `/api/gemini/hud-summary` keeps its own window with the
+`GEV_RATELIMIT_GEMINI_PER_MIN` cap (default 30), `/api/google/nearby-places` and `/api/google/text-search` share
 120 — the same caps the Pinokio build sets. `GEV_RATELIMIT_OPENAI_PER_MIN` and `GEV_RATELIMIT_GOOGLE_PER_MIN` override
 those; exactly `0` disables the limiter, while a value that cannot be read as a
 number falls back to the default rather than to unlimited. Over-limit requests
@@ -5996,9 +5997,12 @@ still release camera work that it owns through its normal teardown.
 
 ## Title logo, start view and opening
 
-The title and loading logos use a blue 10 px outer-eye stroke with a
-translucent slate fill, while the globe-and-cage gaze travels up to 34 SVG
-units toward the pointer for clearer feedback at the compact title size.
+The logo is the Hathi Labs origami elephant (`public/logo.svg`, drawn light on
+dark, 1062 x 631.625, so about 1.68 times wider than high; the title logo is
+56px wide, the loading logo 168px). The Stories `#gevLogo` symbol
+(`src/stories/gevLogo.js`) draws the same mark. The elephant has no pupil, so
+the pointer-gaze code in `src/logoGaze.js` finds nothing to move and the
+opening below, which needs the old eye's parts, does not play.
 The title logo is a button, "Back to live at the starting view": the world
 clock goes live and the camera flies to the view the app started from (the
 host's `homeView`, else its `startView`, else the whole planet), letting go
@@ -8647,7 +8651,7 @@ teardown abort pending connections; reconnect requests a new client secret.
 
 Voice controls bind to a protocol-independent session factory. The default WebRTC adapter carries the Realtime connection, push-to-talk, cost controls and radio handoff. Session subscriptions expose state, transcript, action call/progress/result, interruption, completion and turn-metrics events; stopping or replacing a session cancels pending actions. An active session's normal Stop publishes one idle transition, including adapters that emit their own terminal state; a restart triggered by that transition keeps ownership of its new startup state. Alternate adapters can use the same controls and action runner.
 
-The standalone app offers OpenAI and Gemini Live through the **AI Provider** setting, shared by voice and typed chat. Gemini keeps its permanent API key on the local server and mints a short-lived, single-use credential with server-owned instructions and the standalone action catalog. With no Gemini key the token route answers `503` with code `API_KEY_MISSING`, and the voice control says `Add a Gemini API key in Provider Settings` without the microphone-permission hint. Voice status and error messages keep the message as given on the session's `state` event (`sourceDetail`, English catalog text when it is the app's own, with `sourceParams` for its placeholders), beside the worded `detail`, so the voice control words them again after a language change. Typed-chat errors and the chat panel are worded once. Its native WebSocket adapter supports open microphone and push-to-talk input, streaming audio, captions and the action runner. In push-to-talk, a tool call that arrives with no input, reply or tool result outstanding is answered with a failure and never runs, and neither does any other call in the reply it starts; open-microphone turns start on Gemini's server-side activity detection, which reports no boundary to check. Switching providers ends the old conversation and releases its microphone and connection; only the input mode carries over. Gemini uses bounded shutdown draining and explicit manual restart, without automatic reconnection or a promise of uninterrupted session duration. Hosts that do not opt into the provider facade keep their default or custom adapter.
+The standalone app offers OpenAI and Gemini Live through the **AI Provider** setting, shared by voice and typed chat. A choice saved in the browser wins; without one the app starts on OpenAI, or on Gemini when `.env` sets `VITE_AI_PROVIDER=gemini` (`src/standalone/aiProvider.js`, passed as the voice `defaultProvider`), which also moves the HUD summary to Gemini. Gemini keeps its permanent API key on the local server and mints a short-lived, single-use credential with server-owned instructions and the standalone action catalog. With no Gemini key the token route answers `503` with code `API_KEY_MISSING`, and the voice control says `Add a Gemini API key in Provider Settings` without the microphone-permission hint. Voice status and error messages keep the message as given on the session's `state` event (`sourceDetail`, English catalog text when it is the app's own, with `sourceParams` for its placeholders), beside the worded `detail`, so the voice control words them again after a language change. Typed-chat errors and the chat panel are worded once. Its native WebSocket adapter supports open microphone and push-to-talk input, streaming audio, captions and the action runner. In push-to-talk, a tool call that arrives with no input, reply or tool result outstanding is answered with a failure and never runs, and neither does any other call in the reply it starts; open-microphone turns start on Gemini's server-side activity detection, which reports no boundary to check. Switching providers ends the old conversation and releases its microphone and connection; only the input mode carries over. Gemini uses bounded shutdown draining and explicit manual restart, without automatic reconnection or a promise of uninterrupted session duration. Hosts that do not opt into the provider facade keep their default or custom adapter.
 
 #### Voice panel and typed chat
 
@@ -8821,9 +8825,9 @@ through the full nearby-contact cohort.
 
 ### AI HUD Summary
 
-- HUD `SUMMARY` readout requests a five-word intelligence-style summary from `/api/openai/hud-summary` (model `OPENAI_HUD_SUMMARY_MODEL`, default `gpt-5-nano`, minimal reasoning).
+- HUD `SUMMARY` readout requests a five-word intelligence-style summary from `/api/openai/hud-summary` (model `OPENAI_HUD_SUMMARY_MODEL`, default `gpt-5-nano`, minimal reasoning). With `VITE_AI_PROVIDER=gemini` it asks `/api/gemini/hud-summary` instead (`server/providers/gemini/hud-summary.js`: model `GEMINI_HUD_SUMMARY_MODEL`, default `gemini-3.5-flash-lite`, thinking `LOW`, the key in the `x-goog-api-key` header). That route sends the same prompt and schema, parses with the same parser, and answers the same `/status` probe and keyless reply, keyed on `GEMINI_API_KEY`.
 - Input: place/street/nearby-place labels, enabled layers and `feedProvenance`, with layer names as the user sees them; outside English the narration note and per-layer state ids are left out (`overall` carries the state). No model call without a place, street or nearby-place label: the deterministic line is shown.
-- Place-name lookups: the HUD looks up place names for the view only when the summary can use them. The page asks `GET /api/openai/hud-summary/status` once; a server without an OpenAI key answers `{ configured: false }`, and the HUD then makes no reverse-geocode or Nearby Places request until the page reloads. A server without the route is asked once, and an unconfigured summary reply stops the lookups the same way. Each lookup reverse-geocodes at most two points: the view center alone below 10 km, the center and one viewport point up to 750 km, and two viewport points up to 3000 km; Nearby Places is also added below 25 km. A lookup is reused until the view center moves a quarter of the visible width, the camera's distance to the center doubles or halves, or the camera crosses one of those heights. The width is measured from the camera's distance to the view center, so terrain and tilt scale it. A reused lookup asks again only for what it did not get (a timeout, a failure, an empty answer); everything else is a cache hit. A small pan over a reused lookup repaints the last AI reply instead of asking for a new one. A host passing `cachedOnly` keeps reading every cached sample. These limits do not apply to voice context lookups.
+- Place-name lookups: the HUD looks up place names for the view only when the summary can use them. The page asks `GET /api/openai/hud-summary/status` once (`/api/gemini/hud-summary/status` with `VITE_AI_PROVIDER=gemini`); a server without the matching key (`OPENAI_API_KEY`, or `GEMINI_API_KEY` on the Gemini route) answers `{ configured: false }`, and the HUD then makes no reverse-geocode or Nearby Places request until the page reloads. A server without the route is asked once, and an unconfigured summary reply stops the lookups the same way. Each lookup reverse-geocodes at most two points: the view center alone below 10 km, the center and one viewport point up to 750 km, and two viewport points up to 3000 km; Nearby Places is also added below 25 km. A lookup is reused until the view center moves a quarter of the visible width, the camera's distance to the center doubles or halves, or the camera crosses one of those heights. The width is measured from the camera's distance to the view center, so terrain and tilt scale it. A reused lookup asks again only for what it did not get (a timeout, a failure, an empty answer); everything else is a cache hit. A small pan over a reused lookup repaints the last AI reply instead of asking for a new one. A host passing `cachedOnly` keeps reading every cached sample. These limits do not apply to voice context lookups.
 - Language: the HUD sends `locale` (part of the dedupe signature); the proxy keeps a shipped locale, English otherwise. Switching language in place drops the reply and aborts the request in flight, so the next tick asks again.
 - Reply: `{summary, feedState}` (`text.format` JSON schema, `feedState` a snapshot state or null). A view that is not nominal needs the matching `feedState`. The HUD adds its own translated tag, state first and layer names last (`STALE | … | LIVE FLIGHTS`), so the warning is never clipped. Outside English a reply falls back when it carries a feed-state id, a translated layer's English name or id, only Latin letters in a non-Latin language, or, with every feed healthy, the UNAVAILABLE word.
 - The model is asked for at most five words; the proxy keeps up to 80 characters, or 20 for Japanese and Chinese, cut at a word boundary unless the first word is longer. It does not count words, since the model reads a name like Rue de Rivoli as one. Errors and the 5 s timeout fall back to the deterministic line; a camera move during typing shows that line instead of the fragment.
@@ -8889,7 +8893,7 @@ by the mounted table in `src/ui/commandDock.test.mjs`. Only the first row can be
 empty field and a bare `>` have none; the pointer never chooses a row
 (hovering then pressing Enter runs the default, a click runs the row), and
 the arrow keys choose any row. Enter performs an action (a plan, a layer
-switch, a command, Ask GEV) only when the line asks for it outright:
+switch, a command, Ask GIS Simulator) only when the line asks for it outright:
 
 - the action's own clause starts with a verb from the one list
   (`ACTION_VERB` in `src/ui/omnibarIntent.js`, read in any letter case by
@@ -8918,12 +8922,12 @@ switch, a command, Ask GEV) only when the line asks for it outright:
   verb ("hide", "turn off", "disable") only lists what it could switch;
 - or a data layer's whole shown name or synonym alone, which names that
   layer as a command's label does ("flights", "earthquakes", "Satellite");
-- or, for Ask GEV, it is a real question: it ends with "?" (full-width
+- or, for Ask GIS Simulator, it is a real question: it ends with "?" (full-width
   "？" and Arabic "؟" too), has a word of two letters or more, and has a
   question's form (below), or two words in a
   non-Latin script; or five Han, Kana or Hangul characters ("what?", "??",
   "N Y?", "New York?", "Truth or Consequences?" and "東京都？" are not:
-  Ask GEV is offered first and Enter runs nothing; small talk such as "what's up" or "how's it going" is never one); or, without "?", it
+  Ask GIS Simulator is offered first and Enter runs nothing; small talk such as "what's up" or "how's it going" is never one); or, without "?", it
   starts with
   what/where/when/who/why/how/which followed by is, are, was, do, does,
   did, can, could, should, would, will, 's, many, much, far, long or to,
@@ -8931,14 +8935,14 @@ switch, a command, Ask GEV) only when the line asks for it outright:
   "what is", "how to", "who is it"), and is not written as a name (three
   words or more, each capitalised: "Where Is My Mind"). A line starting
   with an auxiliary and a pronoun or determiner (is it, can you, do it…)
-  asks only with "?": without it, Ask GEV is offered first and Enter runs
+  asks only with "?": without it, Ask GIS Simulator is offered first and Enter runs
   nothing ("can you show me", "is it raining in tokyo"), and with a capital
   after its first two words it is a name and searches the place ("Can You
   Imagine", "Do it Best Hardware"). "Can Tho City" and "Is Kinabalu Park"
   are places. A line
   with a comma and no "?" is a place ("Why, Arizona"), never a question.
   Any other line, small talk and question words included ("why", "help",
-  "what cheer", "List"), still offers the place row first, with Ask GEV
+  "what cheer", "List"), still offers the place row first, with Ask GIS Simulator
   after it.
 
 A whole layer name with a place after near, in, around, over, across or
@@ -8967,7 +8971,7 @@ stations", "show flights here"); without the switch the line may be a name
 ("Train Station"). A line of more than six words left over as a
 place (ten with a number in it), or of more than eight words that asks for
 nothing outright, is a sentence (pasted text, a remark): it is never sent to
-Photon, Ask GEV is offered, and so is a row that searches the whole line as a
+Photon, Ask GIS Simulator is offered, and so is a row that searches the whole line as a
 place when picked ("San Miguel de las Piedras Primera Sección"); Enter runs
 neither. A word that is
 both a bundled place's name and, alone, a command, style or layer word
@@ -8979,7 +8983,7 @@ Omnibar; a test samples about 2,000 of them. Some actions need more: sound (the 
 clearing the map, closing panels and the cockpit need a verb or their exact
 label ("turn on radio", "close all panels", "enter cockpit"; not "radio near
 tokyo" or "Radio, Tokyo"), and the microphone, sharing the view, resetting
-it and the globe view need their exact label ("Talk to GEV", "Share this
+it and the globe view need their exact label ("Talk to GIS Simulator", "Share this
 view", "Reset view", "Globe view"; not "mic", "share", "home" or "start
 over").
 Otherwise the place row is the default and moves first ("Thermal,
@@ -8988,7 +8992,7 @@ offered after it; a line with neither ("hi", "NY", "?") runs nothing. "hide ever
 Tokyo. "hide everything except flights" (or "all but", "other than", with
 "turn off", "clear" or "remove") switches off every layer that is on but
 the ones named, on Enter, or says no other layers are on; with a layer to
-keep that is not read, nothing is switched off and only Ask GEV is offered.
+keep that is not read, nothing is switched off and only Ask GIS Simulator is offered.
 While Space Missions is on, keeping either it or Satellites keeps both,
 since Space Missions draws through Satellites. "remove flights from the
 map" is "remove flights", after hide, remove,
@@ -9004,7 +9008,7 @@ after it ("Goto" is a town). A row chosen with the arrow keys is kept by its key
 arrive above it, and the default comes back if it goes away. After a row
 runs with Enter, the field empties and keeps focus for the next line on
 desktop; a tapped or clicked row lets go of it, and on the phone shell any
-row does (so the keyboard does not stay over the map), and so do Ask GEV, the mic, the cockpit, following, a guided
+row does (so the keyboard does not stay over the map), and so do Ask GIS Simulator, the mic, the cockpit, following, a guided
 walk, and any row while drawing is on (the draw tool reads Enter, Backspace
 and Esc). Escape closes the list, and on an empty, closed field lets go of
 it, so the app's own keys work again. While voice
@@ -9028,7 +9032,7 @@ with "and" are offered as their own rows. Things loaded on the map that
 match the line are offered too: a callsign, tail number or transponder
 code puts them first, and otherwise the place row keeps the top, so
 "Hamburg" goes to the city before the ship HAMBURG. An unrecognized explicit command
-stays in search. Questions can be sent through Ask GEV, which uses the
+stays in search. Questions can be sent through Ask GIS Simulator, which uses the
 existing typed chat.
 
 A host that passes `entityLookup` to `createApplicationControls`
@@ -9091,7 +9095,7 @@ range (about 1.7 km up), a park or neighbourhood from 1.4 km, a street from
 900 m, and a house or shop from 250 m, as typed coordinates are. A city or
 region with no extent is seen from 12 km or 400 km. Nothing typed is held
 back as private: what is typed goes to place suggestions, the place search
-and Ask GEV as any other line does. A place's name is six words at most, or ten
+and Ask GIS Simulator as any other line does. A place's name is six words at most, or ten
 when it has a number in it (an address: "1600 Pennsylvania Ave NW
 Washington DC 20500"). The places picked from the Omnibar's rows and chips that carry a position
 (a typed name searched as a place, or a plan's place, is not kept; the last 20:
@@ -9581,7 +9585,7 @@ apply to `public/` assets or built-preview serving.
 - A successful Pinokio install writes the owner-only `pinokio/.installed`
   marker. The nested launcher menu resolves that marker from its own directory:
   an absent marker exposes Install, a present marker exposes Start, and a
-  running server with a captured ready URL exposes Open God's Eye View. That
+  running server with a captured ready URL exposes Open GIS Intelligence Simulator. That
   default item uses Pinokio's `popout` option to open the system browser; the
   Server item keeps the launcher console. The app's framing headers are not
   relaxed for Pinokio. This does not assume all Pinokio desktop versions enforce
@@ -9605,7 +9609,7 @@ apply to `public/` assets or built-preview serving.
 - A cold OpenSky failure uses the current camera subpoint only to request a cached adsb.lol point fallback capped at 250 nm. A fresh OpenSky response or last-good cache wins; a nominally successful worldwide snapshot more than two minutes old prefers viewport-scoped adsb.lol when available, otherwise the stale source is reported honestly. The fallback is visibly source-labeled and is never presented as a worldwide snapshot.
 - GBFS proxy refuses upstream redirects (`redirect: 'manual'`; any 3xx becomes a 502 and the redirect target is logged server-side only) and enforces its 5 MB response cap while the body streams, cancelling the upstream read past the cap; CCTV health map is bounded.
 - Proxy error payloads are sanitized (no internal error details returned to clients).
-- That holds for the OpenAI and CCTV media paths too: `/api/openai/hud-summary` never relays OpenAI's own `error.message`, `/api/realtime/token` passes successful ephemeral-token responses through but answers with a fixed error when minting fails or upstream rejects the request, and a failed CCTV media fetch stores a fixed camera health `message` — `GET /api/cctv/health` serializes that field and the CCTV layer hands it to the browser in the active camera's state (`sourceMessage`), which the camera presentation folds into its meta line, so it is a client surface as much as the response body is.
+- That holds for the OpenAI and CCTV media paths too: `/api/openai/hud-summary` never relays OpenAI's own `error.message` and `/api/gemini/hud-summary` never relays Gemini's, `/api/realtime/token` passes successful ephemeral-token responses through but answers with a fixed error when minting fails or upstream rejects the request, and a failed CCTV media fetch stores a fixed camera health `message` — `GET /api/cctv/health` serializes that field and the CCTV layer hands it to the browser in the active camera's state (`sourceMessage`), which the camera presentation folds into its meta line, so it is a client surface as much as the response body is.
 - `OPENAI_API_KEY` remains server-side only and remains the default voice credential. The optional OAuth mode reads the local ChatGPT/Codex access token server-side on loopback only; the browser receives only ephemeral Realtime client secrets from `/api/realtime/token`.
 - `AISSTREAM_API_KEY` is server-side only; the browser reads the same-origin `/api/vessels` cache.
 - `/api/google/nearby-places` keeps the Google key out of Places requests issued for voice scene context.

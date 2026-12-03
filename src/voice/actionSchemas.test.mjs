@@ -92,7 +92,7 @@ test('the complete Realtime tool payload pins the manifest-generated layer relea
     // resolve_area's AREA_TIMEOUT describe what they do.
     // control_cockpit's aircraft says analyst_query can find one to name,
     // and that in Cockpit it switches the ride.
-    'adb21fc2ddccd60affda4a3b31f85c7e5d75b48533152b77c0806efd16cea485',
+    '5402fe44c7ba6c1eb923ade2c5df3ed17e5265cfa11135eafe557036e34b110e',
   );
 });
 

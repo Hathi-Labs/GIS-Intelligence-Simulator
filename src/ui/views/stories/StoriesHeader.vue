@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { t } from '../../../i18n/index.js';
+import { BRAND } from '../../../brand.js';
 import { useStoriesStore } from '../../stores/stories.js';
 import MarqueeText from '../panels/MarqueeText.vue';
 import UiButton from '../../kit/UiButton.vue';
@@ -72,11 +73,13 @@ onMounted(() => {
           :aria-label="t('Back to the globe')"
           @click="emit('home')"
         >
-          <svg class="eye" viewBox="0 0 775 520" aria-hidden="true">
+          <svg class="eye" viewBox="0 0 1062 631.625" aria-hidden="true">
             <use href="#gevLogo" />
           </svg>
         </UiButton>
-        <span class="h-word" translate="no">GOD'S EYE <b>VIEW</b></span>
+        <span class="h-word" translate="no"
+          ><b>{{ BRAND.wordmark.accent }}</b> {{ BRAND.wordmark.rest }}</span
+        >
       </div>
       <nav ref="trail" class="h-tag s-trail" :aria-label="t('Breadcrumb')">
         <template v-if="screen === 'explore'">
@@ -138,7 +141,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('Back to GEV') }}</span>
+        <span>{{ t('Back to the globe') }}</span>
       </UiButton>
       <UiButton
         v-else
@@ -155,7 +158,7 @@ onMounted(() => {
         >
           <path d="M19 12H5M11 6l-6 6 6 6" />
         </svg>
-        <span>{{ t('GEV Stories') }}</span>
+        <span>{{ t('Stories') }}</span>
       </UiButton>
     </div>
   </header>

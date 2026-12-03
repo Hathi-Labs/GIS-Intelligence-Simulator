@@ -877,7 +877,7 @@ test('every outbound first-run link opens without opener or referrer', () => {
     'utf8',
   );
   const links = view.match(/<a [^>]*target="_blank"[^>]*>/g) || [];
-  assert.ok(links.length >= 7, 'the source and Halfpixel chips are outbound');
+  assert.ok(links.length >= 2, 'the Hathi Labs and source chips are outbound');
   for (const link of links) {
     assert.match(link, /rel="noopener noreferrer"/, link);
   }
@@ -1026,7 +1026,7 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
       .createHash('sha256')
       .update(JSON.stringify(GEV_REALTIME_TOOLS))
       .digest('hex'),
-    'feabec509b83abc2bb395c826f5ffa0a19eaf1edbe3f947b570be7d7c864b017',
+    '1772d99d522f84f8768ea1b2c87ebdc3fb6ace8547e33b434c3e8df717e055dc',
     'the production voice tool contract changed',
   );
   const legacyTools = structuredClone(GEV_REALTIME_TOOLS).filter(
@@ -1157,10 +1157,10 @@ test('the voice TOOL SCHEMA matches the pinned contract — the mission mapping 
   // what they do. track_entity says a named layer that is off is turned on.
   // control_radio says what each action does (which ones make sound).
   // fly_to_location takes the place by name only; the city preset IDs are gone.
-  assert.equal(block.length, 31223, 'serialized tool schema length drifted');
+  assert.equal(block.length, 31263, 'serialized tool schema length drifted');
   assert.equal(
     crypto.createHash('sha256').update(block).digest('hex'),
-    'fbe6dbede221e9351c5b9cf5b7f23f9bd7d9441a0a976480abcdc223abbbcc04',
+    'fdf837061c5a18b7ccd39dc09521bd4d01b41ac345482c91bcd369c73a542016',
     'the first-run missions must ride EXISTING tools: no schema edit, no cache bust',
   );
   const instructions = fs.readFileSync(

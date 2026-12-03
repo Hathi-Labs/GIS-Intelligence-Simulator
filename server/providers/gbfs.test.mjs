@@ -85,7 +85,7 @@ test('GBFS upstream fetch adds ET-Client-Name for Entur and only for Entur', asy
   const entur = await headersFor(
     'https://api.entur.io/mobility/v2/gbfs/v2/kolumbusbysykkel/station_status',
   );
-  assert.equal(entur['ET-Client-Name'], 'gods-eye-view-bikeshare');
+  assert.equal(entur['ET-Client-Name'], 'gis-intelligence-simulator-bikeshare');
   assert.equal(entur['Client-Identifier'], GBFS_CLIENT_IDENTIFIER);
   const lyft = await headersFor(STATION_URL);
   assert.equal(lyft['ET-Client-Name'], undefined);
@@ -353,7 +353,10 @@ test('GBFS relays only JSON, re-serialized under a fixed type, through both serv
         }),
       );
       assert.equal(res.status, 200);
-      assert.equal(res.headers['Content-Type'], 'application/json; charset=utf-8');
+      assert.equal(
+        res.headers['Content-Type'],
+        'application/json; charset=utf-8',
+      );
       assert.equal(res.headers['Cache-Control'], 'no-store');
       assert.equal(res.body, STATION_BODY);
     }

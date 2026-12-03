@@ -51,7 +51,7 @@ test('removing the guard lets every key through', () => {
   cleanup();
 });
 
-test("a playing GEV scene's own on-globe controls keep their keys", () => {
+test("a playing Scene's own on-globe controls keep their keys", () => {
   const { root, heard, cleanup } = page();
   document.body.insertAdjacentHTML(
     'beforeend',
