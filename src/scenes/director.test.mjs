@@ -31,6 +31,7 @@ import {
   getSceneAppendRecipeById,
 } from './recipes.js';
 import { STORY_TAGS } from './storyTags.js';
+import { createDefaultProject } from './project.js';
 
 const NEPAL_ORIGINAL_SHOT_TITLES = [
   'Global Incident Context',
@@ -863,7 +864,7 @@ test('an older default project gains the complete selectable Nepal scene once', 
     assert.equal(nepal.shots.length, 25);
     assert.equal(nepal.shots[0].title, 'Global Incident Context');
     assert.equal(nepal.shots.at(-1).title, 'Final view');
-    assert.deepEqual(director._project.installedBuiltInSceneIds, ['bhote-koshi-nepal-scene']);
+    assert.deepEqual(director._project.installedBuiltInSceneIds, ['bhote-koshi-nepal-scene', 'exercise-sand-lattice']);
   } finally {
     restore();
   }
@@ -883,6 +884,58 @@ test('a previously installed Nepal scene stays deleted when its marker remains',
   }
 });
 
+test('an old saved project gains the fictional exercise beside Nepal, once, keeping its own scenes', () => {
+  // A default project saved before the exercise shipped, with a scene of the
+  // person's own: no exercise scene and no install marker for it.
+  const project = createDefaultProject();
+  project.scenes = project.scenes.filter(({ id }) => id !== 'exercise-sand-lattice');
+  project.installedBuiltInSceneIds = project.installedBuiltInSceneIds.filter(
+    (id) => id !== 'exercise-sand-lattice',
+  );
+  const own = { ...structuredClone(PROJECT_FIXTURE.scenes[0]), id: 'my-own-scene', title: 'My own scene' };
+  project.scenes.push(own);
+  const { director, storage, restore } = makeDirector({ project });
+  try {
+    const ids = director._project.scenes.map(({ id }) => id);
+    assert.equal(ids.filter((id) => id === 'exercise-sand-lattice').length, 1);
+    assert.equal(ids.indexOf('exercise-sand-lattice'), ids.indexOf('bhote-koshi-nepal-scene') + 1);
+    assert.ok(ids.includes('my-own-scene'), 'the own scene stays');
+    assert.ok(director._project.installedBuiltInSceneIds.includes('exercise-sand-lattice'));
+    const scene = director._project.scenes.find(({ id }) => id === 'exercise-sand-lattice');
+    assert.equal(scene.shots.length, 4);
+    assert.equal(scene.shots[0].layers['simulated-exercise'].enabled, true);
+    assert.deepEqual(scene.releaseLayerIds, ['simulated-exercise']);
+    assert.ok(director.hasScene('exercise-sand-lattice'));
+    // The migration was saved: the next load installs nothing twice.
+    const saved = JSON.parse(storage.getItem('godsEyeView.sceneProject.v2'));
+    assert.equal(saved.scenes.filter(({ id }) => id === 'exercise-sand-lattice').length, 1);
+    assert.ok(saved.scenes.some(({ id }) => id === 'my-own-scene'));
+  } finally {
+    restore();
+  }
+  // With the Nepal scene deleted (its marker kept) it goes beside the
+  // flights radar; a removed exercise whose marker remains stays removed.
+  const noNepal = structuredClone(PROJECT_FIXTURE);
+  noNepal.scenes[0].id = 'flights-radar';
+  noNepal.installedBuiltInSceneIds = ['bhote-koshi-nepal-scene'];
+  const second = makeDirector({ project: noNepal });
+  try {
+    const ids = second.director._project.scenes.map(({ id }) => id);
+    assert.equal(ids.includes('bhote-koshi-nepal-scene'), false);
+    assert.equal(ids.indexOf('exercise-sand-lattice'), ids.indexOf('flights-radar') + 1);
+  } finally {
+    second.restore();
+  }
+  const removed = createDefaultProject();
+  removed.scenes = removed.scenes.filter(({ id }) => id !== 'exercise-sand-lattice');
+  const third = makeDirector({ project: removed });
+  try {
+    assert.equal(third.director.hasScene('exercise-sand-lattice'), false);
+  } finally {
+    third.restore();
+  }
+});
+
 test('public defaults include Nepal without an extra standalone flood recipe', () => {
   assert.equal(SCENE_RECIPES.some((item) => item.id === 'bhote-koshi-flood'), false);
   assert.equal(SCENE_RECIPES.filter((item) => item.id === 'bhote-koshi-nepal-scene').length, 1);
@@ -899,7 +952,7 @@ test('an existing public default project gains Nepal without replacing authored 
       original.map(({ id, camera }) => ({ id, camera })));
     assert.equal(director._project.scenes[1].title, 'Nepal Flood Incident');
     assert.equal(director._project.scenes[1].shots.length, 25);
-    assert.deepEqual(director._project.installedBuiltInSceneIds, ['bhote-koshi-nepal-scene']);
+    assert.deepEqual(director._project.installedBuiltInSceneIds, ['bhote-koshi-nepal-scene', 'exercise-sand-lattice']);
   } finally { restore(); }
 });
 

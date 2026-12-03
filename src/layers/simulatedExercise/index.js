@@ -81,8 +81,7 @@ export function createSimulatedExerciseLayer({
     const items = states.map((state, i) => {
       const pos = at(state);
       const next = ahead?.[i];
-      const moves =
-        next && (next.lat !== state.lat || next.lon !== state.lon);
+      const moves = next && (next.lat !== state.lat || next.lon !== state.lon);
       return {
         id: `${SIMULATED_EXERCISE_LAYER_ID}:${state.id}`,
         pos,
@@ -202,7 +201,10 @@ export function createSimulatedExerciseLayer({
         pickable: false,
         motionClock: { kind: 'live', delayMs: 0 },
       });
-      publishBanner({ owner: SIMULATED_EXERCISE_LAYER_ID, scenarioId: scenario.id });
+      publishBanner({
+        owner: SIMULATED_EXERCISE_LAYER_ID,
+        scenarioId: scenario.id,
+      });
       draw();
       sampleGround();
       return true;

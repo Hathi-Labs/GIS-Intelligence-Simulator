@@ -15,7 +15,8 @@ const clamp = (value, lo, hi) => Math.max(lo, Math.min(hi, value));
 /** Degrees clockwise from north from `a` to `b` (short distances), or null when they coincide. */
 export function courseBetween(a, b) {
   const dLat = b.lat - a.lat;
-  const dLon = (b.lon - a.lon) * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
+  const dLon =
+    (b.lon - a.lon) * Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
   if (Math.abs(dLat) < 1e-12 && Math.abs(dLon) < 1e-12) return null;
   return ((Math.atan2(dLon, dLat) * 180) / Math.PI + 360) % 360;
 }

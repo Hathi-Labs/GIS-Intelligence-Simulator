@@ -39,7 +39,15 @@ const scenario = validateScenario({
 const byId = (states) => Object.fromEntries(states.map((s) => [s.id, s]));
 
 test('a seek lands every unit where playing up to that moment does', () => {
-  for (const target of [0, 3.37, 9.99, 12.5, 17.04, 26, SAND_LATTICE.durationSec]) {
+  for (const target of [
+    0,
+    3.37,
+    9.99,
+    12.5,
+    17.04,
+    26,
+    SAND_LATTICE.durationSec,
+  ]) {
     // Played: the director clock's 50 ms ticks, then the one on the target.
     for (let k = 0; k * 0.05 < target; k++) stateAt(SAND_LATTICE, k * 0.05);
     const played = stateAt(SAND_LATTICE, target);

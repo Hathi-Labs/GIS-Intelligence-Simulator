@@ -96,7 +96,11 @@ function checkUnit(unit, index, box, durationSec, seen) {
       `${at}.t`,
       `must be seconds in [0, ${durationSec}]`,
     );
-    need(point.t > previous, `${at}.t`, 'must be later than the waypoint before');
+    need(
+      point.t > previous,
+      `${at}.t`,
+      'must be later than the waypoint before',
+    );
     previous = point.t;
     need(
       finite(point.lat) && point.lat >= box.south && point.lat <= box.north,

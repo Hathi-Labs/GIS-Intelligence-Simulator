@@ -55,7 +55,10 @@ function setUp(t, { heights = null } = {}) {
   const drawnAt = (unitId, aheadMs = 0) =>
     toLonLatH(
       renderer.testing.drawnPosition(
-        { set: layer.testing.setId(), id: `${SIMULATED_EXERCISE_LAYER_ID}:${unitId}` },
+        {
+          set: layer.testing.setId(),
+          id: `${SIMULATED_EXERCISE_LAYER_ID}:${unitId}`,
+        },
         aheadMs,
       ),
     );
@@ -84,7 +87,10 @@ test('one icon per unit, tinted by side, none before enable', (t) => {
     assert.equal(item.rotationMode, 'course');
   }
   const sides = new Set(drawn.map((i) => i.color));
-  assert.deepEqual([...sides].sort(), [SIDE_COLORS.blue, SIDE_COLORS.red].sort());
+  assert.deepEqual(
+    [...sides].sort(),
+    [SIDE_COLORS.blue, SIDE_COLORS.red].sort(),
+  );
   const kinds = new Set(drawn.map((i) => i.image.svg));
   assert.equal(kinds.size, 2, 'tanks and infantry draw different glyphs');
   assert.deepEqual(banners, [
@@ -171,7 +177,10 @@ test('clamped at both ends of the scene, and enable draws the kept time', (t) =>
 test('units stand on the sampled terrain', async (t) => {
   const { layer, drawnAt } = setUp(t, { heights: () => 250 });
   layer.enable();
-  assert.ok(Math.abs(drawnAt('blue-armour-1').height - 4) < 0.01, 'height 0 until answered');
+  assert.ok(
+    Math.abs(drawnAt('blue-armour-1').height - 4) < 0.01,
+    'height 0 until answered',
+  );
   await new Promise((resolve) => setTimeout(resolve, 0));
   await new Promise((resolve) => setTimeout(resolve, 0));
   assert.ok(Math.abs(drawnAt('blue-armour-1').height - 254) < 0.01);
@@ -223,7 +232,11 @@ test('disable disposes everything; a late height answer draws nothing', async (t
   assert.deepEqual(renderer.testing.sets(), []);
   assert.equal(layer.testing.grounds(), null);
   director.publish(tick(9));
-  assert.deepEqual(renderer.testing.sets(), [], 'the clock draws nothing while off');
+  assert.deepEqual(
+    renderer.testing.sets(),
+    [],
+    'the clock draws nothing while off',
+  );
   layer.destroy();
   assert.equal(director.listeners, 0, 'destroy leaves the clock');
 });

@@ -483,11 +483,14 @@ const layers = [
 
 /**
  * Catalog layers deliberately outside voice, with the reason. The Bhote Koshi
- * pair belong to a scripted scene and are driven by `control_scene`.
+ * pair belong to a scripted scene and are driven by `control_scene`; the
+ * simulated exercise belongs to its Story.
  */
 export const VOICE_OFF_LAYERS = Object.freeze({
   'bhote-koshi-2026': 'scene-driven event layer (control_scene)',
   'bhote-koshi-locator': 'scene-driven event layer (control_scene)',
+  // Fictional units, drawn only inside their own story.
+  'simulated-exercise': 'fictional story-only exercise layer (Stories)',
   // The Realtime prompt is at its 55,500-character budget; voice toggle and
   // query for this layer wait until there is room.
   'drone-airspace':

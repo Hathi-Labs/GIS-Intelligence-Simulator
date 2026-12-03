@@ -31,6 +31,7 @@ export const LAYER_NAME_KEYS = Object.freeze({
   'local-firms': msg('FIRMS Active Fires'),
   'local-adsb': msg('Local ADS-B'),
   'osm-places': msg('OSM Places'),
+  'simulated-exercise': msg('Simulated Exercise'),
   transit: msg('Transit'),
   rail: msg('Rail'),
   'recent-imagery': msg('Recent Imagery'),
