@@ -4949,5 +4949,20 @@
   "Hide {layer} rows": "Скрыть строки слоя {layer}",
   "Near {item}": "Рядом с {item}",
   "All airlines and types": "Все авиакомпании и типы",
-  "Only {codes}": "Только {codes}"
+  "Only {codes}": "Только {codes}",
+  "Exercise Sand Lattice (simulated)": "Учения Sand Lattice (симуляция)",
+  "Exercise area": "Район учений",
+  "Blue Force advances": "Синие наступают",
+  "Red Force holds, then repositions": "Красные удерживают позиции, затем перемещаются",
+  "Both forces regroup": "Обе стороны перегруппировываются",
+  "Simulated exercise · fictional units and data": "Симуляция учений · вымышленные подразделения и данные",
+  "Simulated units (fictional)": "Условные подразделения (вымышленные)",
+  "Blue Force and Red Force units are invented for this exercise: their names, positions, routes and timings are fictional. Only the terrain and imagery are real.": "Подразделения синих и красных придуманы для этих учений: их названия, позиции, маршруты и время вымышлены. Реальны только рельеф и снимки.",
+  "A fictional training exercise on real desert terrain in Rajasthan: Blue Force and Red Force manoeuvre, hold and regroup. All units and data are invented.": "Вымышленные учения на реальной пустынной местности в Раджастхане: синие и красные маневрируют, удерживают позиции и перегруппировываются. Все подразделения и данные придуманы.",
+  "Exercise Sand Lattice is a fictional training exercise. All units, positions, routes and timings are invented.": "Учения Sand Lattice вымышлены. Все подразделения, позиции, маршруты и время придуманы.",
+  "Blue Force advances north-east across open desert.": "Синие наступают на северо-восток по открытой пустыне.",
+  "Red Force holds its line, then repositions to the east.": "Красные удерживают свой рубеж, затем перемещаются на восток.",
+  "Both forces halt and regroup. The exercise ends.": "Обе стороны останавливаются и перегруппировываются. Учения завершены.",
+  "Exercise Sand Lattice, Blue Force, Red Force and every unit, position, route and timing shown are invented for an internal demo. Nothing here is a real operation, unit or installation. Only the terrain and the satellite imagery are real.": "Учения Sand Lattice, синие, красные и все показанные подразделения, позиции, маршруты и время придуманы для внутренней демонстрации. Ничто из этого не является реальной операцией, подразделением или объектом. Реальны только рельеф и спутниковые снимки.",
+  "Simulated Exercise": "Симуляция учений"
 }

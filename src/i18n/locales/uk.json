@@ -4949,5 +4949,20 @@
   "Hide {layer} rows": "Сховати рядки шару {layer}",
   "Near {item}": "Поблизу {item}",
   "All airlines and types": "Усі авіакомпанії та типи",
-  "Only {codes}": "Лише {codes}"
+  "Only {codes}": "Лише {codes}",
+  "Exercise Sand Lattice (simulated)": "Навчання Sand Lattice (симуляція)",
+  "Exercise area": "Район навчань",
+  "Blue Force advances": "Сині наступають",
+  "Red Force holds, then repositions": "Червоні утримують позиції, потім переміщуються",
+  "Both forces regroup": "Обидві сторони перегруповуються",
+  "Simulated exercise · fictional units and data": "Симуляція навчань · вигадані підрозділи та дані",
+  "Simulated units (fictional)": "Умовні підрозділи (вигадані)",
+  "Blue Force and Red Force units are invented for this exercise: their names, positions, routes and timings are fictional. Only the terrain and imagery are real.": "Підрозділи синіх і червоних вигадані для цих навчань: їхні назви, позиції, маршрути й час вигадані. Справжні лише рельєф і знімки.",
+  "A fictional training exercise on real desert terrain in Rajasthan: Blue Force and Red Force manoeuvre, hold and regroup. All units and data are invented.": "Вигадані навчання на справжній пустельній місцевості в Раджастхані: сині й червоні маневрують, утримують позиції та перегруповуються. Усі підрозділи й дані вигадані.",
+  "Exercise Sand Lattice is a fictional training exercise. All units, positions, routes and timings are invented.": "Навчання Sand Lattice вигадані. Усі підрозділи, позиції, маршрути й час вигадані.",
+  "Blue Force advances north-east across open desert.": "Сині наступають на північний схід відкритою пустелею.",
+  "Red Force holds its line, then repositions to the east.": "Червоні утримують свій рубіж, потім переміщуються на схід.",
+  "Both forces halt and regroup. The exercise ends.": "Обидві сторони зупиняються й перегруповуються. Навчання завершено.",
+  "Exercise Sand Lattice, Blue Force, Red Force and every unit, position, route and timing shown are invented for an internal demo. Nothing here is a real operation, unit or installation. Only the terrain and the satellite imagery are real.": "Навчання Sand Lattice, сині, червоні та всі показані підрозділи, позиції, маршрути й час вигадані для внутрішньої демонстрації. Ніщо з цього не є справжньою операцією, підрозділом чи об’єктом. Справжні лише рельєф і супутникові знімки.",
+  "Simulated Exercise": "Симуляція навчань"
 }

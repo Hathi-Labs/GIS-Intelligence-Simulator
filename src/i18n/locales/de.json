@@ -4731,5 +4731,20 @@
   "Hide {layer} rows": "Zeilen von {layer} ausblenden",
   "Near {item}": "In der Nähe von {item}",
   "All airlines and types": "Alle Airlines und Typen",
-  "Only {codes}": "Nur {codes}"
+  "Only {codes}": "Nur {codes}",
+  "Exercise Sand Lattice (simulated)": "Übung Sand Lattice (simuliert)",
+  "Exercise area": "Übungsgebiet",
+  "Blue Force advances": "Blaue Kräfte rücken vor",
+  "Red Force holds, then repositions": "Rote Kräfte halten, dann Stellungswechsel",
+  "Both forces regroup": "Beide Seiten sammeln sich",
+  "Simulated exercise · fictional units and data": "Simulierte Übung · fiktive Einheiten und Daten",
+  "Simulated units (fictional)": "Simulierte Einheiten (fiktiv)",
+  "Blue Force and Red Force units are invented for this exercise: their names, positions, routes and timings are fictional. Only the terrain and imagery are real.": "Die Einheiten der Blauen und Roten Kräfte sind für diese Übung erfunden: ihre Namen, Positionen, Routen und Zeiten sind fiktiv. Nur Gelände und Bilder sind echt.",
+  "A fictional training exercise on real desert terrain in Rajasthan: Blue Force and Red Force manoeuvre, hold and regroup. All units and data are invented.": "Eine fiktive Übung auf echtem Wüstengelände in Rajasthan: Blaue und Rote Kräfte manövrieren, halten und sammeln sich. Alle Einheiten und Daten sind erfunden.",
+  "Exercise Sand Lattice is a fictional training exercise. All units, positions, routes and timings are invented.": "Die Übung Sand Lattice ist eine fiktive Übung. Alle Einheiten, Positionen, Routen und Zeiten sind erfunden.",
+  "Blue Force advances north-east across open desert.": "Die Blauen Kräfte rücken über offene Wüste nach Nordosten vor.",
+  "Red Force holds its line, then repositions to the east.": "Die Roten Kräfte halten ihre Linie und wechseln dann nach Osten.",
+  "Both forces halt and regroup. The exercise ends.": "Beide Seiten halten an und sammeln sich. Die Übung endet.",
+  "Exercise Sand Lattice, Blue Force, Red Force and every unit, position, route and timing shown are invented for an internal demo. Nothing here is a real operation, unit or installation. Only the terrain and the satellite imagery are real.": "Die Übung Sand Lattice, die Blauen und Roten Kräfte sowie jede gezeigte Einheit, Position, Route und Zeit sind für eine interne Demo erfunden. Nichts davon ist eine echte Operation, Einheit oder Anlage. Nur das Gelände und die Satellitenbilder sind echt.",
+  "Simulated Exercise": "Simulierte Übung"
 }
