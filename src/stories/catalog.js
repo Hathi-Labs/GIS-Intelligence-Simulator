@@ -60,6 +60,13 @@ const LAYER_FACTS = {
       ],
     ],
   },
+  'simulated-exercise': {
+    label: msg('Simulated units (fictional)'),
+    about: msg(
+      'Blue Force and Red Force units are invented for this exercise: their names, positions, routes and timings are fictional. Only the terrain and imagery are real.',
+    ),
+    sources: [],
+  },
   traffic: {
     label: msg('Traffic'),
     about: msg('Road traffic; live congestion needs your own TomTom key.'),
@@ -168,6 +175,25 @@ const SCENE_CONTEXT = {
       'A visualization of the 26 August 2026 Bhote Koshi outburst flood, not an official hazard model. The historical (2021) and post-event views are Vantor WorldView imagery; the river’s path is GeoPera’s reconstruction. Witness clips link to their original posts, and their capture times are unverified.',
     ),
   },
+  // A fictional training exercise (src/scenes/exerciseRecipe.js). Each
+  // chapter carries a caption, by its index; the first says it is fictional.
+  'exercise-sand-lattice': {
+    description: msg(
+      'A fictional training exercise on real desert terrain in Rajasthan: Blue Force and Red Force manoeuvre, hold and regroup. All units and data are invented.',
+    ),
+    area: { lat: 27.25, lon: 73.175, alt: 60000 },
+    captions: [
+      msg(
+        'Exercise Sand Lattice is a fictional training exercise. All units, positions, routes and timings are invented.',
+      ),
+      msg('Blue Force advances north-east across open desert.'),
+      msg('Red Force holds its line, then repositions to the east.'),
+      msg('Both forces halt and regroup. The exercise ends.'),
+    ],
+    background: msg(
+      'Exercise Sand Lattice, Blue Force, Red Force and every unit, position, route and timing shown are invented for an internal demo. Nothing here is a real operation, unit or installation. Only the terrain and the satellite imagery are real.',
+    ),
+  },
 };
 
 /** A shipped scene's context, from its own entry and its layers' facts. */
@@ -217,6 +243,8 @@ function shippedStory(recipe) {
     pitch: -80,
   };
   const context = sceneContext(recipe);
+  // A chapter's caption, by its index, as its place is.
+  const captions = SCENE_CONTEXT[recipe.id]?.captions ?? [];
   let at = 0;
   const chapters = path.map((shot, i) => {
     const chapter = {
@@ -224,7 +252,7 @@ function shippedStory(recipe) {
       wallMs: at,
       shot: i + 1,
       title: shot.title ?? context.places[i] ?? null,
-      caption: '',
+      caption: captions[i] ?? '',
     };
     at += ((shot.duration ?? 4) + (shot.hold ?? 0)) * 1000;
     return chapter;
@@ -245,6 +273,7 @@ function shippedStory(recipe) {
     chapters,
     events: [],
     places,
+    captions,
     ...rest,
   };
 }

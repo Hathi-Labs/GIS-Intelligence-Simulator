@@ -1501,6 +1501,23 @@
 #gev-stories .scr-story.expanded .ov-ctxbtn {
   display: inline-flex;
 }
+/* A simulated exercise's banner (SimulatedBanner.vue): top centre of the
+   map for as long as its fictional units are drawn. */
+#gev-stories .ov-simulated {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 196, 77, 0.6);
+  border-radius: 999px;
+  background: rgba(36, 26, 4, 0.86);
+  color: #ffd27a;
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+  pointer-events: none;
+}
 #gev-stories .timeline {
   position: relative;
   z-index: 4;

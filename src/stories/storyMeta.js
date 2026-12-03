@@ -24,6 +24,12 @@ export const META = {
     region: 'South Asia',
     place: 'Nepal Bhote Koshi river',
   },
+  // Fictional: no topic, so no topic chip; found by its own words.
+  'gev:exercise-sand-lattice': {
+    topics: [],
+    region: 'South Asia',
+    place: 'Exercise Sand Lattice simulated fictional Thar desert Rajasthan',
+  },
   'gev:flights-radar': {
     topics: ['Flights'],
     region: 'Global',
