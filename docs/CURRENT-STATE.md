@@ -4759,7 +4759,7 @@ zoom the page. While the on-screen keyboard is up, the shell writes its
 height to `--mobile-keyboard-inset` (from `visualViewport`) and the dock rises
 above it. An open sheet hides the dock.
 
-The phone logo is 58px wide (about 39px high), aligned with the top controls.
+The phone logo is 58px wide (about 35px high), aligned with the top controls.
 The shared contact picker preserves exact picks. For a coarse primary pointer
 that misses onto the map surface, it searches at most eight hits in a 14px square
 and accepts the first registered layer hit, stopping at non-map objects. Civil
@@ -5997,9 +5997,12 @@ still release camera work that it owns through its normal teardown.
 
 ## Title logo, start view and opening
 
-The title and loading logos use a blue 10 px outer-eye stroke with a
-translucent slate fill, while the globe-and-cage gaze travels up to 34 SVG
-units toward the pointer for clearer feedback at the compact title size.
+The logo is the Hathi Labs origami elephant (`public/logo.svg`, drawn light on
+dark, 1062 x 631.625, so about 1.68 times wider than high; the title logo is
+56px wide, the loading logo 168px). The Stories `#gevLogo` symbol
+(`src/stories/gevLogo.js`) draws the same mark. The elephant has no pupil, so
+the pointer-gaze code in `src/logoGaze.js` finds nothing to move and the
+opening below, which needs the old eye's parts, does not play.
 The title logo is a button, "Back to live at the starting view": the world
 clock goes live and the camera flies to the view the app started from (the
 host's `homeView`, else its `startView`, else the whole planet), letting go
