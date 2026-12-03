@@ -883,27 +883,20 @@ test('every outbound first-run link opens without opener or referrer', () => {
   }
 });
 
-test('the Stories announcement waits behind the welcome card', () => {
-  const css = fs.readFileSync(
-    new URL('./ui/styles/first-run.css', import.meta.url),
-    'utf8',
-  );
-  // Hidden, not consumed: the popup keeps its unseen state and appears once
-  // the card is dismissed.
-  assert.match(
-    css,
-    /body:is\(\.launcher-shown \*, #first-run-launcher\) #gev-stories #hPop,\s*body\.first-run-opening-stories #gev-stories #hPop \{\s*visibility: hidden;\s*pointer-events: none;\s*\}/,
-  );
-  // The selector only works while Stories still renders the popup as #hPop
-  // inside #gev-stories.
+test('Stories no longer announces itself with a popup', () => {
   const stories = fs.readFileSync(
     new URL('./ui/views/StoriesView.vue', import.meta.url),
     'utf8',
   );
-  const root = stories.indexOf('<div id="gev-stories"');
-  const popup = stories.indexOf('id="hPop"');
-  assert.ok(root >= 0, 'StoriesView renders #gev-stories');
-  assert.ok(popup > root, 'StoriesView renders #hPop inside #gev-stories');
+  assert.ok(stories.includes('id="hStories"'), 'the STORIES entry stays');
+  assert.ok(!stories.includes('id="hPop"'), 'no "NEW: Stories" popup');
+  // The welcome's page-root class (`launcher-shown`) still has a rule in
+  // first-run.css (dead since the popup went; removed with the welcome view).
+  const css = fs.readFileSync(
+    new URL('./ui/styles/first-run.css', import.meta.url),
+    'utf8',
+  );
+  assert.match(css, /\.launcher-shown \*/);
 });
 
 test('the card closes without a keyboard: the ESC hint is a button, kept on phones', async () => {

@@ -11,6 +11,9 @@ import UiButton from '../../kit/UiButton.vue';
 const store = useStoriesStore();
 // A scene saved on this device only: a link to it opens nothing elsewhere.
 const localOnly = computed(() => !!store.byId(store.storyId)?.mine);
+// Open hands the scene to the Authoring panel; a page that hides it has no Open.
+const canOpenInGev =
+  !globalThis.document?.getElementById('scene-panel')?.hidden;
 
 async function share() {
   const url = store.controller.shareLink();
@@ -27,6 +30,7 @@ async function share() {
   <div id="ovRail" class="ov ov-rail">
     <!-- The scene opens in GEV's Scenes panel. -->
     <UiButton
+      v-if="canOpenInGev"
       id="railGev"
       class="rail-btn rail-gev"
       :aria-label="t('Open this moment in GEV')"

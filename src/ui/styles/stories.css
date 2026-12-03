@@ -418,15 +418,6 @@
     font-size: 11px;
     letter-spacing: 0.08em;
   }
-  #gev-stories .h-pop {
-    top: 62px;
-    right: 58px;
-    left: 12px;
-    width: auto;
-  }
-  #gev-stories .h-pop::before {
-    right: 44px;
-  }
 }
 #gev-stories .scr-explore,
 #gev-stories .scr-story {
@@ -3519,11 +3510,6 @@
   #gev-stories .pk-facts {
     -webkit-mask: linear-gradient(90deg, #000 85%, transparent);
     mask: linear-gradient(90deg, #000 85%, transparent);
-  }
-}
-@container app (min-width: 701px) and (max-width: 1000px) {
-  #gev-stories .h-pop {
-    top: 136px;
   }
 }
 #gev-stories .ex-filter {

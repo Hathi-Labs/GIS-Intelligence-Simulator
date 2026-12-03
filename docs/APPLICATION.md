@@ -390,7 +390,12 @@ Provider Settings. A page places each Vue view in `src/ui/views` with a host,
 screen (`#loading-screen` with a `.loader-status` line) as static markup so it
 paints before any script runs. `createApplication()` renders the views before
 anything reads the page; `omitViews` names views the application leaves out,
-such as `provider-settings`, and their hosts are removed. Leaving out
+such as `provider-settings`, and their hosts are removed. The standalone
+application leaves out `welcome` (`STANDALONE_OMITTED_VIEWS` in
+`src/standalone/application.js`), so a first launch opens on the globe with no
+Welcome card, unless the address carries `?welcome=1` (the first-run QA scripts
+replay it that way). The `data-gev-view="welcome"` host stays in `index.html`
+(`applicationHtml.test.mjs` pins the host list) and is removed at startup. Leaving out
 `layer-panels` also leaves out the scene sharing dialogs it draws. If the host
 supplies its own Data Layers markup, Context opens it without applying the
 stock Suggestions filter. Omitting `scene-chrome` removes the before/after

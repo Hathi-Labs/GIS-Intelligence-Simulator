@@ -501,19 +501,7 @@ const COMMANDS = Object.freeze([
       name: 'Utilities',
     },
   ),
-  cmd(
-    'open-authoring',
-    msg('Open Authoring'),
-    'authoring scenes panel open',
-    'movie',
-    {
-      kind: 'panel',
-      action: 'open',
-      side: 'left',
-      item: 'scene-panel',
-      name: 'Authoring',
-    },
-  ),
+  // No 'Open Authoring' row: the Authoring panel is hidden in the standalone app.
   cmd(
     'open-display',
     msg('Open Visual'),

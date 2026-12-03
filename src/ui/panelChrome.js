@@ -305,6 +305,9 @@ export class PanelChrome {
   ) {
     const panelEl = document.getElementById(panelId);
     if (!panelEl) return;
+    // A `hidden` panel is not offered (no rail item, not drawn): nothing opens it,
+    // so a path that names it cannot close the panel that is showing.
+    if (panelEl.hidden && !collapsed) return;
     if (explicit && !restore)
       this.shareLinkManager?.claimRestoreLane?.('panel', panelId);
     const nextCollapsed = Boolean(collapsed);

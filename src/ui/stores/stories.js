@@ -42,7 +42,6 @@ export const useStoriesStore = defineStore('stories', {
     hint: '',
     toast: '',
     openedToast: null,
-    popSeen: false,
     hintSeen: false,
     sheetHintSeen: false,
     controller: null,
