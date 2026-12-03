@@ -15,6 +15,7 @@ import {
   installScopeMask,
   destroyScopeMask,
   setScopeMaskEnabled,
+  isScopeMaskEnabled,
   setScopeMaskFeather,
   SCOPE_FEATHER_RATIO_DEFAULT,
   getScopeMaskFeather,
@@ -31,7 +32,17 @@ import { KEYHOLE_OUTER_RADIUS } from './celestialRing.js';
 import { bindFakeCesiumScene } from './testSupport/fakeCesiumScene.mjs';
 import { SCOPE_FEATHER_RATIO_MAX, clampScopeFeatherPct } from './scopeMaskPolicy.js';
 
-beforeEach(() => _resetScopeMaskForTest());
+// The mask starts off on a first load; these tests are about drawing it, so
+// each begins with it switched on.
+beforeEach(() => {
+  _resetScopeMaskForTest();
+  setScopeMaskEnabled(true);
+});
+
+test('the mask starts off, so a first load is a plain globe', () => {
+  _resetScopeMaskForTest();
+  assert.equal(isScopeMaskEnabled(), false);
+});
 
 test('geometry anchors the visible edge to the shared keyhole radius', () => {
   const geo = scopeMaskGeometry(1440, 860, 0.4);

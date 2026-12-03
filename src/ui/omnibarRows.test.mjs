@@ -25,8 +25,6 @@ function stepOutcome(step) {
       return `fly(${step.place})`;
     case 'layer':
       return `layer(${step.layer.id},${step.enabled ? 'on' : 'off'})`;
-    case 'style':
-      return `style(${step.style})`;
     case 'stack':
       return `map(${step.stack})`;
     case 'camera':
@@ -68,12 +66,6 @@ function outcome(text, { on = [], places = [] } = {}) {
 // `nothing` means Enter runs nothing.
 const OUTCOMES = [
   // A switch after what it switches is a switch, never a place.
-  ['noir off', 'style(normal)'],
-  ['Noir off', 'style(normal)'],
-  ['noir on', 'style(noir)'],
-  ['turn off noir', 'style(normal)'],
-  ['thermal off', 'style(normal)'],
-  ['night vision off', 'style(normal)'],
   ['orbit off', 'camera(stop)'],
   ['osm off', 'nothing'],
   ['hud off', 'hud(off)'],
@@ -98,7 +90,7 @@ const OUTCOMES = [
   ['Paris, Texas.', 'search(Paris, Texas.)'],
   ['Washington D.C.', 'search(Washington D.C.)'],
   ['please', 'search(please)'],
-  // Ask GEV (a billed call) needs a question, not a name.
+  // Ask GIS Simulator (a billed call) needs a question, not a name.
   ['Do it Best Hardware', 'search(Do it Best Hardware)'],
   ['Can You Imagine', 'search(Can You Imagine)'],
   ['Is This It', 'search(Is This It)'],
@@ -146,7 +138,7 @@ const OUTCOMES = [
   ['Toggle Inn', 'search(Toggle Inn)'],
   ['Disable Canyon', 'search(Disable Canyon)'],
   ['remove island', 'nothing'],
-  ['show noir and show cctv', 'style(noir) + layer(cctv,on)'],
+  ['show osm and show cctv', 'map(osm) + layer(cctv,on)'],
   // a name with "?" is offered to GEV,
   // never sent; a question's form is.
   ['New York?', 'nothing'],
@@ -162,7 +154,7 @@ const OUTCOMES = [
   // and addresses with numbers are places.
   ['turn on radio in tokyo', 'fly(tokyo) + radio(enable)'],
   ['enable radio in tokyo', 'fly(tokyo) + radio(enable)'],
-  ['turn on noir in tokyo', 'fly(tokyo) + style(noir)'],
+  ['turn on osm in tokyo', 'fly(tokyo) + map(osm)'],
   ['how do I share', 'guide'],
   ['how do I sha', 'nothing'],
   ['Sachsenhausen', 'search(Sachsenhausen)'],
@@ -178,7 +170,7 @@ const OUTCOMES = [
   ['Start Point noir', 'search(Start Point noir)'],
   ['Track Hill noir', 'search(Track Hill noir)'],
   ['Open Bay north up', 'search(Open Bay north up)'],
-  ['show noir', 'style(noir)'],
+  ['show osm', 'map(osm)'],
   ['play radio tokyo', 'fly(tokyo) + radio(enable)'],
   ["what's up", "search(what's up)"],
   ["how's it going", "search(how's it going)"],
@@ -240,8 +232,8 @@ test('"show flights" with Live Flights on offers Live Flights, not Military Flig
   assert.equal(outcome('show military'), 'layer(military,on)');
 });
 
-test('a layer near a place cannot admit an unrelated bare style step', () => {
-  assert.doesNotMatch(outcome('flights near Austin and noir'), /style\(noir\)/);
+test('a layer near a place cannot admit an unrelated bare map step', () => {
+  assert.doesNotMatch(outcome('flights near Austin and osm'), /map\(osm\)/);
   assert.equal(
     outcome('flights near Austin'),
     'fly(austin) + layer(flights,on)',
@@ -377,14 +369,13 @@ test('a pasted sentence is never sent to the place service', () => {
     'I went to the store yesterday and it was really great',
     'we saw so many flights over the city and it was loud',
     'Show radio stations',
-    'noir off',
     'can you show me',
   ])
     assert.equal(omnibar.placeQuery(text), null, text);
   assert.equal(omnibar.placeQuery('Tokyo traffic'), 'Tokyo traffic');
   assert.equal(omnibar.placeQuery('flights near Tokyo.'), 'tokyo');
   assert.equal(omnibar.placeQuery('Paris, Texas.'), 'Paris, Texas.');
-  assert.equal(omnibar.placeQuery('go to Paris, noir'), 'paris');
+  assert.equal(omnibar.placeQuery('go to Paris, osm'), 'paris');
   assert.equal(omnibar.placeQuery('turn on radio in tokyo'), 'tokyo');
   assert.equal(omnibar.placeQuery('Sachsenhausen'), 'Sachsenhausen');
 });
@@ -392,9 +383,6 @@ test('a pasted sentence is never sent to the place service', () => {
 // The wording people use reaches each feature's own walk, and Enter starts
 // it.
 const GUIDE_PHRASES = [
-  ['how do i change the map style', 'styles'],
-  ['how to change the visual style', 'styles'],
-  ['show me how to use night vision', 'styles'],
   ['how do i turn on the hud', 'hud'],
   ['how do i hide the hud', 'hud'],
   ['how do i tilt', 'tilt'],

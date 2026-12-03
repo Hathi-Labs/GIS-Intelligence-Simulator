@@ -195,21 +195,16 @@ test('place names holding a command word are places, or ambiguous at most', () =
   for (const text of [
     'Radio City Music Hall',
     'Radio Free Europe',
-    'Thermal, California',
     'Tilt Cove',
     'Hud Valley',
     'tokyo traffic',
   ])
     assert.equal(read(text).ambiguous, true, text);
   // A verb, a joining "and" or "near" makes it a plan.
-  // Keywords nobody asked for, joined to the rest of a name, leave the
-  // whole line a place first too ("Storm Lake and Spencer").
-  assert.equal(read('noir and tokyo').ambiguous, true);
   for (const text of [
     'flights near austin',
     'show traffic in tokyo',
     'tilt and go to cove',
-    'show noir and tokyo',
   ])
     assert.equal(read(text).ambiguous, false, text);
 });
@@ -331,7 +326,7 @@ test('a "go to" clause is all place, and radio verbs apply to the radio', () => 
   assert.deepEqual(read('enter the cockpit view'), [{ kind: 'cockpit' }]);
   // Only a real question asks GEV by default; small talk goes there too.
   assert.equal(parseOmnibar('hi', matchNamed).asks, false);
-  // Small talk is no question: it may be a place, with Ask GEV after it.
+  // Small talk is no question: it may be a place, with Ask GIS Simulator after it.
   assert.equal(parseOmnibar('hi', matchNamed).question, false);
   assert.equal(parseOmnibar('what is here', matchNamed).asks, true);
   // A long line is not split word by word into a layer and a place.
@@ -346,13 +341,13 @@ test('a "go to" clause is all place, and radio verbs apply to the radio', () => 
 test('a request ending a "go to" clause is peeled off, and the line is ambiguous', () => {
   const read = (text) => parseOmnibar(text, matchNamed);
   for (const [text, place, step] of [
-    ['go to tokyo in noir', 'tokyo', { kind: 'style', style: 'noir' }],
-    ['go to tokyo, noir', 'tokyo', { kind: 'style', style: 'noir' }],
+    ['go to tokyo in osm', 'tokyo', { kind: 'stack', stack: 'osm' }],
+    ['go to tokyo, osm', 'tokyo', { kind: 'stack', stack: 'osm' }],
     ['go to Tokyo, north up', 'tokyo', { kind: 'camera', act: 'northUp' }],
     [
-      'take me to Austin in thermal',
+      'take me to Austin in esri',
       'austin',
-      { kind: 'style', style: 'thermal' },
+      { kind: 'stack', stack: 'esri-imagery' },
     ],
     [
       'go to London with flights',
@@ -383,10 +378,10 @@ test('a request ending a "go to" clause is peeled off, and the line is ambiguous
     assert.equal(read(text).steps.length, 1, text);
   // A joining word left alone names no place.
   assert.deepEqual(
-    layersOf(read('go to Austin and show flights in noir').steps),
+    layersOf(read('go to Austin and show flights in osm').steps),
     [
       { kind: 'place', place: 'austin' },
-      { kind: 'style', style: 'noir' },
+      { kind: 'stack', stack: 'osm' },
       { kind: 'layer', id: 'flights', enabled: true },
     ],
   );

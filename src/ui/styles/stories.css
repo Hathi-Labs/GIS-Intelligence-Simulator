@@ -55,8 +55,8 @@
   color: var(--text-secondary);
 }
 #gev-stories .eye {
-  width: 34px;
-  height: 23px;
+  width: 30px;
+  height: 30px;
   flex: none;
 }
 #gev-stories .static {
@@ -125,13 +125,13 @@
 }
 #gev-stories .h-brand-row .eye,
 #gev-stories .s-home .eye {
-  width: 52px;
-  height: 35px;
+  width: 56px;
+  height: 33px;
   filter: drop-shadow(0 0 12px rgba(0, 246, 255, 0.5));
 }
 #gev-stories .h-word {
-  font: 600 26px var(--font-mono);
-  letter-spacing: 8px;
+  font: 600 18px var(--font-mono);
+  letter-spacing: 3px;
   color: var(--text-primary);
   text-shadow: 0 0 30px var(--accent-glow);
   white-space: nowrap;
@@ -400,7 +400,7 @@
   }
   #gev-stories .h-brand-row .eye {
     width: 58px;
-    height: 39px;
+    height: 35px;
   }
   #gev-stories .h-right {
     margin-left: auto;
@@ -532,8 +532,8 @@
     display: none;
   }
   #gev-stories .s-head .h-brand-row .eye {
-    width: 40px;
-    height: 27px;
+    width: 46px;
+    height: 28px;
   }
   #gev-stories .s-back,
   #gev-stories .s-mtitle,
@@ -1273,7 +1273,7 @@
   white-space: nowrap;
 }
 #gev-stories .rail-gev .ic .eye {
-  width: 26px;
+  width: 30px;
   height: 18px;
   filter: drop-shadow(0 0 6px rgba(0, 246, 255, 0.45));
 }

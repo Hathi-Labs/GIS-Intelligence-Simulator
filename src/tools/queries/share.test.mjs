@@ -26,7 +26,7 @@ test('links open the app looking straight down on the area', async () => {
   });
   assert.equal(
     result.summary,
-    `Open 5 km around 30.267, -97.743 in God's Eye View: ${url.href}`,
+    `Open 5 km around 30.267, -97.743 in GIS Intelligence Simulator: ${url.href}`,
   );
 });
 
@@ -90,12 +90,13 @@ test('links carry a camera, style, map and an entity to follow', async () => {
     area: { lat: 25, lon: 121, radius_km: 200 },
     camera: { pitch_deg: -40, heading_deg: 350 },
     layers: ['ais-live-vessels'],
+    // A retired look (FLIR) opens on Normal.
     style: 'thermal',
     map: 'esri-imagery',
     follow: { kind: 'military_aircraft', id: 'AE1234' },
   });
   const params = new URLSearchParams(new URL(result.data.url).hash.slice(1));
-  assert.equal(params.get('style'), 'flir');
+  assert.equal(params.get('style'), 'normal');
   assert.deepEqual(viewFromParams(params), result.data.view);
   assert.deepEqual(result.data.view.layers, ['ais-live-vessels', 'military']);
   assert.deepEqual(result.data.view.follow, {
@@ -107,7 +108,10 @@ test('links carry a camera, style, map and an entity to follow', async () => {
     camera: { lat: 48.8584, lon: 2.2945, altitude_m: 1200, pitch_deg: -30 },
   });
   assert.equal(camera.data.view.camera.altitude_m, 1200);
-  assert.match(camera.summary, /^Open 48\.858, 2\.295 in God's Eye View: /);
+  assert.match(
+    camera.summary,
+    /^Open 48\.858, 2\.295 in GIS Intelligence Simulator: /,
+  );
   await assert.rejects(
     catalog.call('show_in_gods_eye_view', { layers: ['flights'] }),
     /Give a view, an area, or a camera with lat and lon/,

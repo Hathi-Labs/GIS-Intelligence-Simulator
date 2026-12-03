@@ -52,7 +52,7 @@ const RIGHT_STACK_OBSTACLE_SELECTOR = [
   '#gev-stories .gs-entry',
   ...SHARED_STACK_OBSTACLES,
   '#cockpit-signal-stream',
-  // The "NEW: GEV Stories" card under the Stories button: panels start below
+  // The "NEW: Stories" card under the Stories button: panels start below
   // it while it is up, so its buttons never sit over a panel's controls.
   '#hPop',
   '#command-dock',

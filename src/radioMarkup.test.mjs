@@ -281,19 +281,21 @@ test('no unchanged Realtime tool definition drifts silently', () => {
     'Direct the camera like a drone operator: orbit the current view target, pan, tilt, or rotate — one bounded nudge (mode=once) or continuous motion until stopped (mode=continuous). Continuous motion also stops on any manual camera input or when a navigation tool runs. Say the RESULTING state when confirming ("Orbiting slowly").';
   camera.parameters.properties.direction.description =
     'Required except for orbit (defaults right/clockwise) and stop.';
-  // Snow is retired from set_visual_style; restore it to keep the legacy pin.
+  // Every look but Normal is retired from set_visual_style; restore them, in
+  // their original order, to keep the legacy pin.
   const visualStyle = unchanged.find(
     (tool) => tool.name === 'set_visual_style',
   ).parameters.properties.style;
-  assert.deepEqual(visualStyle.enum, [
+  assert.deepEqual(visualStyle.enum, ['normal']);
+  visualStyle.enum = [
     'normal',
     'retro',
     'surveillance',
     'thermal',
     'anime',
     'noir',
-  ]);
-  visualStyle.enum = [...visualStyle.enum, 'snow'];
+    'snow',
+  ];
   // frame_overhead says it turns the framed layer on; check that sentence,
   // then restore the legacy description for the pin.
   const frame = unchanged.find((tool) => tool.name === 'frame_overhead');
@@ -308,7 +310,7 @@ test('no unchanged Realtime tool definition drifts silently', () => {
     .digest('hex')
     .slice(0, 16);
   // Analyst additions and ISS wording correction are explicitly excluded above; all other tool definitions retain their pin.
-  assert.equal(digest, '7f38a59a6a0ba4d0', 'an unchanged Realtime tool definition drifted');
+  assert.equal(digest, '5cb83239244faf40', 'an unchanged Realtime tool definition drifted');
 });
 
 test('Radio volume and mission speed share the Sharpen slider visual language', () => {

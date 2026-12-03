@@ -312,7 +312,8 @@ test('Scope and Celestial render what VisualSettings shows', async (t) => {
     setScopeMaskEnabled: (on) => (mask.enabled = on),
     setScopeMaskFeather: (value) => (mask.feather = value),
   };
-  assert.equal($('scope-toggle').checked, true);
+  // A first load is a plain globe: the mask starts off.
+  assert.equal($('scope-toggle').checked, false);
   assert.equal($('scope-feather-value').textContent, '100%');
   assert.equal($('celestial-toggle').hasAttribute('aria-disabled'), false);
 
@@ -403,7 +404,7 @@ test('the Visual panel groups its controls and words its on/off pills', (t) => {
         '.pp-section-heading, .visual-presets__heading',
       ),
     ].map((el) => el.textContent.trim()),
-    ['Look', 'MAP SOURCE 3D', 'Overlay', 'Effects'],
+    ['MAP SOURCE 3D', 'Overlay', 'Effects'],
   );
   assert.equal(panel.querySelector('.pp-header-label').textContent, 'VISUAL');
   const body = panel.querySelector('.pp-panel-body');

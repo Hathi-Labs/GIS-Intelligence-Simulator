@@ -107,7 +107,10 @@ test('dev and preview install the same bounded Gemini token endpoint', () => {
     geminiLiveProxy()[hook]({
       middlewares: { use: (...args) => installed.push(args) },
     });
-    assert.deepEqual(installed.map(([route]) => route), ['/api/gemini/chat', '/api/gemini/token']);
+    assert.deepEqual(
+      installed.map(([route]) => route),
+      ['/api/gemini/chat', '/api/gemini/token', '/api/gemini/hud-summary'],
+    );
     assert.ok(installed.every(([, handler]) => typeof handler === 'function'));
   }
 });
@@ -161,8 +164,8 @@ test('mounted token handler completes synchronous resolver failures without expo
         },
       }).configureServer({
         middlewares: {
-          use(_path, installed) {
-            handler = installed;
+          use(route, installed) {
+            if (route === '/api/gemini/token') handler = installed;
           },
         },
       });

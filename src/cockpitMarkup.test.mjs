@@ -85,12 +85,13 @@ test('Cockpit heading tape leaves the bottom exit row unobstructed', () => {
   assert.doesNotMatch(html, /cockpit-compass-label|>TRACK<\/span>/);
 });
 
-test('Cockpit vision cycle exposes every map preset exactly once', () => {
+test('Cockpit vision modes keep their labels, and the page has no selector', () => {
   assert.deepEqual(
     COCKPIT_VISION_MODES.map((mode) => createVisionState(mode).label),
     ['NORMAL', 'CRT', 'NVG', 'FLIR', 'ANIME', 'NOIR'],
   );
-  assert.match(html, /id="cockpit-vision-current-label"[^>]*>NORMAL<\/strong>/);
+  // The selector itself is gone: no look can be picked from the Cockpit.
+  assert.doesNotMatch(html, /cockpit-vision/);
 });
 
 test('Cockpit owns a focused shared Display portal and compact Radio controls', () => {

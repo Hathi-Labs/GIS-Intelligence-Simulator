@@ -117,9 +117,10 @@ test('show_in_gods_eye_view names the panel and shows a view another answer retu
     layers: ['ais-live-vessels', 'military'],
     style: 'thermal',
   });
+  // A retired look (FLIR) in a view opens on Normal.
   assert.deepEqual(shown.data.view.camera, earlier.camera);
   assert.deepEqual(shown.data.view.layers, ['ais-live-vessels', 'military']);
-  assert.equal(shown.data.view.style, 'thermal');
+  assert.equal(shown.data.view.style, 'normal');
   await assert.rejects(
     catalog.call('show_in_gods_eye_view', { view: { camera: { lat: 'x' } } }),
     (error) => error.code === 'invalid_arguments',

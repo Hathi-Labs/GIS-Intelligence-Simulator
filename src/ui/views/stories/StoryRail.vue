@@ -29,11 +29,11 @@ async function share() {
     <UiButton
       id="railGev"
       class="rail-btn rail-gev"
-      :aria-label="t('Open this moment in GEV')"
+      :aria-label="t('Open this moment in GIS Simulator')"
       @click="store.controller.openInGev()"
     >
       <span class="ic"
-        ><svg class="eye" viewBox="0 0 775 520" aria-hidden="true">
+        ><svg class="eye" viewBox="0 0 1062 631.625" aria-hidden="true">
           <use href="#gevLogo" /></svg></span
       >{{ t('Open') }}
     </UiButton>

@@ -5,7 +5,6 @@ import { t } from '../../i18n/index.js';
 import {
   createInstrumentState,
   createRouteState,
-  createVisionState,
 } from '../cockpitInstrumentState.js';
 import { vClassToggle } from '../rail/classToggle.js';
 import { useCockpitStore } from '../stores/cockpit.js';
@@ -20,16 +19,15 @@ import CockpitUtilityControls from './panels/CockpitUtilityControls.vue';
 import UiButton from '../kit/UiButton.vue';
 import UiIcon from '../kit/UiIcon.vue';
 
-// The Cockpit HUD. The Cockpit controller presents the instruments, the
-// destination arrow and the vision selector on every HUD update; until it
-// does, they show the state they start in. The controller also publishes
+// The Cockpit HUD. The Cockpit controller presents the instruments and the
+// destination arrow on every HUD update; until it does, they show the state
+// they start in. The controller also publishes
 // which surfaces are shown and the utility strip's measured layout; the
 // layout pass stays with it, and the controls keep its listeners.
 const {
   presence,
   instruments,
   route,
-  vision,
   utilityLayout,
   orbital: orbitalView,
 } = storeToRefs(useCockpitStore());
@@ -97,7 +95,6 @@ const globe = useGlobeActionsStore();
 const { resetBusy } = storeToRefs(globe);
 const initialInstruments = createInstrumentState();
 const initialRoute = createRouteState();
-const initialVision = createVisionState();
 const hud = computed(() => instruments.value ?? initialInstruments);
 // The bridge tape scrolls continuously: its minor ticks shift with the
 // division nearest the caret.
@@ -107,15 +104,6 @@ const tapeShift = computed(
 const direction = computed(() => (route.value ?? initialRoute).direction);
 // Where a bridge view is turned; an aircraft's always rests.
 const look = computed(() => hud.value.look ?? initialInstruments.look);
-const v = computed(() => vision.value ?? initialVision);
-const visionLabel = computed(() =>
-  t('Current cockpit vision style: {style}. Activate for next style.', {
-    style: v.value.name,
-  }),
-);
-const visionTitle = computed(() =>
-  t('Current style: {style} — click for next', { style: v.value.name }),
-);
 // The utility strip's measured anchor and height limits; a null value leaves
 // the stylesheet's fallback.
 const utilityStyle = computed(() => ({
@@ -202,20 +190,6 @@ const tickStyle = (tick) =>
         <span class="cockpit-kicker">{{ generic ? hud.kicker : bridge ? t('BRIDGE VIEW') : t('FIRST PERSON') }}</span>
         <strong id="cockpit-callsign">{{ hud.callsign }}</strong>
         <span id="cockpit-aircraft-meta" v-class-toggle="{ emergency: hud.meta.emergency }" class="cockpit-aircraft-meta" :data-tone="generic ? hud.meta.tone : undefined">{{ hud.meta.text }}</span>
-      </div>
-      <div class="cockpit-vision-controls" role="group" :aria-label="t('Cockpit vision style')">
-        <UiButton id="cockpit-vision-previous" class="cockpit-vision-nav" :aria-label="t('Previous cockpit vision style')" :title="t('Previous vision style')">
-          <UiIcon name="chevron_left" :size="null" />
-          <small>{{ t('PREV') }}</small>
-        </UiButton>
-        <UiButton id="cockpit-vision-current" class="cockpit-vision-current" :data-cockpit-vision="v.mode" :aria-label="visionLabel" :title="visionTitle">
-          <small>{{ t('CURRENT') }}</small>
-          <strong id="cockpit-vision-current-label" aria-live="polite">{{ v.label }}</strong>
-        </UiButton>
-        <UiButton id="cockpit-vision-next" class="cockpit-vision-nav" :aria-label="t('Next cockpit vision style')" :title="t('Next vision style')">
-          <small>{{ t('NEXT') }}</small>
-          <UiIcon name="chevron_right" :size="null" />
-        </UiButton>
       </div>
     </div>
     <UiIcon v-if="!orbital && !generic" name="my_location" class="cockpit-reticle" :size="null" />

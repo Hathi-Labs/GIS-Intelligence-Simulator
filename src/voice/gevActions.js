@@ -141,14 +141,9 @@ import {
   registerDynamicCredit,
 } from '../data/dataCredits.js';
 
-const ALLOWED_STYLES = new Set([
-  'normal',
-  'retro',
-  'surveillance',
-  'thermal',
-  'anime',
-  'noir',
-]);
+// Normal is the only look the app offers; the others are retired, and a share
+// link that names one opens on Normal.
+const ALLOWED_STYLES = new Set(['normal']);
 const PANEL_ALIASES = new Map([
   ['data', 'data-panel'],
   ['data layers', 'data-panel'],
@@ -3087,7 +3082,7 @@ export function createGevActionRunner({
       return clearAnnotations(annotations);
     }
 
-    throw new Error(`Unknown GEV tool: ${name}`);
+    throw new Error(`Unknown tool: ${name}`);
   };
   // Lifetimes: the runner lives for the page (area handles included, so an
   // outline stays countable across mic sessions); conversation state — the
@@ -5619,8 +5614,6 @@ function normalizeStyle(value) {
     .toLowerCase();
   if (raw === 'filter off' || raw === 'off' || raw === 'default')
     return 'normal';
-  if (raw === 'night vision' || raw === 'nvg') return 'surveillance';
-  if (raw === 'flir') return 'thermal';
   if (ALLOWED_STYLES.has(raw)) return raw;
   return null;
 }
@@ -7657,7 +7650,7 @@ function logSlowContext(startedAt, scope) {
   const durationMs = Math.round(performance.now() - startedAt);
   if (durationMs >= 500) {
     console.info(
-      `[GEV Voice] ${scope} scene context completed in ${durationMs}ms`,
+      `[GIS Voice] ${scope} scene context completed in ${durationMs}ms`,
     );
   }
 }

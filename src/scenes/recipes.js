@@ -630,7 +630,7 @@ const PUBLIC_SCENE_RECIPES = [
     id: 'flights-radar',
     title: msg('Global Flights Radar'),
     durationSec: 30,
-    style: 'retro',
+    style: 'normal',
     ui: { hidePanels: true, hudMode: 'minimal', safeFrame: '16:9' },
     layers: {
       flights: true,
@@ -700,7 +700,7 @@ const PUBLIC_SCENE_RECIPES = [
     id: 'orbital-watch',
     title: msg('Orbital Watch'),
     durationSec: 32,
-    style: 'surveillance',
+    style: 'normal',
     ui: { hidePanels: true, hudMode: 'full', safeFrame: '16:9' },
     layers: {
       flights: false,
@@ -778,7 +778,7 @@ const PUBLIC_SCENE_RECIPES = [
     id: 'thermal-threats',
     title: msg('Thermal Threat Board'),
     durationSec: 26,
-    style: 'thermal',
+    style: 'normal',
     ui: { hidePanels: true, hudMode: 'full', safeFrame: '16:9' },
     layers: {
       flights: false,
@@ -846,7 +846,7 @@ const PUBLIC_SCENE_RECIPES = [
     id: 'city-overload',
     title: msg('City Overload'),
     durationSec: 30,
-    style: 'surveillance',
+    style: 'normal',
     ui: { hidePanels: true, hudMode: 'minimal', safeFrame: '9:16' },
     layers: {
       flights: true,
@@ -924,7 +924,7 @@ const PUBLIC_SCENE_RECIPES = [
     id: 'omniscience-pullback',
     title: msg('Omniscience Pullback'),
     durationSec: 36,
-    style: 'retro',
+    style: 'normal',
     ui: { hidePanels: true, hudMode: 'full', safeFrame: '16:9' },
     layers: {
       flights: true,

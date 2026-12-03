@@ -29,8 +29,8 @@
   }
 
   #title-bar h1 {
-    font-size: 16px;
-    letter-spacing: 4px;
+    font-size: 13px;
+    letter-spacing: 2px;
   }
 
   #title-bar h1 {
@@ -38,7 +38,7 @@
   }
 
   #title-bar .title-logo {
-    width: 36px;
+    width: 46px;
   }
 
   #title-bar .frame-rate-readout {

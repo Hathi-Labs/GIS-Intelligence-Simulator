@@ -1,4 +1,4 @@
-# God's Eye View Current State
+# GIS Intelligence Simulator Current State
 
 This is the current runtime/source-of-truth snapshot for the project.
 Which module owns each part of the UI is in [UI ownership](UI-OWNERSHIP.md).
@@ -881,23 +881,29 @@ it sits collapsed in the Layers sheet under Data Layers.
 
 Visual (`#pp-toggles`, `src/ui/views/panels/DisplayPanel.vue`) is headed
 VISUAL, has the edge switch in its header like the other side panels, and is
-grouped from the top: Look, the six style presets with their 1–6 keys, and
-Map source, the map source chips (`VisualPresets.vue`); Overlay, the HUD,
+grouped from the top: Map source, the map source chips (`VisualPresets.vue`;
+there is no Look grid and no 1–6 style keys, because no visual look can be
+picked); Overlay, the HUD,
 detection, style parameters, 3D aircraft, Scope and Clean UI; Effects,
 Celestial, Bloom and Sharpen; and Reset to default at the foot. Each control
 is a card (`src/ui/styles/visual-panel.css`) whose header row ends in an
 on/off pill worded in the current language (Clean UI, an action, has none;
-the buttons carry their state as `aria-pressed`). The presets and chips call
+the buttons carry their state as `aria-pressed`). The chips call
 the Display store's actions, and voice `Visual Presets` opens Visual
 (`pp-toggles`). On a phone the More sheet shows Visual, presets and chips
 included. In Cockpit,
 the groups that Cockpit's Display popover takes leave the panel and
 keep their own styling there.
 
-Visual presets are ordered Normal, CRT, NVG, FLIR, Anime, Noir. Configurable
-preset selection—including same-style reselection—opens the shared Parameters
-surface directly below Detection and scrolls it into view; share-link
-restoration does not force that disclosure. Presets stay in the map Display
+Normal is the only visual look. CRT, NVG, FLIR, Anime and Noir are retired
+(`RETIRED_STYLES` in `src/view/index.js`, which holds both the internal and the
+share-link names): no panel, key, omnibar command or voice action picks them,
+and a share link, scene shot or view that names one opens on Normal. The share
+codec still decodes them (their enum codes and frozen defaults stay), so the
+link's own HUD, detection and scope settings still apply; only the places that
+apply a style read the retired list. The `ACTIVE STYLE` corner stays in the
+layout as a measuring anchor but is hidden (`visibility: hidden`,
+`src/ui/styles/overlays.css`). Presets stay in the map Display
 (Cockpit does not portal the preset grid). Unavailable map sources remain
 tabbable with their reason exposed.
 
@@ -919,9 +925,9 @@ save it: a scene shot leaves the opacity as it is.
 
 Reset to default (`resetVisual` in `src/ui/displayBindings.js`) brings back
 the out-of-the-box look: the Normal style, the first-run post defaults
-(bloom off, sharpen on at 49%, the HUD shown, Dense detection at 75%
-with its fade and outside opacity, the celestial ring off), Elastic
-allocation, Scope on at 100% feather and 100% opacity, and 3D aircraft on in
+(bloom off, sharpen on at 49%, the HUD hidden, detection off with its fade and
+outside opacity kept, the celestial ring off), Elastic
+allocation, Scope off at 100% feather and 100% opacity, and 3D aircraft on in
 Proximity. The HUD layout stays as the viewer set it. Inside Contacts, which
 lends detection for the session, the reset's detection becomes what leaving
 Contacts puts back and what a share link carries. It leaves the map source, the pinned scope terminus, Sonar's
@@ -1343,7 +1349,7 @@ chosen. With nothing picked, Context reads only the spot's weather
 (`/api/weather-effects`), not the full regional brief.
 
 The card's Ask opens the Chat with the item attached rather than sending a
-question; Context has no "Ask GEV what's here" button or towns chips (the
+question; Context has no "Ask GIS Simulator what's here" button or towns chips (the
 omnibar asks about the view). On a selected card, the slider above Nearby adjusts the
 shared Context radius. A satellite card with a known swath width uses that
 width for Nearby and omits the slider. Fly to is offered only for what cannot be followed;
@@ -1565,12 +1571,12 @@ physical side as the cockpit's other windows do. The phone keeps its own
 cockpit layout, with the Display and Radio launchers, and edge mode
 does not apply in the cockpit.
 
-## God's Eye View in conversations
+## GIS Intelligence Simulator in conversations
 
-Tool answers that can be shown in God's Eye View include a view: camera, layers,
+Tool answers that can be shown in GIS Intelligence Simulator include a view: camera, layers,
 style, map, marks and an aircraft or satellite to follow, written in the
 share-link format (`gods-eye-view/view`). `show_in_gods_eye_view` shows a view as live
-God's Eye View inside clients that display MCP Apps, and as a link everywhere.
+GIS Intelligence Simulator inside clients that display MCP Apps, and as a link everywhere.
 The panel runs the app's panel build (`npm run build:panel`, served at
 `/panel/`) and loads it, with its data, through the MCP server, so it works
 in Claude Desktop and in the Codex and ChatGPT desktop apps with a local
@@ -3548,16 +3554,10 @@ announcement waits, unread, until Cockpit closes.
 
 ### Vision styles
 
-The top-center Cockpit vision cycle is the fixed, duplicate-free sequence
-Normal, CRT, NVG, FLIR, Anime, and Noir. Entry selects the map preset
-already in use, so a FLIR map opens on the existing FLIR item while
-Normal remains available exactly once. NONE is not offered. Cockpit choices
-temporarily override the map preset, while Exit Cockpit and Reset both restore
-the captured map style and its exact shader intensities.
-Selecting a Cockpit vision treatment with configurable parameters opens
-Cockpit Display and reveals those parameters through the right-side
-accordion; an inherited parameterless Normal preset does not force it open.
-Parameters follow the active Cockpit vision treatment.
+The Cockpit has no vision selector: the PREV / CURRENT / NEXT control is gone
+from the HUD, so no look can be picked there. The controller keeps its vision
+mode state (`src/cockpitVisionPolicy.js` still lists the modes) but nothing
+cycles it, and a cockpit entered from a retired look opens on Normal.
 
 ### Display and Radio utilities
 
@@ -4769,7 +4769,7 @@ zoom the page. While the on-screen keyboard is up, the shell writes its
 height to `--mobile-keyboard-inset` (from `visualViewport`) and the dock rises
 above it. An open sheet hides the dock.
 
-The phone logo is 58px wide (about 39px high), aligned with the top controls.
+The phone logo is 58px wide (about 35px high), aligned with the top controls.
 The shared contact picker preserves exact picks. For a coarse primary pointer
 that misses onto the map surface, it searches at most eight hits in a 14px square
 and accepts the first registered layer hit, stopping at non-map objects. Civil
@@ -4860,7 +4860,8 @@ the `configured: false` response.
 
 The cost-bearing proxies are throttled per client IP without configuration:
 `/api/realtime/token` and `/api/openai/hud-summary` share 30 requests per
-minute per IP, `/api/google/nearby-places` and `/api/google/text-search` share
+minute per IP, `/api/gemini/hud-summary` keeps its own window with the
+`GEV_RATELIMIT_GEMINI_PER_MIN` cap (default 30), `/api/google/nearby-places` and `/api/google/text-search` share
 120 — the same caps the Pinokio build sets. `GEV_RATELIMIT_OPENAI_PER_MIN` and `GEV_RATELIMIT_GOOGLE_PER_MIN` override
 those; exactly `0` disables the limiter, while a value that cannot be read as a
 number falls back to the default rather than to unlimited. Over-limit requests
@@ -6006,9 +6007,12 @@ still release camera work that it owns through its normal teardown.
 
 ## Title logo, start view and opening
 
-The title and loading logos use a blue 10 px outer-eye stroke with a
-translucent slate fill, while the globe-and-cage gaze travels up to 34 SVG
-units toward the pointer for clearer feedback at the compact title size.
+The logo is the Hathi Labs origami elephant (`public/logo.svg`, drawn light on
+dark, 1062 x 631.625, so about 1.68 times wider than high; the title logo is
+56px wide, the loading logo 168px). The Stories `#gevLogo` symbol
+(`src/stories/gevLogo.js`) draws the same mark. The elephant has no pupil, so
+the pointer-gaze code in `src/logoGaze.js` finds nothing to move and the
+opening below, which needs the old eye's parts, does not play.
 The title logo is a button, "Back to live at the starting view": the world
 clock goes live and the camera flies to the view the app started from (the
 host's `homeView`, else its `startView`, else the whole planet), letting go
@@ -8592,6 +8596,7 @@ and unreachable upstream (502/504) separately from road geometry.
 - **Token flow**: browser fetches a short-lived client secret from `/api/realtime/token`; the Vite middleware uses `OPENAI_API_KEY` by default, or the signed-in local ChatGPT/Codex OAuth access token when OAuth was explicitly selected in Provider Settings, and posts the full session config (instructions, tool schemas, VAD, truncation) to `api.openai.com/v1/realtime/client_secrets`. Both long-lived credentials stay server-side; OAuth minting is loopback-only. SDP exchange goes directly to `api.openai.com/v1/realtime/calls` with the ephemeral token. With no OpenAI key the token route answers `503` with code `API_KEY_MISSING`, and the voice control shows `Needs OPENAI_API_KEY — add it in Provider Settings` in the interface language, reworded on a language change, without the microphone-permission hint.
 - **Session defaults** (env-tunable): model `gpt-realtime-2` (or `gpt-realtime-2.1-mini` when the MINI tier is selected — see the model-tier entry below), voice `marin`, reasoning effort `low`, semantic VAD with low eagerness, no response interruption, context window truncated to ~3,000 post-instruction tokens with 0.5 retention ratio — the conversational window stays short because map state is fetched live per turn.
 - **Thirty-seven tools** (thirty-six in a session without `OVERPASS_UPSTREAMS`, which adds `osm_query`; argument schemas in `src/voice/actionSchemas.js`, served with their descriptions by `server/providers/openai/tools.js`, executed client-side in `src/voice/gevActions.js`): `fly_to_location`, `select_nearest_aircraft`, `show_street_level`, `adjust_camera_zoom`, `zoom_to_globe`, `set_layer_visibility`, `show_data_layers_menu`, `set_panel_open`, `set_voice_inactivity_timeout`, `set_visual_style`, `get_entity_context`, `get_current_view_state`, `set_hud`, `set_cyber_sonar`, `set_detection`, `set_map_stack`, `set_post_processing`, `control_scene`, `control_time`, `control_cctv`, `set_context_mode`, `control_cockpit`, `control_radio`, `track_entity`, `stop_tracking`, `frame_overhead`, `annotate_map`, `clear_annotations`, `move_camera`, `fly_route`, `analyst_query`, `filter_flights`, `resolve_area`, `find_imagery`, `osm_query`, `next_iss_pass`, and `next_satellite_pass`. The argument schemas have this one portable owner; the provider pairs them with separate description-only metadata, `osm_query` also adds its one prompt sentence, and description customization cannot replace argument types, enum values or required fields.
+- `set_visual_style` accepts `normal` only (its enum has one value, `ALLOWED_STYLES` in `src/voice/gevActions.js` matches, and the instructions tell the model that filters are not offered). The tool stays because the view applier (`src/app/embed.js`) and the omnibar call it to return to the plain look. The legacy schema pins in `radioMarkup.test.mjs`, `firstRunExperience.test.mjs` and `actionSchemas.test.mjs` restore the six retired names plus Snow before hashing.
 - **Time by voice** (`control_time`, `src/voice/timeActions.js`): `status`, `seek`, `play`, `pause`, `speed` and `live` act on the world timeline through its own store (`useWorldTimeStore`, `src/ui/stores/worldTime.js`), as its Play, speed, Live and slider controls do. A seek takes either `at` (an ISO date-time, read on the person's clock unless it ends in `Z` or an offset; a bare date is its midnight; a time of day such as `18:00` falls on today's date plus `dayOffset` days, never relative to the time shown) or `offsetMinutes` (from the time shown, or from now with `relativeTo: 'now'`). It is held to the span the slider shows, reporting `clamped` and which end, and pauses play as a slider drag does; only the readout's own five seconds of now count as live, so "rewind a minute" never lands back on live. `play` never toggles a playing clock off and does nothing while live (play runs from a past time); at a track's end it starts again from the start, and play's stop at the end and return to live are the store's own. Speeds are the timeline's (`real`, `minute`, `hour`, `day`, `week`). Every result reports the time shown (UTC and local with its offset), live, playing and speed, the earliest and latest reachable times, and the local date, weekday and time zone; it says what happened, not what was asked. With no layer that has time to show (`supported` false) every move is refused (`NO_TIMELINE`), and while a scene plays (`sceneDirector.running`) every move is refused (`SCENE_PLAYING`), since the scene sets the clock itself. The runner's existing refusal of every action while the full-screen browsing view owns the globe applies here too.
 - **Layers turned on by the request**: a voice request that acts on a layer that is off turns it on itself (`turnLayersOn`/`withLayersOn` in `src/voice/gevActions.js`, through `set_layer_visibility` with the request's origin), waits at most 8 s for its first data and then carries on: `control_cctv` (CCTV), `track_entity` for fires (FIRMS), `frame_overhead` (the framed layer), and `set_panel_open` for Radio and Cameras. A question (`analyst_query`) and a Cockpit entry (`control_cockpit` with a `targetLayer`) instead report the layer that is off and the calls that turn it on; their `enableLayers: true` argument turns it on and carries on in the same call. The answer carries `layersTurnedOn` or `layerTurnedOn`; a layer still loading after the wait, or one that could not be turned on, is said as such. Weather and Recent Imagery lists are not turned on (which weather product, or which imagery box, is the person's choice); their refusals state that the layer is off.
 - **Flights filter by voice** (`filter_flights`, `src/voice/flightFilterActions.js`): `set` shows only the named categories (the Flights row's chip state, so the chips show it), airlines (ICAO airline designators) and types (ICAO type designators). `set` replaces the whole filter: a part it does not name is cleared (every category shown, no airline, no type), so "only Delta helicopters" names both and "just the helicopters" after "only Delta" shows every airline's helicopters. A scene's Flights params without `airlines` or `types` (one saved before the filter) clear them. `clear` shows every flight again; `status` reads the filter. Codes are upper-cased and each kept once before the limit of twenty per list is checked. `set` turns Flights on if it is off; `status` and `clear` answer that it is off (`LAYER_OFF`) and change nothing. It changes the layer through the manager with the request's intent origin, as a chip click does, and answers with the number of flights the layer then draws once the poll or snapshot load a widened filter brings forward is applied (at most eight seconds; past that, or when that poll failed or was not made because the feed is backing off, it says the count may still rise). The airline and type filter is saved with the layer state and share links.
@@ -8656,7 +8661,7 @@ teardown abort pending connections; reconnect requests a new client secret.
 
 Voice controls bind to a protocol-independent session factory. The default WebRTC adapter carries the Realtime connection, push-to-talk, cost controls and radio handoff. Session subscriptions expose state, transcript, action call/progress/result, interruption, completion and turn-metrics events; stopping or replacing a session cancels pending actions. An active session's normal Stop publishes one idle transition, including adapters that emit their own terminal state; a restart triggered by that transition keeps ownership of its new startup state. Alternate adapters can use the same controls and action runner.
 
-The standalone app offers OpenAI and Gemini Live through the **AI Provider** setting, shared by voice and typed chat. Gemini keeps its permanent API key on the local server and mints a short-lived, single-use credential with server-owned instructions and the standalone action catalog. With no Gemini key the token route answers `503` with code `API_KEY_MISSING`, and the voice control says `Add a Gemini API key in Provider Settings` without the microphone-permission hint. Voice status and error messages keep the message as given on the session's `state` event (`sourceDetail`, English catalog text when it is the app's own, with `sourceParams` for its placeholders), beside the worded `detail`, so the voice control words them again after a language change. Typed-chat errors and the chat panel are worded once. Its native WebSocket adapter supports open microphone and push-to-talk input, streaming audio, captions and the action runner. In push-to-talk, a tool call that arrives with no input, reply or tool result outstanding is answered with a failure and never runs, and neither does any other call in the reply it starts; open-microphone turns start on Gemini's server-side activity detection, which reports no boundary to check. Switching providers ends the old conversation and releases its microphone and connection; only the input mode carries over. Gemini uses bounded shutdown draining and explicit manual restart, without automatic reconnection or a promise of uninterrupted session duration. Hosts that do not opt into the provider facade keep their default or custom adapter.
+The standalone app offers OpenAI and Gemini Live through the **AI Provider** setting, shared by voice and typed chat. A choice saved in the browser wins; without one the app starts on OpenAI, or on Gemini when `.env` sets `VITE_AI_PROVIDER=gemini` (`src/standalone/aiProvider.js`, passed as the voice `defaultProvider`), which also moves the HUD summary to Gemini. Gemini keeps its permanent API key on the local server and mints a short-lived, single-use credential with server-owned instructions and the standalone action catalog. With no Gemini key the token route answers `503` with code `API_KEY_MISSING`, and the voice control says `Add a Gemini API key in Provider Settings` without the microphone-permission hint. Voice status and error messages keep the message as given on the session's `state` event (`sourceDetail`, English catalog text when it is the app's own, with `sourceParams` for its placeholders), beside the worded `detail`, so the voice control words them again after a language change. Typed-chat errors and the chat panel are worded once. Its native WebSocket adapter supports open microphone and push-to-talk input, streaming audio, captions and the action runner. In push-to-talk, a tool call that arrives with no input, reply or tool result outstanding is answered with a failure and never runs, and neither does any other call in the reply it starts; open-microphone turns start on Gemini's server-side activity detection, which reports no boundary to check. Switching providers ends the old conversation and releases its microphone and connection; only the input mode carries over. Gemini uses bounded shutdown draining and explicit manual restart, without automatic reconnection or a promise of uninterrupted session duration. Hosts that do not opt into the provider facade keep their default or custom adapter.
 
 #### Voice panel and typed chat
 
@@ -8830,9 +8835,9 @@ through the full nearby-contact cohort.
 
 ### AI HUD Summary
 
-- HUD `SUMMARY` readout requests a five-word intelligence-style summary from `/api/openai/hud-summary` (model `OPENAI_HUD_SUMMARY_MODEL`, default `gpt-5-nano`, minimal reasoning).
+- HUD `SUMMARY` readout requests a five-word intelligence-style summary from `/api/openai/hud-summary` (model `OPENAI_HUD_SUMMARY_MODEL`, default `gpt-5-nano`, minimal reasoning). With `VITE_AI_PROVIDER=gemini` it asks `/api/gemini/hud-summary` instead (`server/providers/gemini/hud-summary.js`: model `GEMINI_HUD_SUMMARY_MODEL`, default `gemini-3.5-flash-lite`, thinking `LOW`, the key in the `x-goog-api-key` header). That route sends the same prompt and schema, parses with the same parser, and answers the same `/status` probe and keyless reply, keyed on `GEMINI_API_KEY`.
 - Input: place/street/nearby-place labels, enabled layers and `feedProvenance`, with layer names as the user sees them; outside English the narration note and per-layer state ids are left out (`overall` carries the state). No model call without a place, street or nearby-place label: the deterministic line is shown.
-- Place-name lookups: the HUD looks up place names for the view only when the summary can use them. The page asks `GET /api/openai/hud-summary/status` once; a server without an OpenAI key answers `{ configured: false }`, and the HUD then makes no reverse-geocode or Nearby Places request until the page reloads. A server without the route is asked once, and an unconfigured summary reply stops the lookups the same way. Each lookup reverse-geocodes at most two points: the view center alone below 10 km, the center and one viewport point up to 750 km, and two viewport points up to 3000 km; Nearby Places is also added below 25 km. A lookup is reused until the view center moves a quarter of the visible width, the camera's distance to the center doubles or halves, or the camera crosses one of those heights. The width is measured from the camera's distance to the view center, so terrain and tilt scale it. A reused lookup asks again only for what it did not get (a timeout, a failure, an empty answer); everything else is a cache hit. A small pan over a reused lookup repaints the last AI reply instead of asking for a new one. A host passing `cachedOnly` keeps reading every cached sample. These limits do not apply to voice context lookups.
+- Place-name lookups: the HUD looks up place names for the view only when the summary can use them. The page asks `GET /api/openai/hud-summary/status` once (`/api/gemini/hud-summary/status` with `VITE_AI_PROVIDER=gemini`); a server without the matching key (`OPENAI_API_KEY`, or `GEMINI_API_KEY` on the Gemini route) answers `{ configured: false }`, and the HUD then makes no reverse-geocode or Nearby Places request until the page reloads. A server without the route is asked once, and an unconfigured summary reply stops the lookups the same way. Each lookup reverse-geocodes at most two points: the view center alone below 10 km, the center and one viewport point up to 750 km, and two viewport points up to 3000 km; Nearby Places is also added below 25 km. A lookup is reused until the view center moves a quarter of the visible width, the camera's distance to the center doubles or halves, or the camera crosses one of those heights. The width is measured from the camera's distance to the view center, so terrain and tilt scale it. A reused lookup asks again only for what it did not get (a timeout, a failure, an empty answer); everything else is a cache hit. A small pan over a reused lookup repaints the last AI reply instead of asking for a new one. A host passing `cachedOnly` keeps reading every cached sample. These limits do not apply to voice context lookups.
 - Language: the HUD sends `locale` (part of the dedupe signature); the proxy keeps a shipped locale, English otherwise. Switching language in place drops the reply and aborts the request in flight, so the next tick asks again.
 - Reply: `{summary, feedState}` (`text.format` JSON schema, `feedState` a snapshot state or null). A view that is not nominal needs the matching `feedState`. The HUD adds its own translated tag, state first and layer names last (`STALE | … | LIVE FLIGHTS`), so the warning is never clipped. Outside English a reply falls back when it carries a feed-state id, a translated layer's English name or id, only Latin letters in a non-Latin language, or, with every feed healthy, the UNAVAILABLE word.
 - The model is asked for at most five words; the proxy keeps up to 80 characters, or 20 for Japanese and Chinese, cut at a word boundary unless the first word is longer. It does not count words, since the model reads a name like Rue de Rivoli as one. Errors and the 5 s timeout fall back to the deterministic line; a camera move during typing shows that line instead of the fragment.
@@ -8898,7 +8903,7 @@ by the mounted table in `src/ui/commandDock.test.mjs`. Only the first row can be
 empty field and a bare `>` have none; the pointer never chooses a row
 (hovering then pressing Enter runs the default, a click runs the row), and
 the arrow keys choose any row. Enter performs an action (a plan, a layer
-switch, a command, Ask GEV) only when the line asks for it outright:
+switch, a command, Ask GIS Simulator) only when the line asks for it outright:
 
 - the action's own clause starts with a verb from the one list
   (`ACTION_VERB` in `src/ui/omnibarIntent.js`, read in any letter case by
@@ -8927,12 +8932,12 @@ switch, a command, Ask GEV) only when the line asks for it outright:
   verb ("hide", "turn off", "disable") only lists what it could switch;
 - or a data layer's whole shown name or synonym alone, which names that
   layer as a command's label does ("flights", "earthquakes", "Satellite");
-- or, for Ask GEV, it is a real question: it ends with "?" (full-width
+- or, for Ask GIS Simulator, it is a real question: it ends with "?" (full-width
   "？" and Arabic "؟" too), has a word of two letters or more, and has a
   question's form (below), or two words in a
   non-Latin script; or five Han, Kana or Hangul characters ("what?", "??",
   "N Y?", "New York?", "Truth or Consequences?" and "東京都？" are not:
-  Ask GEV is offered first and Enter runs nothing; small talk such as "what's up" or "how's it going" is never one); or, without "?", it
+  Ask GIS Simulator is offered first and Enter runs nothing; small talk such as "what's up" or "how's it going" is never one); or, without "?", it
   starts with
   what/where/when/who/why/how/which followed by is, are, was, do, does,
   did, can, could, should, would, will, 's, many, much, far, long or to,
@@ -8940,14 +8945,14 @@ switch, a command, Ask GEV) only when the line asks for it outright:
   "what is", "how to", "who is it"), and is not written as a name (three
   words or more, each capitalised: "Where Is My Mind"). A line starting
   with an auxiliary and a pronoun or determiner (is it, can you, do it…)
-  asks only with "?": without it, Ask GEV is offered first and Enter runs
+  asks only with "?": without it, Ask GIS Simulator is offered first and Enter runs
   nothing ("can you show me", "is it raining in tokyo"), and with a capital
   after its first two words it is a name and searches the place ("Can You
   Imagine", "Do it Best Hardware"). "Can Tho City" and "Is Kinabalu Park"
   are places. A line
   with a comma and no "?" is a place ("Why, Arizona"), never a question.
   Any other line, small talk and question words included ("why", "help",
-  "what cheer", "List"), still offers the place row first, with Ask GEV
+  "what cheer", "List"), still offers the place row first, with Ask GIS Simulator
   after it.
 
 A whole layer name with a place after near, in, around, over, across or
@@ -8976,7 +8981,7 @@ stations", "show flights here"); without the switch the line may be a name
 ("Train Station"). A line of more than six words left over as a
 place (ten with a number in it), or of more than eight words that asks for
 nothing outright, is a sentence (pasted text, a remark): it is never sent to
-Photon, Ask GEV is offered, and so is a row that searches the whole line as a
+Photon, Ask GIS Simulator is offered, and so is a row that searches the whole line as a
 place when picked ("San Miguel de las Piedras Primera Sección"); Enter runs
 neither. A word that is
 both a bundled place's name and, alone, a command, style or layer word
@@ -8988,7 +8993,7 @@ Omnibar; a test samples about 2,000 of them. Some actions need more: sound (the 
 clearing the map, closing panels and the cockpit need a verb or their exact
 label ("turn on radio", "close all panels", "enter cockpit"; not "radio near
 tokyo" or "Radio, Tokyo"), and the microphone, sharing the view, resetting
-it and the globe view need their exact label ("Talk to GEV", "Share this
+it and the globe view need their exact label ("Talk to GIS Simulator", "Share this
 view", "Reset view", "Globe view"; not "mic", "share", "home" or "start
 over").
 Otherwise the place row is the default and moves first ("Thermal,
@@ -8997,7 +9002,7 @@ offered after it; a line with neither ("hi", "NY", "?") runs nothing. "hide ever
 Tokyo. "hide everything except flights" (or "all but", "other than", with
 "turn off", "clear" or "remove") switches off every layer that is on but
 the ones named, on Enter, or says no other layers are on; with a layer to
-keep that is not read, nothing is switched off and only Ask GEV is offered.
+keep that is not read, nothing is switched off and only Ask GIS Simulator is offered.
 While Space Missions is on, keeping either it or Satellites keeps both,
 since Space Missions draws through Satellites. "remove flights from the
 map" is "remove flights", after hide, remove,
@@ -9013,7 +9018,7 @@ after it ("Goto" is a town). A row chosen with the arrow keys is kept by its key
 arrive above it, and the default comes back if it goes away. After a row
 runs with Enter, the field empties and keeps focus for the next line on
 desktop; a tapped or clicked row lets go of it, and on the phone shell any
-row does (so the keyboard does not stay over the map), and so do Ask GEV, the mic, the cockpit, following, a guided
+row does (so the keyboard does not stay over the map), and so do Ask GIS Simulator, the mic, the cockpit, following, a guided
 walk, and any row while drawing is on (the draw tool reads Enter, Backspace
 and Esc). Escape closes the list, and on an empty, closed field lets go of
 it, so the app's own keys work again. While voice
@@ -9037,7 +9042,7 @@ with "and" are offered as their own rows. Things loaded on the map that
 match the line are offered too: a callsign, tail number or transponder
 code puts them first, and otherwise the place row keeps the top, so
 "Hamburg" goes to the city before the ship HAMBURG. An unrecognized explicit command
-stays in search. Questions can be sent through Ask GEV, which uses the
+stays in search. Questions can be sent through Ask GIS Simulator, which uses the
 existing typed chat.
 
 A host that passes `entityLookup` to `createApplicationControls`
@@ -9100,7 +9105,7 @@ range (about 1.7 km up), a park or neighbourhood from 1.4 km, a street from
 900 m, and a house or shop from 250 m, as typed coordinates are. A city or
 region with no extent is seen from 12 km or 400 km. Nothing typed is held
 back as private: what is typed goes to place suggestions, the place search
-and Ask GEV as any other line does. A place's name is six words at most, or ten
+and Ask GIS Simulator as any other line does. A place's name is six words at most, or ten
 when it has a number in it (an address: "1600 Pennsylvania Ave NW
 Washington DC 20500"). The places picked from the Omnibar's rows and chips that carry a position
 (a typed name searched as a place, or a plan's place, is not kept; the last 20:
@@ -9590,7 +9595,7 @@ apply to `public/` assets or built-preview serving.
 - A successful Pinokio install writes the owner-only `pinokio/.installed`
   marker. The nested launcher menu resolves that marker from its own directory:
   an absent marker exposes Install, a present marker exposes Start, and a
-  running server with a captured ready URL exposes Open God's Eye View. That
+  running server with a captured ready URL exposes Open GIS Intelligence Simulator. That
   default item uses Pinokio's `popout` option to open the system browser; the
   Server item keeps the launcher console. The app's framing headers are not
   relaxed for Pinokio. This does not assume all Pinokio desktop versions enforce
@@ -9614,7 +9619,7 @@ apply to `public/` assets or built-preview serving.
 - A cold OpenSky failure uses the current camera subpoint only to request a cached adsb.lol point fallback capped at 250 nm. A fresh OpenSky response or last-good cache wins; a nominally successful worldwide snapshot more than two minutes old prefers viewport-scoped adsb.lol when available, otherwise the stale source is reported honestly. The fallback is visibly source-labeled and is never presented as a worldwide snapshot.
 - GBFS proxy refuses upstream redirects (`redirect: 'manual'`; any 3xx becomes a 502 and the redirect target is logged server-side only) and enforces its 5 MB response cap while the body streams, cancelling the upstream read past the cap; CCTV health map is bounded.
 - Proxy error payloads are sanitized (no internal error details returned to clients).
-- That holds for the OpenAI and CCTV media paths too: `/api/openai/hud-summary` never relays OpenAI's own `error.message`, `/api/realtime/token` passes successful ephemeral-token responses through but answers with a fixed error when minting fails or upstream rejects the request, and a failed CCTV media fetch stores a fixed camera health `message` — `GET /api/cctv/health` serializes that field and the CCTV layer hands it to the browser in the active camera's state (`sourceMessage`), which the camera presentation folds into its meta line, so it is a client surface as much as the response body is.
+- That holds for the OpenAI and CCTV media paths too: `/api/openai/hud-summary` never relays OpenAI's own `error.message` and `/api/gemini/hud-summary` never relays Gemini's, `/api/realtime/token` passes successful ephemeral-token responses through but answers with a fixed error when minting fails or upstream rejects the request, and a failed CCTV media fetch stores a fixed camera health `message` — `GET /api/cctv/health` serializes that field and the CCTV layer hands it to the browser in the active camera's state (`sourceMessage`), which the camera presentation folds into its meta line, so it is a client surface as much as the response body is.
 - `OPENAI_API_KEY` remains server-side only and remains the default voice credential. The optional OAuth mode reads the local ChatGPT/Codex access token server-side on loopback only; the browser receives only ephemeral Realtime client secrets from `/api/realtime/token`.
 - `AISSTREAM_API_KEY` is server-side only; the browser reads the same-origin `/api/vessels` cache.
 - `/api/google/nearby-places` keeps the Google key out of Places requests issued for voice scene context.
@@ -9651,7 +9656,7 @@ apply to `public/` assets or built-preview serving.
 - At 720px and below both panel stacks (`#left-panel-stack`, `#right-context-rail`) go edge-to-edge and scroll vertically. Every hosted panel's decorative `.panel-glow` is pinned to its panel box there (`inset: 0` in `src/ui/styles/responsive.css`): on desktop the glow overhangs the panel by 18–20 px as harmless paint, but inside a scroll container an overhang is scrollable overflow on both axes and draws a horizontal scrollbar band plus a vertical scrollbar that scrolls nothing but glow whenever Context, Data Layers or Authoring is expanded. The glow's blur is ink overflow and never scrolls, so the pin does not change the look. Do not fix this by clipping the stacks: `overflow-x: clip` would not remove the vertical scrollbar. Context draws no glow at all (`display: none`), so it is not part of that pin. Pinned by `src/ui/panelRails.test.mjs` against every `(max-width: 720px)` block in the flattened stylesheet.
 - `STYLE PRESETS` and `LOCATIONS` start collapsed, expand on intentional hover/click, and auto-collapse after hover leave delay.
 - Collapsed mini-status indicators show active style and active location/landmark.
-- Detection mode is user-controlled and should persist when switching styles. It STARTS on — Dense @ 75% for every style on a first run, Normal included — as a `GLOBAL_POST_DEFAULTS` baseline that does NOT set `_detectionUserOverridden`. Exception: selecting a military style (CRT/NVG/FLIR) auto-enables the same Dense preset, but only until the user manually changes detection this session (`_detectionUserOverridden` gate), after which style switches never touch it.
+- Detection mode is user-controlled. It STARTS off on a first run (`FIRST_LOAD_DEFAULTS`, which does NOT set `_detectionUserOverridden`; `GLOBAL_POST_DEFAULTS` keeps the Dense @ 75% baseline only as the frozen meaning of a compact share link's omitted fields). The military style presets (CRT/NVG/FLIR) that used to auto-enable Dense can no longer be selected; their code stays for old links, which open on Normal.
 - Detection runs in the bottom lane of the shared host's single world-overlay `postRender`
   listener (not `preRender`); in `preRender` bounding boxes drift at close zoom.
 - **Detection takes NO continuous-render hold (`src/data/detectionRenderDemand.js`).**
@@ -9760,9 +9765,9 @@ explicit-intent flags that would suppress a separate behaviour. Pinned in
 `src/reasonableDefaults.test.mjs` (feather, detection, OUTSIDE opacity) and
 `src/data/layerState.test.mjs` (3D).
 
-**Current defaults:** the first-run look is Detection DENSE
-`75%`, ELASTIC allocation, Fade `7%`, OUTSIDE opacity `1%`, Scope ON with feather
-`100%`, and 3D fleet mode PROXIMITY, with `AIRCRAFT_BRACKET_FLOOR_ANCHOR` at `0.01` so
+**Current defaults:** the first-run look is a plain globe: the HUD hidden,
+detection OFF, Scope OFF (feather `100%`), ELASTIC allocation, Fade `7%`,
+OUTSIDE opacity `1%`, and 3D fleet mode PROXIMITY, with `AIRCRAFT_BRACKET_FLOOR_ANCHOR` at `0.01` so
 brackets keep their approved brightness exactly at the OUTSIDE default. Two
 terms that must never be conflated: scope FEATHER softens the black scope-mask
 edge; detection FADE is the label/card fading band around the keyhole. The
@@ -9777,7 +9782,7 @@ demand with square-root demand scaling and semantic layer weights
 
 **A default has THREE surfaces, and a PARSE fallback that is not one of them.**
 The value literals (engine constant, markup value, markup readout, `src/ui/visualPresets.js`
-`GLOBAL_POST_DEFAULTS`, the share generator's starting state) must all move
+`FIRST_LOAD_DEFAULTS`, the share generator's starting state) must all move
 together, because a fresh boot runs no restore and those literals ARE the startup
 state. The `scf` / `ko` PARSE fallbacks deliberately do NOT move with a default:
 they answer what a link that omits the field means (`scf` → 35, `ko` → 5). The
@@ -9810,19 +9815,22 @@ makes this edge easier to meet.
 
 - Bloom: `OFF`, intensity slider at `100%`
 - Sharpen: `ON`, intensity slider at `49%`
-- HUD: `ON`, layout `tactical`
-- **Detection: `DENSE` @ `75%`** — ON for EVERY style on a first run, Normal
-  included. It is literally the same frozen
+- HUD: `OFF`, layout `minimal` (the `H` key shows it without the classification
+  banner; the `TOP SECRET // SI-TK // NOFORN` and `KH11-…` lines belong to the
+  Tactical layout only)
+- **Detection: `OFF`** on a first run, with the `DENSE` @ `75%` tactical preset
+  one click away. `FIRST_LOAD_DEFAULTS` (`src/ui/visualPresets.js`) is applied on
+  load; `GLOBAL_POST_DEFAULTS` is NOT the first-load look any more: it is the
+  frozen baseline the share codec reads (`SHARE_VIEW_STYLE_DEFAULTS`), so editing
+  it would change what every old compact link means. The preset is literally the
+  same frozen
   `MILITARY_DETECTION_PRESET { mode:'dense', densityPct:75 }` object the military
   styles and the Contacts context mode already apply (Contacts OWNS detection
   while active and restores the prior state on exit — `contactsDetectionPolicy.js`;
   Cockpit deliberately does not touch detection at all), read by
   `GLOBAL_POST_DEFAULTS`, so there is one tactical look rather than several that
-  can drift. Fade opens at `7%`. CRT/NVG/FLIR carry
-  `detection: MILITARY_DETECTION_PRESET` and yield to
-  `_detectionUserOverridden`; Normal has no `STYLE_PRESET_DEFAULTS` entry, so
-  switching TO Normal touches nothing. A share link carrying `dm=OFF` restores
-  OFF.
+  can drift. Fade opens at `7%`. A share link carrying `dm=DENSE` restores
+  Dense, and one carrying `dm=OFF` restores OFF.
 - **Detection OUTSIDE opacity: `1%`**.
   `KEYHOLE_OUTSIDE_OPACITY_DEFAULT` in `src/celestialRing.js`, mirrored by
   `#detection-opacity-slider`'s markup value AND readout,
@@ -9833,9 +9841,11 @@ makes this edge easier to meet.
   calibrated so `AIRCRAFT_BRACKET_ALPHA_FLOOR` (0.35) lands exactly at the
   default, and the mapping follows bracket brightness rather than slider
   position. The `ko` PARSE fallback stays at `5`.
-- **Scope: `ON`, feather: `100%`**. `SCOPE_FEATHER_RATIO_DEFAULT` in
-  `src/scopeMask.js` matches the slider, readout and share generator. The range
-  is 0–200%; explicit 0% is a hard edge. Links without `scf` parse as 35%.
+- **Scope: `OFF`, feather: `100%`**. `SCOPE_ENABLED_DEFAULT` and
+  `SCOPE_FEATHER_RATIO_DEFAULT` in `src/scopeMask.js` match the panel toggle,
+  the slider, the readout and the share generator. The range
+  is 0–200%; explicit 0% is a hard edge. Links without `scf` parse as 35%, and
+  links without `sc` parse as ON (a link from before the mask started off).
 - **3D aircraft models: `ON`, mode `proximity`** — see the 3D Aircraft section
   and the DISPLAY-rail entries above.
 - Style shader starting params: CRT/NVG/FLIR pixelation `1.2` (just above the native `1.0` floor); thermal/FLIR offers an optional Ironbow "Predator" palette (`palette` uniform, default `0` = accurate grayscale).

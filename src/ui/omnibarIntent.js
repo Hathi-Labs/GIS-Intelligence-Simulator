@@ -1,6 +1,6 @@
 // What a line typed into the omnibar asks for. A line is split into clauses
-// ("noir and cctv near austin, north up"); each clause can name a place,
-// layers to show or hide, a visual style, the HUD, a map stack, a camera move,
+// ("cctv near austin, north up"); each clause can name a place,
+// layers to show or hide, the HUD, a map stack, a camera move,
 // radio, the cockpit, the nearest aircraft or something to follow. What is
 // left of a clause after those are read is taken as a place.
 //
@@ -10,16 +10,6 @@
 
 import { msg } from '../i18n/index.js';
 import { parseCoordinateQuery } from '../search/coordinateParser.js';
-
-/** Visual styles, by the words people use for them. */
-const STYLES = [
-  [/\bblack[- ]and[- ]white\b|\bnoir\b/, 'noir'],
-  [/\b(thermal|flir|heat ?map|infra-?red)\b/, 'thermal'],
-  [/\b(night ?vision|nvg|surveillance)\b/, 'surveillance'],
-  [/\b(retro|crt)\b/, 'retro'],
-  [/\banime\b/, 'anime'],
-  [/\b(normal|default|plain) (style|view|look|colou?rs?)\b/, 'normal'],
-];
 
 /** Map stacks. */
 const STACKS = [
@@ -531,10 +521,7 @@ export function parseOmnibar(
   { isEntity = () => false } = {},
 ) {
   const raw = String(text || '').trim();
-  const line = tidy(lowerEach(raw)).replace(
-    /\b(black[- ]and[- ]white|b ?& ?w)\b/g,
-    'noir',
-  );
+  const line = tidy(lowerEach(raw));
   // `asks`: a real question, which Ask GEV may answer by default. Small talk
   // ("hi", "help") also goes to GEV, but only when picked.
   // A comma line without "?" is a place ("Why, Arizona"), not a question.
@@ -572,13 +559,12 @@ export function parseOmnibar(
   // was named: after "go to", after "near"/"in", or bare.
   let goPeeled = false;
   let placeFrom = null;
-  /** A whole clause that is one style, map, camera move or layer, or null. */
+  /** A whole clause that is one map, camera move or layer, or null. */
   const requestIn = (text) => {
     const words = tidy(text.replace(/\b(mode|style|view|look)\b/g, ' '));
-    for (const table of [STYLES, STACKS, CAMERA]) {
+    for (const table of [STACKS, CAMERA]) {
       const found = takeFirst(words, table);
       if (found && !found.rest) {
-        if (table === STYLES) return { kind: 'style', style: found.value };
         if (table === STACKS) return { kind: 'stack', stack: found.value };
         return { kind: 'camera', ...found.value };
       }
@@ -766,16 +752,10 @@ export function parseOmnibar(
       continue;
     }
 
-    // "turn off noir" goes back to the normal style, "turn off orbit"
-    // stops the camera; a map or a camera move has nothing to turn off.
+    // "turn off orbit" stops the camera; a map or a camera move has nothing
+    // to turn off.
     const switchOff = LAYER_OFF.test(clause);
     let took = false;
-    const style = takeFirst(clause, STYLES);
-    if (style) {
-      addBare({ kind: 'style', style: switchOff ? 'normal' : style.value });
-      clause = style.rest;
-      took = true;
-    }
     const stack = takeFirst(clause, STACKS);
     if (stack) {
       if (!switchOff) addBare({ kind: 'stack', stack: stack.value });

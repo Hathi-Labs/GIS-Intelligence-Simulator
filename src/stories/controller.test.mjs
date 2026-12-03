@@ -275,7 +275,7 @@ test('reopening while a scene tears down keeps the view from before Stories', as
   controller.destroy();
 });
 
-test('after a GEV scene, the person’s view comes back once the scene has torn down', async () => {
+test('after a Scene, the person’s view comes back once the scene has torn down', async () => {
   const { controller, director, camera } = setup();
   controller.open();
   controller.openStory('gev:bhote-koshi-nepal-scene');
@@ -357,7 +357,7 @@ test('Back to Explore after a related story steps past both stories', (t) => {
   controller.destroy();
 });
 
-test('Back to Explore keeps the returned story and finishes a queued Open in GEV', async (t) => {
+test('Back to Explore keeps the returned story and finishes a queued Open in GIS Simulator', async (t) => {
   const { controller, director, store } = setup();
   t.after(() => controller.destroy());
   const steps = recordGo(t);
@@ -487,7 +487,7 @@ test('a new story link puts Explore under the story', async (t) => {
   controller.destroy();
 });
 
-test('Open in GEV hands a GEV scene to the Scenes panel at its current shot', async () => {
+test('Open in GIS Simulator hands a Scene to the Scenes panel at its current shot', async () => {
   const { controller, store, director, camera } = setup();
   controller.open();
   controller.openStory('gev:bhote-koshi-nepal-scene');
@@ -580,7 +580,7 @@ test('a second browser Back during scene teardown supersedes the Stories restore
   controller.destroy();
 });
 
-test('Close after a GEV scene puts the share state back once the step back lands', async (t) => {
+test('Close after a Scene puts the share state back once the step back lands', async (t) => {
   const { controller, director } = setup();
   const steps = recordGo(t);
   const restored = director.styleManager.shareLinkManager.restored;
@@ -596,7 +596,7 @@ test('Close after a GEV scene puts the share state back once the step back lands
   controller.destroy();
 });
 
-test('Open in GEV steps back over Stories without putting the old view back', async (t) => {
+test('Open in GIS Simulator steps back over Stories without putting the old view back', async (t) => {
   const share = new ShareLinkManager(
     {},
     {
@@ -935,7 +935,7 @@ test('a saved scene’s topics become Explore chips, and its captured card image
   controller.destroy();
 });
 
-test('Close after a story puts AUTHORING’s own selection back; Open in GEV keeps the story’s', async () => {
+test('Close after a story puts AUTHORING’s own selection back; Open in GIS Simulator keeps the story’s', async () => {
   const { controller, director } = setup();
   director.selection = () => ({ sceneId: null, shotId: null });
   controller.open();

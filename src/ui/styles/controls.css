@@ -217,7 +217,7 @@ html:not([lang='en']):not(:lang(zh)):not(:lang(ja))
 
 .loader-logo {
   display: block;
-  width: 128px;
+  width: 168px;
   height: auto;
   margin: 0 auto 24px;
   filter: drop-shadow(0 0 24px rgba(0, 246, 255, 0.42));

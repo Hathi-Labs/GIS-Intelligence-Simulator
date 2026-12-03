@@ -793,7 +793,7 @@ test('a command leads only on its exact name, and never the mic or cockpit', asy
   }
   // Still offered, after the first row.
   await type('mic');
-  assert.ok(omnibarRows().includes('mic: Talk to GEV'));
+  assert.ok(omnibarRows().includes('mic: Talk to GIS Simulator'));
   await type('Fly');
   assert.ok(omnibarRows().includes('plan: Enter cockpit'));
   // A search word alone only finds its command, after the first row.
@@ -1035,9 +1035,6 @@ test('place names holding a command word go to the place on Enter', async (t) =>
     await key('Enter');
     assert.equal(searched.at(-1), text);
   }
-  // The plan is still offered, second.
-  await type('Thermal, California');
-  assert.equal(omnibarRows()[1], 'plan: California · Style: Thermal');
   // A word alone is no action default.
   for (const text of ['music', 'link', 'heat', 'green', 'rotate', 'missions']) {
     await type(text);
@@ -1153,7 +1150,7 @@ test('"how to measure distance" walks to Draw in Utilities', async (t) => {
 test('the field keeps focus after a command, a plan or a layer runs', async (t) => {
   const { type, key, input } = recordingOmnibar(t, ['cctv']);
   input.focus();
-  for (const text of ['> North up', 'North up', 'show flights', 'noir']) {
+  for (const text of ['> North up', 'North up', 'show flights', 'orbit']) {
     await type(text);
     await key('Enter');
     await new Promise((resolve) => setTimeout(resolve, 0));
@@ -1390,7 +1387,7 @@ test('a radio verb must apply to the radio', async (t) => {
   ]);
 });
 
-test('Ask GEV is no default for a word or two, and CJK names are places from two characters', async (t) => {
+test('Ask GIS Simulator is no default for a word or two, and CJK names are places from two characters', async (t) => {
   const { enter, voiceEvents, searched, input, type } = recordingOmnibar(t);
   // Two letters are too few for a place or a question; "help" may be a
   // place, so it searches rather than asking.
@@ -1499,8 +1496,6 @@ test('a modal dialog kept in a hidden container does not hold the search shortcu
 const ENTER_TABLE = [
   // A switch after its subject, a closing full stop, "please",
   // names that look like questions, words about a layer.
-  ['noir off', 'style(normal)'],
-  ['turn off noir', 'style(normal)'],
   ['Show flights.', 'layer(flights,on)'],
   ['please show flights', 'layer(flights,on)'],
   ['North up.', 'globe(northUp)'],
@@ -1628,7 +1623,7 @@ const ENTER_TABLE = [
   ['Cockpit Country', 'search(Cockpit Country)'],
   ['enter cockpit', 'control_cockpit'],
   ['mic', 'search(mic)'],
-  ['Talk to GEV', 'mic'],
+  ['Talk to GIS Simulator', 'mic'],
   ['display', 'nothing'],
   ['turn on', 'nothing'],
   ['flights', 'layer(flights,on)'],
@@ -1639,10 +1634,10 @@ const ENTER_TABLE = [
   ['Tilt Cove', 'search(Tilt Cove)'],
   ['Satellite Beach', 'search(Satellite Beach)'],
   ['tokyo traffic', 'search(tokyo traffic)'],
-  ['go to tokyo in noir', 'search(tokyo)'],
-  ['go to tokyo, noir', 'search(tokyo)'],
+  ['go to tokyo in osm', 'search(tokyo)'],
+  ['go to tokyo, osm', 'search(tokyo)'],
   ['go to Tokyo, north up', 'search(tokyo)'],
-  ['take me to Austin in thermal', 'search(austin)'],
+  ['take me to Austin in esri', 'search(austin)'],
   ['go to London with flights', 'search(london)'],
   ['go to tokyo show flights', 'search(tokyo)'],
   ['go to Thermal, California', 'search(Thermal, California)'],
@@ -1652,22 +1647,21 @@ const ENTER_TABLE = [
   ['go to Whole Earth Provision', 'search(Whole Earth Provision)'],
   ['go to Austin and show flights', 'fly(austin) + layer(flights,on)'],
   [
-    'go to Austin and show flights in noir',
-    'fly(austin) + style(noir) + layer(flights,on)',
+    'go to Austin and show flights in osm',
+    'fly(austin) + set_map_stack + layer(flights,on)',
   ],
   ['show flights near Tokyo', 'fly(tokyo) + layer(flights,on)'],
   ['flights near tokyo', 'fly(tokyo) + layer(flights,on)'],
   ['earthquakes above m5 in japan', 'fly(japan) + layer(earthquakes,on)'],
-  ['go to Paris, Texas and noir', 'fly(paris, texas) + style(noir)'],
+  ['go to Paris, Texas and osm', 'fly(paris, texas) + set_map_stack'],
   ['go to tokyo and follow UAL123', 'fly(tokyo) + follow(ual123)'],
   // Keywords without a verb ask for nothing, however many clauses: the
   // place after "near" is searched and the plan offered.
-  ['noir and cctv near austin, north up', 'search(austin)'],
+  ['osm and cctv near austin, north up', 'search(austin)'],
   [
-    'show noir and show cctv near austin, face north',
-    'fly(austin) + style(noir) + layer(cctv,on) + globe(northUp)',
+    'show osm and show cctv near austin, face north',
+    'fly(austin) + set_map_stack + layer(cctv,on) + globe(northUp)',
   ],
-  ['noir', 'style(noir)'],
   ['North up', 'globe(northUp)'],
   ['> North up', 'globe(northUp)'],
   ['zoom in', 'adjust_camera_zoom'],
@@ -1731,13 +1725,11 @@ async function enterOutcome(t, text, { hover = false } = {}) {
     ...m.calls.map(([name, args]) =>
       name === 'fly_to_location'
         ? `fly(${args.query})`
-        : name === 'set_visual_style'
-          ? `style(${args.style})`
-          : name === 'control_radio'
-            ? `radio(${args.action}${args.locationQuery ? `@${args.locationQuery}` : ''})`
-            : name === 'track_entity'
-              ? `follow(${args.query})`
-              : name,
+        : name === 'control_radio'
+          ? `radio(${args.action}${args.locationQuery ? `@${args.locationQuery}` : ''})`
+          : name === 'track_entity'
+            ? `follow(${args.query})`
+            : name,
     ),
     ...m.switched.map(([id, on]) => `layer(${id},${on ? 'on' : 'off'})`),
     ...m.acted.map((act) => `globe(${act})`),
@@ -1756,7 +1748,7 @@ for (const [text, expected] of ENTER_TABLE)
     assert.equal(await enterOutcome(t, text), expected);
   });
 
-// The pointer last on the Ask GEV row, or on a guarded plan, changes
+// The pointer last on the Ask GIS Simulator row, or on a guarded plan, changes
 // nothing: Enter still runs the default (or nothing).
 for (const [text, expected] of [
   ['radio near tokyo', 'search(tokyo)'],
@@ -1806,10 +1798,10 @@ test('a row chosen with the keys stays chosen when rows arrive above it', async 
   ]);
   const { type, key, voiceEvents, searched } = recordingOmnibar(t);
   await type('Paris');
-  // Choose Ask GEV, the second row, before the suggestions come in.
+  // Choose Ask GIS Simulator, the second row, before the suggestions come in.
   assert.deepEqual(omnibarRows(), [
     'place: Go to Paris',
-    'ask: Ask GEV: “Paris”',
+    'ask: Ask GIS Simulator: “Paris”',
   ]);
   await key('ArrowDown');
   await settle();

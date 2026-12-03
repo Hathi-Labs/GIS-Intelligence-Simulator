@@ -1504,7 +1504,11 @@ export function decodeShareView(code, { nowMs = Date.now() } = {}) {
 
     // A retired style's code stays reserved: the view opens on Normal, and
     // parameters written for it are dropped rather than reported as unknown.
-    const retiredStyle = RETIRED_STYLES.includes(raw.style);
+    // Only a style the codec no longer knows (Snow) is dropped here; a retired
+    // look that keeps its code and frozen defaults (CRT, NVG, FLIR, Anime,
+    // Noir) decodes whole, and the app opens it on Normal where it applies it.
+    const retiredStyle =
+      RETIRED_STYLES.includes(raw.style) && !VIEW_STYLES.includes(raw.style);
     if (raw.style !== undefined && !VIEW_STYLES.includes(raw.style)) {
       if (get('style').len && !retiredStyle)
         unknown.code('enum:style', raw.style);

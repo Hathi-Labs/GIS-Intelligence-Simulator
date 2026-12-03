@@ -190,7 +190,8 @@ with Sonar on only when it names `cyber`, as before.
 
 A default marked **style** is what the view's style applies when it is
 selected in a fresh session (`SHARE_VIEW_STYLE_DEFAULTS`): the app's
-first-load baseline (`GLOBAL_POST_DEFAULTS` in `src/ui/visualPresets.js`),
+frozen share baseline (`GLOBAL_POST_DEFAULTS` in `src/ui/visualPresets.js`; the
+app's own first load is `FIRST_LOAD_DEFAULTS`, which the codec never reads),
 with the style's preset on top (`STYLE_PRESET_DEFAULTS`), and the style's
 shader parameters at the preset's values, else the shader's own. The encoder
 compares against the defaults of the view's style, and the decoder fills
@@ -429,7 +430,11 @@ the app that can open it.
 4. **Codes are append-only.** Enum lists, entity kinds, flag bits, panel
    numbers and style parameter tokens only grow. A style the app no longer
    offers keeps its code: `snow` (6) is retired, so a link that names it
-   opens as Normal and the parameters written for it are dropped.
+   opens as Normal and the parameters written for it are dropped. `retro`,
+   `surveillance`, `thermal`, `anime` and `noir` are retired differently: the
+   app no longer offers them, but the codec still decodes them whole (code,
+   frozen defaults and parameters), and the code that applies a style reads
+   `RETIRED_STYLES` (`src/view/index.js`) and opens them on Normal.
 5. **Add, don't change.** A new setting takes the next free field number
    (30 onwards; fields 1–15 have one-byte tags and are all taken). A new
    boolean takes the next flag bit instead, which costs nothing when it is at

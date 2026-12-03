@@ -57,7 +57,7 @@ export const GNSS_CLASSIFIER = Object.freeze({
   id: 'gev-nic-nacp-v2',
   rule: `gpsOkBefore set || aircraft-reported NACp < ${GNSS_NACP_THRESHOLD} || (aircraft-reported NIC < ${GNSS_NIC_THRESHOLD} && !(NIC === 0 && NACp >= 10))`,
   basis: '14 CFR 91.227(c) ADS-B Out performance minima (US regulation)',
-  definedBy: 'GEV',
+  definedBy: 'GIS Intelligence Simulator',
   validated: false,
 });
 
@@ -82,7 +82,7 @@ export function gnssProvenance({ windowMs = GNSS_WINDOW_MS } = {}) {
     window: Object.freeze({
       minutes: windowMs / 60_000,
       scope: 'visited-view',
-      definedBy: 'GEV',
+      definedBy: 'GIS Intelligence Simulator',
     }),
     state: Object.freeze({
       id: GNSS_ANOMALY_STATE,

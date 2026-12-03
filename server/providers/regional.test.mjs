@@ -25,7 +25,10 @@ test('missing Google place context is a quiet keyless capability, not a 503', ()
 test('regional proxy rejects absent and blank coordinates instead of coercing them to zero', () => {
   assert.equal(validRegionalPoint(new URLSearchParams('longitude=12.5')), null);
   assert.equal(validRegionalPoint(new URLSearchParams('latitude=12.5')), null);
-  assert.equal(validRegionalPoint(new URLSearchParams('latitude=&longitude=12.5')), null);
+  assert.equal(
+    validRegionalPoint(new URLSearchParams('latitude=&longitude=12.5')),
+    null,
+  );
   assert.deepEqual(
     validRegionalPoint(new URLSearchParams('latitude=0&longitude=0')),
     { latitude: 0, longitude: 0 },
@@ -50,15 +53,24 @@ test('new data proxies install the same routes in dev and preview servers', () =
     'regional-brief-proxy',
     'weather-effects-proxy',
   ]) {
-    assert.equal(typeof byName.get(name)?.configureServer, 'function', `${name} dev hook`);
-    assert.equal(typeof byName.get(name)?.configurePreviewServer, 'function', `${name} preview hook`);
+    assert.equal(
+      typeof byName.get(name)?.configureServer,
+      'function',
+      `${name} dev hook`,
+    );
+    assert.equal(
+      typeof byName.get(name)?.configurePreviewServer,
+      'function',
+      `${name} preview hook`,
+    );
   }
 });
 
 test('Launch Library sends the optional server-side token header', () => {
   const headers = {
     Accept: 'application/json',
-    'User-Agent': 'gods-eye-view-launch-library-proxy/1.0 (+https://github.com/bilawalsidhu/gods-eye-view)',
+    'User-Agent':
+      'gis-intelligence-simulator-launch-library-proxy/1.0 (+https://github.com/Hathi-Labs/GIS-Intelligence-Simulator)',
   };
   assert.deepEqual(launchLibraryRequestHeaders(''), headers);
   assert.deepEqual(launchLibraryRequestHeaders(' secret '), {
@@ -71,7 +83,9 @@ test('proxy request coalescing shares one per-key refresh and clears it after se
   const inFlight = new Map();
   let refreshCount = 0;
   let release;
-  const gate = new Promise((resolve) => { release = resolve; });
+  const gate = new Promise((resolve) => {
+    release = resolve;
+  });
   const first = coalesceProxyRequest(inFlight, 'cell', async () => {
     refreshCount += 1;
     await gate;
@@ -91,29 +105,43 @@ test('proxy request coalescing shares one per-key refresh and clears it after se
 });
 
 test('bounded JSON reader rejects oversized upstream bodies', async () => {
-  assert.deepEqual(await readResponseJsonCapped(new Response('{"ok":true}'), 32), { ok: true });
+  assert.deepEqual(
+    await readResponseJsonCapped(new Response('{"ok":true}'), 32),
+    { ok: true },
+  );
   await assert.rejects(
-    readResponseJsonCapped(new Response(JSON.stringify({ value: 'x'.repeat(64) })), 32),
+    readResponseJsonCapped(
+      new Response(JSON.stringify({ value: 'x'.repeat(64) })),
+      32,
+    ),
     (error) => error?.code === 'RESPONSE_TOO_LARGE',
   );
 });
 
 test('regional brief treats an all-source outage as total failure', () => {
-  assert.equal(regionalBriefHasAnySource({
-    place: null,
-    weather: null,
-    news: { status: 'unavailable' },
-  }), false);
-  assert.equal(regionalBriefHasAnySource({
-    place: { country: 'United States' },
-    weather: null,
-    news: { status: 'unavailable' },
-  }), true);
+  assert.equal(
+    regionalBriefHasAnySource({
+      place: null,
+      weather: null,
+      news: { status: 'unavailable' },
+    }),
+    false,
+  );
+  assert.equal(
+    regionalBriefHasAnySource({
+      place: { country: 'United States' },
+      weather: null,
+      news: { status: 'unavailable' },
+    }),
+    true,
+  );
 });
 
 test('local regional news asks for the last day, drops old and undated items, newest first', async (t) => {
   const realFetch = globalThis.fetch;
-  t.after(() => { globalThis.fetch = realFetch; });
+  t.after(() => {
+    globalThis.fetch = realFetch;
+  });
   const urls = [];
   let rss;
   let gdelt;
@@ -125,17 +153,22 @@ test('local regional news asks for the last day, drops old and undated items, ne
   const at = (hours) => new Date(Date.now() - hours * 3_600_000).toUTCString();
   const item = (title, date) =>
     `<item><title>${title}</title><link>https://news.example/${title}</link>${date ? `<pubDate>${date}</pubDate>` : ''}</item>`;
-  rss = new Response(`<rss><channel>${[
-    item('old', at(4 * 24)),
-    item('undated', null),
-    item('day', at(20)),
-    item('hour', at(1)),
-  ].join('')}</channel></rss>`);
+  rss = new Response(
+    `<rss><channel>${[
+      item('old', at(4 * 24)),
+      item('undated', null),
+      item('day', at(20)),
+      item('hour', at(1)),
+    ].join('')}</channel></rss>`,
+  );
   const place = { locality: 'Austin' };
   const ready = await fetchRegionalNews(place);
   assert.equal(urls[0].searchParams.get('q'), 'Austin when:1d');
   assert.equal(ready.status, 'ready');
-  assert.deepEqual(ready.articles.map((row) => row.title), ['hour', 'day']);
+  assert.deepEqual(
+    ready.articles.map((row) => row.title),
+    ['hour', 'day'],
+  );
 
   // Nothing recent in RSS: GDELT is asked for the same 24 h window.
   rss = new Response(`<rss><channel>${item('old', at(30))}</channel></rss>`);
@@ -143,7 +176,12 @@ test('local regional news asks for the last day, drops old and undated items, ne
   urls.length = 0;
   const empty = await fetchRegionalNews(place);
   assert.equal(urls[1].searchParams.get('timespan'), '24h');
-  assert.deepEqual(empty, { status: 'empty', query: 'Austin', articles: [], source: 'GDELT fallback' });
+  assert.deepEqual(empty, {
+    status: 'empty',
+    query: 'Austin',
+    articles: [],
+    source: 'GDELT fallback',
+  });
 
   // RSS answered with nothing recent and GDELT failed: still a true empty.
   rss = new Response('<rss><channel></channel></rss>');

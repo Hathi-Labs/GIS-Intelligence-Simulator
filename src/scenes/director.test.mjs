@@ -515,6 +515,7 @@ test('refused same-shot seek rollback keeps a manual toggle still in flight', as
 
 test('reopening the same shot reapplies its look while ordinary seeks reuse it', async () => {
   const project = structuredClone(PROJECT_FIXTURE);
+  // A shot saved with a retired look (CRT) plays on Normal.
   project.scenes[0].shots[0].visual.style = 'retro';
   const { director, dataManager, styleManager, restore } = makeDirector({ project });
   try {
@@ -531,7 +532,7 @@ test('reopening the same shot reapplies its look while ordinary seeks reuse it',
 
     assert.equal(await director.seekScene('scene-1', 0.25, { reloadShot: true }), true);
     assert.equal(styleManager.visualCalls.length, visualCalls + 1);
-    assert.equal(styleManager.visualStates.at(-1).style, 'retro');
+    assert.equal(styleManager.visualStates.at(-1).style, 'normal');
     const { sceneProgress, seeking } = director.getPlaybackTimingState().snapshot;
     assert.equal(sceneProgress, 0.25);
     assert.equal(seeking, true);
