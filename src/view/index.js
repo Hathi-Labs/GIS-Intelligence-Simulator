@@ -15,11 +15,23 @@ import { encodeIdSwitches } from '../data/idSwitches.js';
 import { clamp, wrapLongitude } from '../geo/vector.js';
 
 /**
- * Styles the app no longer offers, by the name share links used: a view,
- * link, scene or shot that names one opens on Normal instead of keeping
- * whatever style was already showing.
+ * Styles the app no longer offers, by every name a view, link, scene or shot
+ * can use for them (the internal name and the share-link name): one that names
+ * one opens on Normal instead of keeping whatever style was already showing.
+ * The share codec keeps decoding them (their enum codes and frozen defaults
+ * stay), so only the places that APPLY a style read this list.
  */
-export const RETIRED_STYLES = Object.freeze(['snow']);
+export const RETIRED_STYLES = Object.freeze([
+  'snow',
+  'retro',
+  'crt',
+  'surveillance',
+  'nvg',
+  'thermal',
+  'flir',
+  'anime',
+  'noir',
+]);
 
 /** Visual styles by internal name, with the name share links use. */
 export const STYLE_URL_NAMES = Object.freeze({

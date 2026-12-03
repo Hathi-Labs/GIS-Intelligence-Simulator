@@ -881,23 +881,29 @@ it sits collapsed in the Layers sheet under Data Layers.
 
 Visual (`#pp-toggles`, `src/ui/views/panels/DisplayPanel.vue`) is headed
 VISUAL, has the edge switch in its header like the other side panels, and is
-grouped from the top: Look, the six style presets with their 1–6 keys, and
-Map source, the map source chips (`VisualPresets.vue`); Overlay, the HUD,
+grouped from the top: Map source, the map source chips (`VisualPresets.vue`;
+there is no Look grid and no 1–6 style keys, because no visual look can be
+picked); Overlay, the HUD,
 detection, style parameters, 3D aircraft, Scope and Clean UI; Effects,
 Celestial, Bloom and Sharpen; and Reset to default at the foot. Each control
 is a card (`src/ui/styles/visual-panel.css`) whose header row ends in an
 on/off pill worded in the current language (Clean UI, an action, has none;
-the buttons carry their state as `aria-pressed`). The presets and chips call
+the buttons carry their state as `aria-pressed`). The chips call
 the Display store's actions, and voice `Visual Presets` opens Visual
 (`pp-toggles`). On a phone the More sheet shows Visual, presets and chips
 included. In Cockpit,
 the groups that Cockpit's Display popover takes leave the panel and
 keep their own styling there.
 
-Visual presets are ordered Normal, CRT, NVG, FLIR, Anime, Noir. Configurable
-preset selection—including same-style reselection—opens the shared Parameters
-surface directly below Detection and scrolls it into view; share-link
-restoration does not force that disclosure. Presets stay in the map Display
+Normal is the only visual look. CRT, NVG, FLIR, Anime and Noir are retired
+(`RETIRED_STYLES` in `src/view/index.js`, which holds both the internal and the
+share-link names): no panel, key, omnibar command or voice action picks them,
+and a share link, scene shot or view that names one opens on Normal. The share
+codec still decodes them (their enum codes and frozen defaults stay), so the
+link's own HUD, detection and scope settings still apply; only the places that
+apply a style read the retired list. The `ACTIVE STYLE` corner stays in the
+layout as a measuring anchor but is hidden (`visibility: hidden`,
+`src/ui/styles/overlays.css`). Presets stay in the map Display
 (Cockpit does not portal the preset grid). Unavailable map sources remain
 tabbable with their reason exposed.
 
@@ -919,9 +925,9 @@ save it: a scene shot leaves the opacity as it is.
 
 Reset to default (`resetVisual` in `src/ui/displayBindings.js`) brings back
 the out-of-the-box look: the Normal style, the first-run post defaults
-(bloom off, sharpen on at 49%, the HUD shown, Dense detection at 75%
-with its fade and outside opacity, the celestial ring off), Elastic
-allocation, Scope on at 100% feather and 100% opacity, and 3D aircraft on in
+(bloom off, sharpen on at 49%, the HUD hidden, detection off with its fade and
+outside opacity kept, the celestial ring off), Elastic
+allocation, Scope off at 100% feather and 100% opacity, and 3D aircraft on in
 Proximity. The HUD layout stays as the viewer set it. Inside Contacts, which
 lends detection for the session, the reset's detection becomes what leaving
 Contacts puts back and what a share link carries. It leaves the map source, the pinned scope terminus, Sonar's
@@ -3538,16 +3544,10 @@ announcement waits, unread, until Cockpit closes.
 
 ### Vision styles
 
-The top-center Cockpit vision cycle is the fixed, duplicate-free sequence
-Normal, CRT, NVG, FLIR, Anime, and Noir. Entry selects the map preset
-already in use, so a FLIR map opens on the existing FLIR item while
-Normal remains available exactly once. NONE is not offered. Cockpit choices
-temporarily override the map preset, while Exit Cockpit and Reset both restore
-the captured map style and its exact shader intensities.
-Selecting a Cockpit vision treatment with configurable parameters opens
-Cockpit Display and reveals those parameters through the right-side
-accordion; an inherited parameterless Normal preset does not force it open.
-Parameters follow the active Cockpit vision treatment.
+The Cockpit has no vision selector: the PREV / CURRENT / NEXT control is gone
+from the HUD, so no look can be picked there. The controller keeps its vision
+mode state (`src/cockpitVisionPolicy.js` still lists the modes) but nothing
+cycles it, and a cockpit entered from a retired look opens on Normal.
 
 ### Display and Radio utilities
 
@@ -8586,6 +8586,7 @@ and unreachable upstream (502/504) separately from road geometry.
 - **Token flow**: browser fetches a short-lived client secret from `/api/realtime/token`; the Vite middleware uses `OPENAI_API_KEY` by default, or the signed-in local ChatGPT/Codex OAuth access token when OAuth was explicitly selected in Provider Settings, and posts the full session config (instructions, tool schemas, VAD, truncation) to `api.openai.com/v1/realtime/client_secrets`. Both long-lived credentials stay server-side; OAuth minting is loopback-only. SDP exchange goes directly to `api.openai.com/v1/realtime/calls` with the ephemeral token. With no OpenAI key the token route answers `503` with code `API_KEY_MISSING`, and the voice control shows `Needs OPENAI_API_KEY — add it in Provider Settings` in the interface language, reworded on a language change, without the microphone-permission hint.
 - **Session defaults** (env-tunable): model `gpt-realtime-2` (or `gpt-realtime-2.1-mini` when the MINI tier is selected — see the model-tier entry below), voice `marin`, reasoning effort `low`, semantic VAD with low eagerness, no response interruption, context window truncated to ~3,000 post-instruction tokens with 0.5 retention ratio — the conversational window stays short because map state is fetched live per turn.
 - **Thirty-seven tools** (thirty-six in a session without `OVERPASS_UPSTREAMS`, which adds `osm_query`; argument schemas in `src/voice/actionSchemas.js`, served with their descriptions by `server/providers/openai/tools.js`, executed client-side in `src/voice/gevActions.js`): `fly_to_location`, `select_nearest_aircraft`, `show_street_level`, `adjust_camera_zoom`, `zoom_to_globe`, `set_layer_visibility`, `show_data_layers_menu`, `set_panel_open`, `set_voice_inactivity_timeout`, `set_visual_style`, `get_entity_context`, `get_current_view_state`, `set_hud`, `set_cyber_sonar`, `set_detection`, `set_map_stack`, `set_post_processing`, `control_scene`, `control_time`, `control_cctv`, `set_context_mode`, `control_cockpit`, `control_radio`, `track_entity`, `stop_tracking`, `frame_overhead`, `annotate_map`, `clear_annotations`, `move_camera`, `fly_route`, `analyst_query`, `filter_flights`, `resolve_area`, `find_imagery`, `osm_query`, `next_iss_pass`, and `next_satellite_pass`. The argument schemas have this one portable owner; the provider pairs them with separate description-only metadata, `osm_query` also adds its one prompt sentence, and description customization cannot replace argument types, enum values or required fields.
+- `set_visual_style` accepts `normal` only (its enum has one value, `ALLOWED_STYLES` in `src/voice/gevActions.js` matches, and the instructions tell the model that filters are not offered). The tool stays because the view applier (`src/app/embed.js`) and the omnibar call it to return to the plain look. The legacy schema pins in `radioMarkup.test.mjs`, `firstRunExperience.test.mjs` and `actionSchemas.test.mjs` restore the six retired names plus Snow before hashing.
 - **Time by voice** (`control_time`, `src/voice/timeActions.js`): `status`, `seek`, `play`, `pause`, `speed` and `live` act on the world timeline through its own store (`useWorldTimeStore`, `src/ui/stores/worldTime.js`), as its Play, speed, Live and slider controls do. A seek takes either `at` (an ISO date-time, read on the person's clock unless it ends in `Z` or an offset; a bare date is its midnight; a time of day such as `18:00` falls on today's date plus `dayOffset` days, never relative to the time shown) or `offsetMinutes` (from the time shown, or from now with `relativeTo: 'now'`). It is held to the span the slider shows, reporting `clamped` and which end, and pauses play as a slider drag does; only the readout's own five seconds of now count as live, so "rewind a minute" never lands back on live. `play` never toggles a playing clock off and does nothing while live (play runs from a past time); at a track's end it starts again from the start, and play's stop at the end and return to live are the store's own. Speeds are the timeline's (`real`, `minute`, `hour`, `day`, `week`). Every result reports the time shown (UTC and local with its offset), live, playing and speed, the earliest and latest reachable times, and the local date, weekday and time zone; it says what happened, not what was asked. With no layer that has time to show (`supported` false) every move is refused (`NO_TIMELINE`), and while a scene plays (`sceneDirector.running`) every move is refused (`SCENE_PLAYING`), since the scene sets the clock itself. The runner's existing refusal of every action while the full-screen browsing view owns the globe applies here too.
 - **Layers turned on by the request**: a voice request that acts on a layer that is off turns it on itself (`turnLayersOn`/`withLayersOn` in `src/voice/gevActions.js`, through `set_layer_visibility` with the request's origin), waits at most 8 s for its first data and then carries on: `control_cctv` (CCTV), `track_entity` for fires (FIRMS), `frame_overhead` (the framed layer), and `set_panel_open` for Radio and Cameras. A question (`analyst_query`) and a Cockpit entry (`control_cockpit` with a `targetLayer`) instead report the layer that is off and the calls that turn it on; their `enableLayers: true` argument turns it on and carries on in the same call. The answer carries `layersTurnedOn` or `layerTurnedOn`; a layer still loading after the wait, or one that could not be turned on, is said as such. Weather and Recent Imagery lists are not turned on (which weather product, or which imagery box, is the person's choice); their refusals state that the layer is off.
 - **Flights filter by voice** (`filter_flights`, `src/voice/flightFilterActions.js`): `set` shows only the named categories (the Flights row's chip state, so the chips show it), airlines (ICAO airline designators) and types (ICAO type designators). `set` replaces the whole filter: a part it does not name is cleared (every category shown, no airline, no type), so "only Delta helicopters" names both and "just the helicopters" after "only Delta" shows every airline's helicopters. A scene's Flights params without `airlines` or `types` (one saved before the filter) clear them. `clear` shows every flight again; `status` reads the filter. Codes are upper-cased and each kept once before the limit of twenty per list is checked. `set` turns Flights on if it is off; `status` and `clear` answer that it is off (`LAYER_OFF`) and change nothing. It changes the layer through the manager with the request's intent origin, as a chip click does, and answers with the number of flights the layer then draws once the poll or snapshot load a widened filter brings forward is applied (at most eight seconds; past that, or when that poll failed or was not made because the feed is backing off, it says the count may still rise). The airline and type filter is saved with the layer state and share links.
@@ -9645,7 +9646,7 @@ apply to `public/` assets or built-preview serving.
 - At 720px and below both panel stacks (`#left-panel-stack`, `#right-context-rail`) go edge-to-edge and scroll vertically. Every hosted panel's decorative `.panel-glow` is pinned to its panel box there (`inset: 0` in `src/ui/styles/responsive.css`): on desktop the glow overhangs the panel by 18–20 px as harmless paint, but inside a scroll container an overhang is scrollable overflow on both axes and draws a horizontal scrollbar band plus a vertical scrollbar that scrolls nothing but glow whenever Context, Data Layers or Authoring is expanded. The glow's blur is ink overflow and never scrolls, so the pin does not change the look. Do not fix this by clipping the stacks: `overflow-x: clip` would not remove the vertical scrollbar. Context draws no glow at all (`display: none`), so it is not part of that pin. Pinned by `src/ui/panelRails.test.mjs` against every `(max-width: 720px)` block in the flattened stylesheet.
 - `STYLE PRESETS` and `LOCATIONS` start collapsed, expand on intentional hover/click, and auto-collapse after hover leave delay.
 - Collapsed mini-status indicators show active style and active location/landmark.
-- Detection mode is user-controlled and should persist when switching styles. It STARTS on — Dense @ 75% for every style on a first run, Normal included — as a `GLOBAL_POST_DEFAULTS` baseline that does NOT set `_detectionUserOverridden`. Exception: selecting a military style (CRT/NVG/FLIR) auto-enables the same Dense preset, but only until the user manually changes detection this session (`_detectionUserOverridden` gate), after which style switches never touch it.
+- Detection mode is user-controlled. It STARTS off on a first run (`FIRST_LOAD_DEFAULTS`, which does NOT set `_detectionUserOverridden`; `GLOBAL_POST_DEFAULTS` keeps the Dense @ 75% baseline only as the frozen meaning of a compact share link's omitted fields). The military style presets (CRT/NVG/FLIR) that used to auto-enable Dense can no longer be selected; their code stays for old links, which open on Normal.
 - Detection runs in the bottom lane of the shared host's single world-overlay `postRender`
   listener (not `preRender`); in `preRender` bounding boxes drift at close zoom.
 - **Detection takes NO continuous-render hold (`src/data/detectionRenderDemand.js`).**
@@ -9754,9 +9755,9 @@ explicit-intent flags that would suppress a separate behaviour. Pinned in
 `src/reasonableDefaults.test.mjs` (feather, detection, OUTSIDE opacity) and
 `src/data/layerState.test.mjs` (3D).
 
-**Current defaults:** the first-run look is Detection DENSE
-`75%`, ELASTIC allocation, Fade `7%`, OUTSIDE opacity `1%`, Scope ON with feather
-`100%`, and 3D fleet mode PROXIMITY, with `AIRCRAFT_BRACKET_FLOOR_ANCHOR` at `0.01` so
+**Current defaults:** the first-run look is a plain globe: the HUD hidden,
+detection OFF, Scope OFF (feather `100%`), ELASTIC allocation, Fade `7%`,
+OUTSIDE opacity `1%`, and 3D fleet mode PROXIMITY, with `AIRCRAFT_BRACKET_FLOOR_ANCHOR` at `0.01` so
 brackets keep their approved brightness exactly at the OUTSIDE default. Two
 terms that must never be conflated: scope FEATHER softens the black scope-mask
 edge; detection FADE is the label/card fading band around the keyhole. The
@@ -9771,7 +9772,7 @@ demand with square-root demand scaling and semantic layer weights
 
 **A default has THREE surfaces, and a PARSE fallback that is not one of them.**
 The value literals (engine constant, markup value, markup readout, `src/ui/visualPresets.js`
-`GLOBAL_POST_DEFAULTS`, the share generator's starting state) must all move
+`FIRST_LOAD_DEFAULTS`, the share generator's starting state) must all move
 together, because a fresh boot runs no restore and those literals ARE the startup
 state. The `scf` / `ko` PARSE fallbacks deliberately do NOT move with a default:
 they answer what a link that omits the field means (`scf` → 35, `ko` → 5). The
@@ -9804,19 +9805,22 @@ makes this edge easier to meet.
 
 - Bloom: `OFF`, intensity slider at `100%`
 - Sharpen: `ON`, intensity slider at `49%`
-- HUD: `ON`, layout `tactical`
-- **Detection: `DENSE` @ `75%`** — ON for EVERY style on a first run, Normal
-  included. It is literally the same frozen
+- HUD: `OFF`, layout `minimal` (the `H` key shows it without the classification
+  banner; the `TOP SECRET // SI-TK // NOFORN` and `KH11-…` lines belong to the
+  Tactical layout only)
+- **Detection: `OFF`** on a first run, with the `DENSE` @ `75%` tactical preset
+  one click away. `FIRST_LOAD_DEFAULTS` (`src/ui/visualPresets.js`) is applied on
+  load; `GLOBAL_POST_DEFAULTS` is NOT the first-load look any more: it is the
+  frozen baseline the share codec reads (`SHARE_VIEW_STYLE_DEFAULTS`), so editing
+  it would change what every old compact link means. The preset is literally the
+  same frozen
   `MILITARY_DETECTION_PRESET { mode:'dense', densityPct:75 }` object the military
   styles and the Contacts context mode already apply (Contacts OWNS detection
   while active and restores the prior state on exit — `contactsDetectionPolicy.js`;
   Cockpit deliberately does not touch detection at all), read by
   `GLOBAL_POST_DEFAULTS`, so there is one tactical look rather than several that
-  can drift. Fade opens at `7%`. CRT/NVG/FLIR carry
-  `detection: MILITARY_DETECTION_PRESET` and yield to
-  `_detectionUserOverridden`; Normal has no `STYLE_PRESET_DEFAULTS` entry, so
-  switching TO Normal touches nothing. A share link carrying `dm=OFF` restores
-  OFF.
+  can drift. Fade opens at `7%`. A share link carrying `dm=DENSE` restores
+  Dense, and one carrying `dm=OFF` restores OFF.
 - **Detection OUTSIDE opacity: `1%`**.
   `KEYHOLE_OUTSIDE_OPACITY_DEFAULT` in `src/celestialRing.js`, mirrored by
   `#detection-opacity-slider`'s markup value AND readout,
@@ -9827,9 +9831,11 @@ makes this edge easier to meet.
   calibrated so `AIRCRAFT_BRACKET_ALPHA_FLOOR` (0.35) lands exactly at the
   default, and the mapping follows bracket brightness rather than slider
   position. The `ko` PARSE fallback stays at `5`.
-- **Scope: `ON`, feather: `100%`**. `SCOPE_FEATHER_RATIO_DEFAULT` in
-  `src/scopeMask.js` matches the slider, readout and share generator. The range
-  is 0–200%; explicit 0% is a hard edge. Links without `scf` parse as 35%.
+- **Scope: `OFF`, feather: `100%`**. `SCOPE_ENABLED_DEFAULT` and
+  `SCOPE_FEATHER_RATIO_DEFAULT` in `src/scopeMask.js` match the panel toggle,
+  the slider, the readout and the share generator. The range
+  is 0–200%; explicit 0% is a hard edge. Links without `scf` parse as 35%, and
+  links without `sc` parse as ON (a link from before the mask started off).
 - **3D aircraft models: `ON`, mode `proximity`** — see the 3D Aircraft section
   and the DISPLAY-rail entries above.
 - Style shader starting params: CRT/NVG/FLIR pixelation `1.2` (just above the native `1.0` floor); thermal/FLIR offers an optional Ironbow "Predator" palette (`palette` uniform, default `0` = accurate grayscale).

@@ -30,7 +30,6 @@ import {
 } from './omnibarIntent.js';
 
 const GUIDE_LABELS = {
-  styles: msg('Visual styles'),
   hud: msg('HUD'),
   north: msg('North up'),
   tilt: msg('Tilt / 3D view'),
@@ -98,14 +97,9 @@ const GUIDE_TOPICS = [
 ];
 // The words people use for the features that have their own walk
 // (src/ui/omnibarGuide.js FEATURE_GUIDES), read after GUIDE_TOPICS and
-// before any layer: "how do I change the map style", "how do I tilt the
+// before any layer: "how do I change the map", "how do I tilt the
 // map", "how do I get back to the globe", "how to measure distance".
 const FEATURE_TOPICS = [
-  {
-    id: 'styles',
-    words:
-      /\b(?:visual |map |view )?styles?\b|\blooks?\b|\bfilters?\b|\b(?:noir|thermal|night vision|nvg|flir|retro|crt|anime|black and white)\b/,
-  },
   {
     id: 'map-source',
     words:
@@ -424,14 +418,6 @@ export const titleCase = (text) =>
           : word[0].toUpperCase() + word.slice(1),
       );
 
-const STYLE_LABELS = {
-  noir: msg('Style: Noir'),
-  thermal: msg('Style: Thermal'),
-  surveillance: msg('Style: Night vision'),
-  retro: msg('Style: Retro'),
-  anime: msg('Style: Anime'),
-  normal: msg('Style: Normal'),
-};
 const STACK_LABELS = {
   osm: msg('Map: OpenStreetMap'),
   'bing-aerial': msg('Map: Bing aerial'),
@@ -586,39 +572,6 @@ const COMMANDS = Object.freeze([
     visible: 'off',
   }),
   cmd(
-    'style-normal',
-    msg('Style: Normal'),
-    'normal default plain style',
-    'tune',
-    { kind: 'style', style: 'normal' },
-  ),
-  cmd('style-noir', msg('Style: Noir'), 'noir black white style', 'dark_mode', {
-    kind: 'style',
-    style: 'noir',
-  }),
-  cmd(
-    'style-thermal',
-    msg('Style: Thermal'),
-    'thermal flir heat infrared style',
-    'flare',
-    { kind: 'style', style: 'thermal' },
-  ),
-  cmd(
-    'style-nvg',
-    msg('Style: Night vision'),
-    'night vision nvg surveillance green style',
-    'light_mode',
-    { kind: 'style', style: 'surveillance' },
-  ),
-  cmd('style-retro', msg('Style: Retro'), 'retro crt style', 'tune', {
-    kind: 'style',
-    style: 'retro',
-  }),
-  cmd('style-anime', msg('Style: Anime'), 'anime cartoon style', 'draw', {
-    kind: 'style',
-    style: 'anime',
-  }),
-  cmd(
     'map-photoreal',
     msg('Map: Photoreal 3D'),
     'photoreal 3d tiles google map',
@@ -742,8 +695,6 @@ export function stepLabel(step) {
       return step.enabled
         ? t('{layer} on', { layer: step.layer.shown })
         : t('{layer} off', { layer: step.layer.shown });
-    case 'style':
-      return t(STYLE_LABELS[step.style]);
     case 'stack':
       return t(STACK_LABELS[step.stack]);
     case 'camera':
@@ -1067,12 +1018,12 @@ export function createOmnibar({
     const rest = (switching[2] || '')
       .replace(/^((me|the|all|my)\s+)+/, '')
       .trim();
-    // "turn off noir", "show osm", "turn on orbit": a style, map or camera
+    // "show osm", "turn on orbit": a map or camera
     // move is read by the parser, not listed as a layer switch.
     if (
       rest &&
       read(line).parsed.steps.some((step) =>
-        ['style', 'stack', 'camera'].includes(step.kind),
+        ['stack', 'camera'].includes(step.kind),
       )
     )
       return null;

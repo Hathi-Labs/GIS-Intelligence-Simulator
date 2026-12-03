@@ -42,7 +42,7 @@ const sonarOn = computed(() => sonar.value?.enabled ?? false);
 const detection = computed(() => view.value?.detection ?? null);
 const detectButton = computed(() => detection.value?.button ?? null);
 const allocation = computed(() => detection.value?.allocation ?? 'ELASTIC');
-const scopeOn = computed(() => view.value?.scope.enabled ?? true);
+const scopeOn = computed(() => view.value?.scope.enabled ?? false);
 const scopeFeather = computed(() => view.value?.scope.featherPct ?? 100);
 const scopeOpacity = computed(() => view.value?.scope.opacityPct ?? 100);
 const celestial = computed(() => view.value?.celestial ?? null);

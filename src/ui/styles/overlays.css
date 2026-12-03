@@ -1,3 +1,11 @@
+/* ── Active style corner ───────────────────────
+   No look can be picked any more, so the corner always reads NORMAL. It stays
+   in the layout (visibility, not display): story framing, the panel layout and
+   the world overlay chrome measure #style-indicator as an anchor. */
+#style-indicator {
+  visibility: hidden;
+}
+
 /* ── Safe Frame Overlay ─────────────────────── */
 #safe-frame-overlay {
   position: fixed;

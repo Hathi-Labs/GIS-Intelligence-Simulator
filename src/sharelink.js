@@ -94,7 +94,7 @@ export class ShareLinkManager {
     this._bloomIntensity = BLOOM_INTENSITY_DEFAULT;
     this._bloomVersion = BLOOM_SCALE_VERSION;
     this._sharpenIntensity = 49;
-    this._hudVariant = 'tactical';
+    this._hudVariant = 'minimal';
     // Sonar on beside a layout whose code cannot say so (Minimal); `hs`.
     this._hudSonar = false;
     this._hudVisible = false;
@@ -107,7 +107,7 @@ export class ShareLinkManager {
       KEYHOLE_OUTSIDE_OPACITY_DEFAULT * 100,
     );
     this._celestialRingEnabled = false;
-    this._scopeEnabled = true;
+    this._scopeEnabled = false;
     this._scopeFeatherPct = Math.round(SCOPE_FEATHER_RATIO_DEFAULT * 100);
     // How strongly the scope mask shows, 0..100; 100 (the full mask) is the
     // default and leaves `sco` out of the link.

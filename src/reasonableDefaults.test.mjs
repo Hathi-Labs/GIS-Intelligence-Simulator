@@ -50,8 +50,10 @@ function managerForHash(hash) {
 // 2. Scope ON with 100% feather on a first run
 // ---------------------------------------------------------------------------
 
-test('first run opens with Scope ON and 100% feather at every default surface', () => {
-  assert.equal(isScopeMaskEnabled(), true, 'the live mask starts enabled');
+test('first run opens with Scope OFF and 100% feather at every default surface', () => {
+  // A first load is a plain globe: the mask is off until the operator turns it
+  // on, and its feather still sits at 100% for when they do.
+  assert.equal(isScopeMaskEnabled(), false, 'the live mask starts disabled');
   assert.equal(getScopeMaskFeather(), 1,
     'and the live module starts there, not merely documents it');
 
@@ -63,8 +65,8 @@ test('first run opens with Scope ON and 100% feather at every default surface', 
   assert.match(indexHtml, /id="scope-feather-value"[^>]*>100%</,
     'index.html: and its readout agrees with the handle');
 
-  assert.match(indexHtml, /<input type="checkbox" id="scope-toggle"[^>]*\schecked\s*\/?>/,
-    'the native Scope checkbox starts checked');
+  assert.doesNotMatch(indexHtml, /<input type="checkbox" id="scope-toggle"[^>]*\schecked\s*\/?>/,
+    'the native Scope checkbox starts unchecked');
 
   // The link this session generates must describe what this session draws,
   // for the window before the first _syncShareState.
@@ -74,7 +76,7 @@ test('first run opens with Scope ON and 100% feather at every default surface', 
     [7, 1, 100],
   );
   const params = manager._buildHashParams();
-  assert.equal(params.get('sc'), '1');
+  assert.equal(params.get('sc'), '0');
   assert.equal(params.get('scf'), '100');
 });
 
@@ -187,10 +189,11 @@ test('an explicit OUTSIDE opacity still wins over the new default', () => {
 // 3. Detection — on for every style on a first run, Normal included
 // ---------------------------------------------------------------------------
 
-test('first run opens with detection on, in every style, using the one tactical preset', () => {
-  // Normal used to start OFF while only CRT/NVG/FLIR auto-applied the preset.
-  // It is now the baseline for all of them, reusing the SAME frozen object, so
-  // "the tactical look" cannot fork into two definitions.
+test('first run opens with detection and the HUD off; the share baseline stays frozen', () => {
+  // The tactical look is still one frozen object (Dense @ 75%). A first load no
+  // longer applies it: FIRST_LOAD_DEFAULTS turns detection and the HUD off, while
+  // GLOBAL_POST_DEFAULTS keeps meaning what old compact links were written
+  // against (SHARE_VIEW_STYLE_DEFAULTS reads it).
   assert.match(uiSource, /const MILITARY_DETECTION_PRESET = Object\.freeze\(\{\s*mode: 'dense',\s*densityPct: 75,?\s*\}\);/,
     'the tactical look is still Dense @ 75%');
   const baseline = uiBlock('const GLOBAL_POST_DEFAULTS = {', '\n};');
@@ -198,20 +201,26 @@ test('first run opens with detection on, in every style, using the one tactical 
     'the first-load baseline reads the preset rather than restating it');
   assert.match(baseline, /detectionDensity: MILITARY_DETECTION_PRESET\.densityPct,/,
     'density comes from the same object, so the two cannot drift');
-  assert.doesNotMatch(baseline, /detectionMode: 'OFF'/,
-    'the retired OFF baseline is gone, not shadowed');
+  const firstLoad = uiBlock('const FIRST_LOAD_DEFAULTS = {', '\n};');
+  assert.match(firstLoad, /\.\.\.GLOBAL_POST_DEFAULTS,/, 'the first load builds on the share baseline');
+  assert.match(firstLoad, /detectionMode: 'OFF',/, 'a first load shows no detection boxes');
+  assert.match(firstLoad, /hudVisible: false,/, 'and no tactical HUD (no classification banner)');
+  assert.match(firstLoad, /hudVariant: 'minimal',/, 'and the H key opens the minimal layout');
+  assert.match(baseline, /hudVisible: true,/, 'the frozen share baseline is untouched');
 
   // `const` has no hoisted value: the baseline can only READ the preset if the
   // preset is declared first. Getting this backwards is a startup TDZ crash,
   // which no other test in the suite would reach.
   assert.ok(
     uiSource.indexOf('const MILITARY_DETECTION_PRESET =')
-      < uiSource.indexOf('const GLOBAL_POST_DEFAULTS ='),
+      < uiSource.indexOf('const GLOBAL_POST_DEFAULTS =')
+      && uiSource.indexOf('const GLOBAL_POST_DEFAULTS =')
+        < uiSource.indexOf('const FIRST_LOAD_DEFAULTS ='),
     'MILITARY_DETECTION_PRESET must be declared before the baseline that reads it',
   );
 });
 
-test('detection-on-by-default is a default, not an operator override', () => {
+test('the first-load detection default is a default, not an operator override', () => {
   // `_detectionUserOverridden` means the OPERATOR hand-edited detection, and it
   // suppresses the military-style auto-enable for the rest of the session.
   // A factory default is not that. If applying the baseline set the flag, a

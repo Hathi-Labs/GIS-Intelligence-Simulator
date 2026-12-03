@@ -10,7 +10,7 @@
 // ends the walk and no other key is taken.
 //
 // Recipes are data: any data layer gets one from its id, and the main
-// features (styles, HUD, compass, tilt, globe view, share, clear) have their
+// features (HUD, compass, tilt, globe view, share, clear) have their
 // own. The walk works the same for all of them.
 
 import { isAircraftLayer } from '../data/aircraftLayerIds.js';
@@ -268,16 +268,6 @@ export function layerGuide(
 
 /** Walks for features, keyed like the omnibar's commands. */
 export const FEATURE_GUIDES = Object.freeze({
-  styles: () => [
-    ...openVisualSteps(),
-    {
-      prepare: () =>
-        $('.visual-presets__grid')?.scrollIntoView?.({ block: 'center' }),
-      targets: () => [$('.visual-presets__grid')],
-      text: () =>
-        t('Pick a look: Normal, CRT, NVG, FLIR, Anime or Noir (keys 1–6)'),
-    },
-  ],
   'map-source': () => [
     ...openVisualSteps(),
     {
@@ -447,7 +437,6 @@ export const FEATURE_GUIDES = Object.freeze({
 
 /** The omnibar command ids that have a feature walk. */
 export function featureGuideFor(commandId) {
-  if (commandId.startsWith('style-')) return 'styles';
   if (commandId.startsWith('map-')) return 'map-source';
   if (commandId.startsWith('hud-')) return 'hud';
   if (commandId === 'reset') return 'globe';

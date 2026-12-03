@@ -141,14 +141,9 @@ import {
   registerDynamicCredit,
 } from '../data/dataCredits.js';
 
-const ALLOWED_STYLES = new Set([
-  'normal',
-  'retro',
-  'surveillance',
-  'thermal',
-  'anime',
-  'noir',
-]);
+// Normal is the only look the app offers; the others are retired, and a share
+// link that names one opens on Normal.
+const ALLOWED_STYLES = new Set(['normal']);
 const PANEL_ALIASES = new Map([
   ['data', 'data-panel'],
   ['data layers', 'data-panel'],
@@ -5619,8 +5614,6 @@ function normalizeStyle(value) {
     .toLowerCase();
   if (raw === 'filter off' || raw === 'off' || raw === 'default')
     return 'normal';
-  if (raw === 'night vision' || raw === 'nvg') return 'surveillance';
-  if (raw === 'flir') return 'thermal';
   if (ALLOWED_STYLES.has(raw)) return raw;
   return null;
 }
