@@ -73,7 +73,7 @@ onMounted(() => {
           :aria-label="t('Back to the globe')"
           @click="emit('home')"
         >
-          <svg class="eye" viewBox="0 0 64 64" aria-hidden="true">
+          <svg class="eye" viewBox="0 0 1062 631.625" aria-hidden="true">
             <use href="#gevLogo" />
           </svg>
         </UiButton>
