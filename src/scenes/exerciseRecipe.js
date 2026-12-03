@@ -4,12 +4,14 @@
  * (src/layers/simulatedExercise/README.md); only the terrain and imagery
  * under them are real.
  *
- * The scene turns on the simulated exercise layer and nothing else that
- * draws. It turns off the live layers that would put real aircraft,
- * vessels, road traffic or military sites into a fictional exercise. Each
- * of those has a share-link token, so leaving the story restores what the
- * person had on (src/stories/controller.js restoreShareState). Every camera
- * stands inside the exercise box.
+ * The scene turns on the simulated exercise layer and no live feed. It
+ * turns off the live layers that would put real aircraft or mapped military
+ * sites into a fictional exercise; a shipped recipe touches at most four
+ * layers (scenePolicy.test.mjs), so vessels, traffic and Global Context are
+ * left as the person had them. Each layer it turns off has a share-link
+ * token, so leaving the story restores what the person had on
+ * (src/stories/controller.js restoreShareState). Every camera stands inside
+ * the exercise box.
  */
 import { msg } from '../i18n/index.js';
 
@@ -23,10 +25,7 @@ const SIMULATED_EXERCISE_LAYER_ID = 'simulated-exercise';
 export const EXERCISE_LIVE_LAYERS_OFF = Object.freeze([
   'flights',
   'military',
-  'military-awareness',
   'military-installations',
-  'ais-live-vessels',
-  'traffic',
 ]);
 
 export const EXERCISE_SAND_LATTICE_RECIPE = Object.freeze({
