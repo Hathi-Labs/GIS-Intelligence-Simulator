@@ -22,12 +22,22 @@ import { heightsOf } from '../../queries/heights.js';
 import { fromDegrees } from '../../geo/ellipsoid.js';
 import { SAND_LATTICE_SCENE_ID, SIMULATED_EXERCISE_LAYER_ID } from './model.js';
 import { SAND_LATTICE } from './scenario.js';
-import { stateAt } from './tracks.js';
+import { stateAt, unitStateAt } from './tracks.js';
 import { unitGlyph } from './glyphs.js';
 export * from './model.js';
 
 /** Each side's tint over the white glyphs. */
 export const SIDE_COLORS = Object.freeze({ blue: '#4aa8ff', red: '#ff5a52' });
+/** Trail halo: wide, low alpha — drawn first so the core sits on top. */
+const TRAIL_HALO = Object.freeze({
+  blue: { red: 0.29, green: 0.66, blue: 1.0, alpha: 0.18 },
+  red: { red: 1.0, green: 0.35, blue: 0.32, alpha: 0.18 },
+});
+/** Trail core: narrow, full brightness. */
+const TRAIL_CORE = Object.freeze({
+  blue: { red: 0.29, green: 0.66, blue: 1.0, alpha: 0.85 },
+  red: { red: 1.0, green: 0.35, blue: 0.32, alpha: 0.85 },
+});
 const ICON_PX = 28;
 /** Metres above the sampled ground an icon stands. */
 const LIFT_M = 4;
@@ -35,6 +45,16 @@ const LIFT_M = 4;
 const LOOKAHEAD_SEC = 0.25;
 /** Icons draw over terrain (dune crests) within this many metres of the eye. */
 const OVER_DEPTH_M = 60000;
+/** Trail sampling interval in scene seconds. */
+const TRAIL_STEP_SEC = 2;
+/** Halo width for heavy vehicles (tanks, APCs). */
+const HALO_WIDTH_HEAVY = 10;
+/** Halo width for light units. */
+const HALO_WIDTH_LIGHT = 7;
+/** Core width for heavy vehicles. */
+const CORE_WIDTH_HEAVY = 3;
+/** Core width for light units. */
+const CORE_WIDTH_LIGHT = 2;
 
 /** Each layer's draw set id is its own. */
 let instances = 0;
@@ -57,6 +77,8 @@ export function createSimulatedExerciseLayer({
   let viewer = null;
   /** The units' icons while on; null while off. */
   let icons = null;
+  /** The units' trail lines while on; null while off. */
+  let trails = null;
   let enabled = false;
   let unsubscribeClock = null;
   /** The scene's latest clock reading, kept while off so enable draws at it. */
@@ -70,6 +92,166 @@ export function createSimulatedExerciseLayer({
 
   const at = (state) =>
     fromDegrees(state.lon, state.lat, (state.height ?? 0) + LIFT_M);
+
+  function isHeavy(kind) {
+    return kind === 'tank' || kind === 'apc';
+  }
+
+  function drawTrails() {
+    if (!trails || !enabled) return;
+    const t = clock.t;
+    if (t <= 0) {
+      trails.upsert([]);
+      return;
+    }
+    const items = [];
+    for (const side of ['blue', 'red']) {
+      const sideUnits = scenario.units.filter((u) => u.side === side);
+      if (!sideUnits.length) continue;
+      const heavyPositions = [];
+      const heavyBreaks = [];
+      const lightPositions = [];
+      const lightBreaks = [];
+      for (const unit of sideUnits) {
+        const positions = isHeavy(unit.kind) ? heavyPositions : lightPositions;
+        const breaks = isHeavy(unit.kind) ? heavyBreaks : lightBreaks;
+        if (positions.length > 0) breaks.push(positions.length);
+        const ground = grounds?.get(unit.id) ?? null;
+        const maxT = Math.min(t, scenario.durationSec);
+        for (let s = 0; s <= maxT; s += TRAIL_STEP_SEC) {
+          const st = unitStateAt(unit, s, ground);
+          positions.push(fromDegrees(st.lon, st.lat, (st.height ?? 0) + 1));
+        }
+        if (maxT % TRAIL_STEP_SEC !== 0) {
+          const st = unitStateAt(unit, maxT, ground);
+          positions.push(fromDegrees(st.lon, st.lat, (st.height ?? 0) + 1));
+        }
+      }
+      for (const [tag, positions, breaks, haloW, coreW] of [
+        [
+          'heavy',
+          heavyPositions,
+          heavyBreaks,
+          HALO_WIDTH_HEAVY,
+          CORE_WIDTH_HEAVY,
+        ],
+        [
+          'light',
+          lightPositions,
+          lightBreaks,
+          HALO_WIDTH_LIGHT,
+          CORE_WIDTH_LIGHT,
+        ],
+      ]) {
+        if (positions.length <= 1) continue;
+        const brk = breaks.length ? breaks : undefined;
+        items.push({
+          id: `${SIMULATED_EXERCISE_LAYER_ID}:trail:${side}:${tag}:halo`,
+          positions,
+          breaks: brk,
+          widthPx: haloW,
+          mode: 'draped',
+          style: { kind: 'solid', color: TRAIL_HALO[side] },
+          pickable: false,
+        });
+        items.push({
+          id: `${SIMULATED_EXERCISE_LAYER_ID}:trail:${side}:${tag}:core`,
+          positions,
+          breaks: brk,
+          widthPx: coreW,
+          mode: 'draped',
+          style: { kind: 'solid', color: TRAIL_CORE[side] },
+          pickable: false,
+        });
+      }
+    }
+    // Axes of advance: dashed lines from each force's centroid start to end.
+    const centroid = (units, idx) => {
+      const pts = units.map(
+        (u) => u.track[idx === -1 ? u.track.length - 1 : idx],
+      );
+      const lat = pts.reduce((s, p) => s + p.lat, 0) / pts.length;
+      const lon = pts.reduce((s, p) => s + p.lon, 0) / pts.length;
+      return { lat, lon };
+    };
+    for (const side of ['blue', 'red']) {
+      const units = scenario.units.filter((u) => u.side === side);
+      if (units.length < 2) continue;
+      const start = centroid(units, 0);
+      const end = centroid(units, -1);
+      items.push({
+        id: `${SIMULATED_EXERCISE_LAYER_ID}:axis:${side}`,
+        positions: [
+          fromDegrees(start.lon, start.lat, 2),
+          fromDegrees(end.lon, end.lat, 2),
+        ],
+        widthPx: 2,
+        mode: 'draped',
+        style: {
+          kind: 'dash',
+          color: TRAIL_CORE[side],
+          dashLengthPx: 12,
+          gapLengthPx: 8,
+        },
+        pickable: false,
+      });
+    }
+
+    // FEBA: a line between the closest blue and red unit centroids at time t.
+    const blueUnits = scenario.units.filter((u) => u.side === 'blue');
+    const redUnits = scenario.units.filter((u) => u.side === 'red');
+    if (blueUnits.length && redUnits.length) {
+      const blueC = centroid(blueUnits, -1);
+      const redC = centroid(redUnits, -1);
+      const bNow = { lat: 0, lon: 0 };
+      const rNow = { lat: 0, lon: 0 };
+      for (const u of blueUnits) {
+        const st = unitStateAt(
+          u,
+          Math.min(t, scenario.durationSec),
+          grounds?.get(u.id) ?? null,
+        );
+        bNow.lat += st.lat;
+        bNow.lon += st.lon;
+      }
+      bNow.lat /= blueUnits.length;
+      bNow.lon /= blueUnits.length;
+      for (const u of redUnits) {
+        const st = unitStateAt(
+          u,
+          Math.min(t, scenario.durationSec),
+          grounds?.get(u.id) ?? null,
+        );
+        rNow.lat += st.lat;
+        rNow.lon += st.lon;
+      }
+      rNow.lat /= redUnits.length;
+      rNow.lon /= redUnits.length;
+      const midLat = (bNow.lat + rNow.lat) / 2;
+      const midLon = (bNow.lon + rNow.lon) / 2;
+      const perpLat = -(rNow.lon - bNow.lon);
+      const perpLon = rNow.lat - bNow.lat;
+      const scale = 0.04;
+      items.push({
+        id: `${SIMULATED_EXERCISE_LAYER_ID}:feba`,
+        positions: [
+          fromDegrees(midLon - perpLon * scale, midLat - perpLat * scale, 2),
+          fromDegrees(midLon + perpLon * scale, midLat + perpLat * scale, 2),
+        ],
+        widthPx: 2,
+        mode: 'draped',
+        style: {
+          kind: 'dash',
+          color: { red: 1.0, green: 0.75, blue: 0.0, alpha: 0.7 },
+          dashLengthPx: 8,
+          gapLengthPx: 6,
+        },
+        pickable: false,
+      });
+    }
+
+    trails.upsert(items);
+  }
 
   function draw() {
     if (!icons || !enabled) return;
@@ -107,6 +289,7 @@ export function createSimulatedExerciseLayer({
       };
     });
     icons.upsert(items);
+    drawTrails();
     drawn = states;
     lastUpdate = Date.now();
   }
@@ -158,8 +341,6 @@ export function createSimulatedExerciseLayer({
       const t = Number(snapshot.sceneElapsedSec);
       clock = {
         t: Number.isFinite(t) ? t : 0,
-        // Shot progress while paused publishes `running: false` as its
-        // time moves: those readings hold.
         moving:
           snapshot.running === true &&
           snapshot.seeking !== true &&
@@ -174,6 +355,8 @@ export function createSimulatedExerciseLayer({
     groundGeneration += 1;
     icons?.dispose();
     icons = null;
+    trails?.dispose();
+    trails = null;
     drawn = [];
     publishBanner(null);
     return true;
@@ -182,7 +365,6 @@ export function createSimulatedExerciseLayer({
   return {
     id: SIMULATED_EXERCISE_LAYER_ID,
     name: 'Simulated Exercise',
-    // Scene-owned: registered for its story, without a Data Layers row.
     showInTogglePanel: false,
     icon: '◇',
     source: scenario.name,
@@ -195,11 +377,16 @@ export function createSimulatedExerciseLayer({
     enable() {
       if (!viewer) return false;
       enabled = true;
+      const inst = ++instances;
       icons ??= drawOf(viewer).icons({
-        id: `${SIMULATED_EXERCISE_LAYER_ID}:${++instances}:icons`,
+        id: `${SIMULATED_EXERCISE_LAYER_ID}:${inst}:icons`,
         horizonCull: true,
         pickable: false,
         motionClock: { kind: 'live', delayMs: 0 },
+      });
+      trails ??= drawOf(viewer).lines({
+        id: `${SIMULATED_EXERCISE_LAYER_ID}:${inst}:trails`,
+        pickable: false,
       });
       publishBanner({
         owner: SIMULATED_EXERCISE_LAYER_ID,
@@ -241,6 +428,7 @@ export function createSimulatedExerciseLayer({
       grounds: () => (grounds ? Object.fromEntries(grounds) : null),
       clock: () => ({ ...clock }),
       setId: () => icons?.id ?? null,
+      trailSetId: () => trails?.id ?? null,
     },
   };
 }

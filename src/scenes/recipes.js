@@ -1041,10 +1041,14 @@ const BUILTIN_SHOT_TITLES = new Set([
   msg('Dandagaun viewpoint restaurant'),
   msg('Devighat / Taadi Khola Bridge'),
   msg('Final view'),
-  msg('Exercise area'),
-  msg('Blue Force advances'),
-  msg('Red Force holds, then repositions'),
-  msg('Both forces regroup'),
+  msg('Exercise area overview'),
+  msg('Blue Force staging area'),
+  msg('Armour advances north-east'),
+  msg('Red Force defensive line'),
+  msg('Forces converge'),
+  msg('Red Force repositions east'),
+  msg('Wide tactical view'),
+  msg('Exercise concludes'),
 ]);
 
 /**

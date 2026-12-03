@@ -186,9 +186,13 @@ const SCENE_CONTEXT = {
       msg(
         'Exercise Sand Lattice is a fictional training exercise. All units, positions, routes and timings are invented.',
       ),
-      msg('Blue Force advances north-east across open desert.'),
-      msg('Red Force holds its line, then repositions to the east.'),
-      msg('Both forces halt and regroup. The exercise ends.'),
+      msg('Blue Force stages in the south-west, preparing to advance.'),
+      msg('Armour and infantry advance north-east across the terrain.'),
+      msg('Red Force holds defensive positions along the ridge.'),
+      msg('Forces converge on the central exercise area.'),
+      msg('Red Force repositions to the east to consolidate.'),
+      msg('Both forces manoeuvre across the terrain in the final phase.'),
+      msg('The exercise concludes. All units halt and regroup.'),
     ],
     background: msg(
       'Exercise Sand Lattice, Blue Force, Red Force and every unit, position, route and timing shown are invented for an internal demo. Nothing here is a real operation, unit or installation. Only the terrain and the satellite imagery are real.',

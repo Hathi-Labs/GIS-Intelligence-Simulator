@@ -13,7 +13,13 @@ import sandLattice from './scenarios/sand-lattice.json' with { type: 'json' };
 
 export const SCENARIO_SCHEMA = 1;
 export const SCENARIO_SIDES = Object.freeze(['blue', 'red']);
-export const SCENARIO_UNIT_KINDS = Object.freeze(['tank', 'infantry']);
+export const SCENARIO_UNIT_KINDS = Object.freeze([
+  'tank',
+  'infantry',
+  'apc',
+  'artillery',
+  'command',
+]);
 const MAX_UNITS = 64;
 const MAX_WAYPOINTS = 64;
 const ID = /^[a-z0-9][a-z0-9-]{0,47}$/;

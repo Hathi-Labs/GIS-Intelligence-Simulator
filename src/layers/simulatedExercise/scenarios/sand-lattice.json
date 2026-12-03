@@ -5,114 +5,250 @@
   "fictional": true,
   "note": "Fictional training exercise. Every unit, position, route and timing is invented and self-authored for a Hathi Labs demo. No real operation, unit or installation.",
   "box": { "west": 73.11, "south": 27.19, "east": 73.24, "north": 27.31 },
-  "durationSec": 72,
+  "durationSec": 180,
   "units": [
     {
-      "id": "blue-armour-1",
+      "id": "blue-armour-alpha-1",
       "side": "blue",
       "kind": "tank",
       "track": [
-        { "t": 0, "lat": 27.2, "lon": 73.122 },
-        { "t": 16, "lat": 27.212, "lon": 73.14 },
-        { "t": 36, "lat": 27.238, "lon": 73.165 },
-        { "t": 50, "lat": 27.25, "lon": 73.176 }
+        { "t": 0, "lat": 27.195, "lon": 73.115 },
+        { "t": 20, "lat": 27.208, "lon": 73.13 },
+        { "t": 50, "lat": 27.225, "lon": 73.15 },
+        { "t": 80, "lat": 27.24, "lon": 73.165 },
+        { "t": 110, "lat": 27.252, "lon": 73.175 },
+        { "t": 140, "lat": 27.258, "lon": 73.18 },
+        { "t": 170, "lat": 27.26, "lon": 73.182 }
       ]
     },
     {
-      "id": "blue-armour-2",
+      "id": "blue-armour-alpha-2",
       "side": "blue",
       "kind": "tank",
       "track": [
-        { "t": 0, "lat": 27.196, "lon": 73.132 },
-        { "t": 16, "lat": 27.207, "lon": 73.15 },
-        { "t": 36, "lat": 27.231, "lon": 73.174 },
-        { "t": 50, "lat": 27.242, "lon": 73.184 }
+        { "t": 0, "lat": 27.192, "lon": 73.125 },
+        { "t": 20, "lat": 27.205, "lon": 73.14 },
+        { "t": 50, "lat": 27.22, "lon": 73.158 },
+        { "t": 80, "lat": 27.235, "lon": 73.17 },
+        { "t": 110, "lat": 27.248, "lon": 73.18 },
+        { "t": 140, "lat": 27.255, "lon": 73.185 },
+        { "t": 170, "lat": 27.258, "lon": 73.188 }
       ]
     },
     {
-      "id": "blue-armour-3",
+      "id": "blue-armour-alpha-3",
       "side": "blue",
       "kind": "tank",
       "track": [
-        { "t": 0, "lat": 27.206, "lon": 73.115 },
-        { "t": 16, "lat": 27.218, "lon": 73.131 },
-        { "t": 36, "lat": 27.244, "lon": 73.155 },
-        { "t": 50, "lat": 27.257, "lon": 73.166 }
+        { "t": 0, "lat": 27.2, "lon": 73.12 },
+        { "t": 20, "lat": 27.212, "lon": 73.135 },
+        { "t": 50, "lat": 27.228, "lon": 73.153 },
+        { "t": 80, "lat": 27.242, "lon": 73.168 },
+        { "t": 110, "lat": 27.254, "lon": 73.178 },
+        { "t": 140, "lat": 27.26, "lon": 73.183 }
       ]
     },
     {
-      "id": "blue-infantry-1",
+      "id": "blue-apc-bravo-1",
+      "side": "blue",
+      "kind": "apc",
+      "track": [
+        { "t": 0, "lat": 27.193, "lon": 73.118 },
+        { "t": 25, "lat": 27.205, "lon": 73.132 },
+        { "t": 55, "lat": 27.218, "lon": 73.148 },
+        { "t": 90, "lat": 27.232, "lon": 73.162 },
+        { "t": 120, "lat": 27.245, "lon": 73.172 },
+        { "t": 155, "lat": 27.253, "lon": 73.178 }
+      ]
+    },
+    {
+      "id": "blue-apc-bravo-2",
+      "side": "blue",
+      "kind": "apc",
+      "track": [
+        { "t": 0, "lat": 27.197, "lon": 73.128 },
+        { "t": 25, "lat": 27.208, "lon": 73.14 },
+        { "t": 55, "lat": 27.222, "lon": 73.155 },
+        { "t": 90, "lat": 27.235, "lon": 73.168 },
+        { "t": 120, "lat": 27.247, "lon": 73.177 },
+        { "t": 155, "lat": 27.255, "lon": 73.183 }
+      ]
+    },
+    {
+      "id": "blue-infantry-charlie-1",
       "side": "blue",
       "kind": "infantry",
       "track": [
-        { "t": 0, "lat": 27.198, "lon": 73.118 },
-        { "t": 16, "lat": 27.206, "lon": 73.128 },
-        { "t": 36, "lat": 27.226, "lon": 73.15 },
-        { "t": 56, "lat": 27.24, "lon": 73.164 },
-        { "t": 64, "lat": 27.244, "lon": 73.17 }
+        { "t": 0, "lat": 27.191, "lon": 73.112 },
+        { "t": 30, "lat": 27.2, "lon": 73.125 },
+        { "t": 60, "lat": 27.212, "lon": 73.14 },
+        { "t": 90, "lat": 27.224, "lon": 73.153 },
+        { "t": 120, "lat": 27.235, "lon": 73.163 },
+        { "t": 150, "lat": 27.244, "lon": 73.17 },
+        { "t": 175, "lat": 27.25, "lon": 73.175 }
       ]
     },
     {
-      "id": "blue-infantry-2",
+      "id": "blue-infantry-charlie-2",
       "side": "blue",
       "kind": "infantry",
       "track": [
-        { "t": 0, "lat": 27.203, "lon": 73.126 },
-        { "t": 16, "lat": 27.21, "lon": 73.137 },
-        { "t": 36, "lat": 27.229, "lon": 73.16 },
-        { "t": 56, "lat": 27.236, "lon": 73.172 }
+        { "t": 0, "lat": 27.194, "lon": 73.122 },
+        { "t": 30, "lat": 27.203, "lon": 73.133 },
+        { "t": 60, "lat": 27.215, "lon": 73.147 },
+        { "t": 90, "lat": 27.226, "lon": 73.158 },
+        { "t": 120, "lat": 27.237, "lon": 73.168 },
+        { "t": 150, "lat": 27.246, "lon": 73.175 }
       ]
     },
     {
-      "id": "red-armour-1",
+      "id": "blue-infantry-charlie-3",
+      "side": "blue",
+      "kind": "infantry",
+      "track": [
+        { "t": 0, "lat": 27.198, "lon": 73.115 },
+        { "t": 30, "lat": 27.207, "lon": 73.128 },
+        { "t": 60, "lat": 27.218, "lon": 73.143 },
+        { "t": 90, "lat": 27.23, "lon": 73.156 },
+        { "t": 120, "lat": 27.24, "lon": 73.166 },
+        { "t": 150, "lat": 27.249, "lon": 73.173 }
+      ]
+    },
+    {
+      "id": "blue-artillery-alpha-1",
+      "side": "blue",
+      "kind": "artillery",
+      "track": [
+        { "t": 0, "lat": 27.195, "lon": 73.13 },
+        { "t": 60, "lat": 27.195, "lon": 73.13 },
+        { "t": 90, "lat": 27.21, "lon": 73.145 },
+        { "t": 130, "lat": 27.21, "lon": 73.145 },
+        { "t": 160, "lat": 27.225, "lon": 73.158 }
+      ]
+    },
+    {
+      "id": "blue-command-alpha-1",
+      "side": "blue",
+      "kind": "command",
+      "track": [
+        { "t": 0, "lat": 27.193, "lon": 73.135 },
+        { "t": 70, "lat": 27.193, "lon": 73.135 },
+        { "t": 110, "lat": 27.21, "lon": 73.15 },
+        { "t": 180, "lat": 27.21, "lon": 73.15 }
+      ]
+    },
+    {
+      "id": "red-armour-kilo-1",
       "side": "red",
       "kind": "tank",
       "facingDeg": 225,
       "track": [
-        { "t": 0, "lat": 27.292, "lon": 73.212 },
-        { "t": 36, "lat": 27.292, "lon": 73.212 },
-        { "t": 52, "lat": 27.288, "lon": 73.226 }
+        { "t": 0, "lat": 27.295, "lon": 73.215 },
+        { "t": 60, "lat": 27.295, "lon": 73.215 },
+        { "t": 90, "lat": 27.288, "lon": 73.21 },
+        { "t": 120, "lat": 27.28, "lon": 73.22 },
+        { "t": 150, "lat": 27.275, "lon": 73.228 },
+        { "t": 175, "lat": 27.272, "lon": 73.232 }
       ]
     },
     {
-      "id": "red-armour-2",
+      "id": "red-armour-kilo-2",
       "side": "red",
       "kind": "tank",
       "facingDeg": 225,
       "track": [
-        { "t": 0, "lat": 27.284, "lon": 73.2 },
-        { "t": 36, "lat": 27.284, "lon": 73.2 },
-        { "t": 52, "lat": 27.279, "lon": 73.218 }
+        { "t": 0, "lat": 27.288, "lon": 73.205 },
+        { "t": 60, "lat": 27.288, "lon": 73.205 },
+        { "t": 90, "lat": 27.282, "lon": 73.2 },
+        { "t": 120, "lat": 27.275, "lon": 73.212 },
+        { "t": 150, "lat": 27.27, "lon": 73.222 },
+        { "t": 175, "lat": 27.268, "lon": 73.228 }
       ]
     },
     {
-      "id": "red-infantry-1",
+      "id": "red-apc-lima-1",
+      "side": "red",
+      "kind": "apc",
+      "facingDeg": 225,
+      "track": [
+        { "t": 0, "lat": 27.3, "lon": 73.22 },
+        { "t": 50, "lat": 27.3, "lon": 73.22 },
+        { "t": 80, "lat": 27.293, "lon": 73.215 },
+        { "t": 110, "lat": 27.285, "lon": 73.225 },
+        { "t": 145, "lat": 27.278, "lon": 73.232 }
+      ]
+    },
+    {
+      "id": "red-apc-lima-2",
+      "side": "red",
+      "kind": "apc",
+      "facingDeg": 225,
+      "track": [
+        { "t": 0, "lat": 27.292, "lon": 73.2 },
+        { "t": 50, "lat": 27.292, "lon": 73.2 },
+        { "t": 80, "lat": 27.286, "lon": 73.195 },
+        { "t": 110, "lat": 27.278, "lon": 73.208 },
+        { "t": 145, "lat": 27.272, "lon": 73.218 }
+      ]
+    },
+    {
+      "id": "red-infantry-lima-1",
       "side": "red",
       "kind": "infantry",
       "track": [
-        { "t": 0, "lat": 27.28, "lon": 73.19 },
-        { "t": 12, "lat": 27.272, "lon": 73.185 },
-        { "t": 36, "lat": 27.272, "lon": 73.185 },
-        { "t": 52, "lat": 27.27, "lon": 73.203 }
+        { "t": 0, "lat": 27.285, "lon": 73.195 },
+        { "t": 30, "lat": 27.278, "lon": 73.19 },
+        { "t": 60, "lat": 27.278, "lon": 73.19 },
+        { "t": 100, "lat": 27.272, "lon": 73.2 },
+        { "t": 140, "lat": 27.268, "lon": 73.212 },
+        { "t": 175, "lat": 27.265, "lon": 73.22 }
       ]
     },
     {
-      "id": "red-infantry-2",
+      "id": "red-infantry-lima-2",
       "side": "red",
       "kind": "infantry",
       "track": [
-        { "t": 0, "lat": 27.296, "lon": 73.196 },
-        { "t": 12, "lat": 27.288, "lon": 73.192 },
-        { "t": 36, "lat": 27.288, "lon": 73.192 },
-        { "t": 52, "lat": 27.284, "lon": 73.21 }
+        { "t": 0, "lat": 27.298, "lon": 73.2 },
+        { "t": 30, "lat": 27.29, "lon": 73.195 },
+        { "t": 60, "lat": 27.29, "lon": 73.195 },
+        { "t": 100, "lat": 27.283, "lon": 73.208 },
+        { "t": 140, "lat": 27.277, "lon": 73.218 },
+        { "t": 175, "lat": 27.274, "lon": 73.225 }
       ]
     },
     {
-      "id": "red-infantry-3",
+      "id": "red-infantry-lima-3",
       "side": "red",
       "kind": "infantry",
       "facingDeg": 225,
-      "track": [{ "t": 0, "lat": 27.3, "lon": 73.23 }]
+      "track": [
+        { "t": 0, "lat": 27.305, "lon": 73.235 },
+        { "t": 70, "lat": 27.305, "lon": 73.235 },
+        { "t": 110, "lat": 27.298, "lon": 73.23 },
+        { "t": 150, "lat": 27.29, "lon": 73.235 }
+      ]
+    },
+    {
+      "id": "red-artillery-kilo-1",
+      "side": "red",
+      "kind": "artillery",
+      "facingDeg": 225,
+      "track": [
+        { "t": 0, "lat": 27.3, "lon": 73.23 },
+        { "t": 100, "lat": 27.3, "lon": 73.23 },
+        { "t": 140, "lat": 27.293, "lon": 73.235 }
+      ]
+    },
+    {
+      "id": "red-command-kilo-1",
+      "side": "red",
+      "kind": "command",
+      "facingDeg": 225,
+      "track": [
+        { "t": 0, "lat": 27.308, "lon": 73.225 },
+        { "t": 180, "lat": 27.308, "lon": 73.225 }
+      ]
     }
   ]
 }

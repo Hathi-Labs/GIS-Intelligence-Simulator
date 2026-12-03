@@ -24,7 +24,13 @@ test('the shipped scenario passes and says it is fictional', () => {
   const sides = new Set(SAND_LATTICE.units.map((u) => u.side));
   const kinds = new Set(SAND_LATTICE.units.map((u) => u.kind));
   assert.deepEqual([...sides].sort(), ['blue', 'red']);
-  assert.deepEqual([...kinds].sort(), ['infantry', 'tank']);
+  assert.deepEqual([...kinds].sort(), [
+    'apc',
+    'artillery',
+    'command',
+    'infantry',
+    'tank',
+  ]);
 });
 
 test('malformed scenarios are refused, naming the field', () => {

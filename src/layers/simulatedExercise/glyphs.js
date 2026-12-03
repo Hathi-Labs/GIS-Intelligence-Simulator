@@ -32,14 +32,36 @@ const figure = (x, y) =>
 const INFANTRY =
   open + figure(48, 26) + figure(28, 62) + figure(68, 62) + close;
 
+const APC =
+  open +
+  '<rect x="20" y="20" width="56" height="56" rx="8"/>' +
+  '<rect x="44" y="12" width="8" height="24" rx="3"/>' +
+  '<circle cx="48" cy="48" r="10"/>' +
+  close;
+
+const ARTILLERY =
+  open +
+  '<circle cx="48" cy="52" r="20"/>' +
+  '<rect x="44" y="8" width="8" height="38" rx="3"/>' +
+  '<circle cx="48" cy="52" r="8"/>' +
+  close;
+
+const COMMAND =
+  open +
+  '<polygon points="48,10 60,38 88,42 68,60 72,88 48,74 24,88 28,60 8,42 36,38"/>' +
+  close;
+
 const GLYPHS = Object.freeze({
   tank: Object.freeze({ svg: TANK }),
   infantry: Object.freeze({ svg: INFANTRY }),
+  apc: Object.freeze({ svg: APC }),
+  artillery: Object.freeze({ svg: ARTILLERY }),
+  command: Object.freeze({ svg: COMMAND }),
 });
 
 /**
  * The image a unit of `kind` draws (an `ImageRef` of the draw port).
- * @param {'tank'|'infantry'} kind
+ * @param {'tank'|'infantry'|'apc'|'artillery'|'command'} kind
  * @returns {{svg: string}}
  */
 export function unitGlyph(kind) {
