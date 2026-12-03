@@ -445,6 +445,19 @@ test('provider preference uses only the supplied host capability list', () => {
   );
 });
 
+test('a host default provider applies only when no supported choice is saved', () => {
+  const stored = (value) => ({ getItem: () => value });
+  const both = ['openai', 'gemini'];
+  assert.equal(readVoiceProvider(stored(null), both, 'gemini'), 'gemini');
+  assert.equal(readVoiceProvider(stored('unknown'), both, 'gemini'), 'gemini');
+  // A saved choice still wins over the host default.
+  assert.equal(readVoiceProvider(stored('openai'), both, 'gemini'), 'openai');
+  // An unsupported or missing default keeps the upstream fallback.
+  assert.equal(readVoiceProvider(stored(null), ['openai'], 'gemini'), 'openai');
+  assert.equal(readVoiceProvider(stored(null), both, 'other'), 'openai');
+  assert.equal(readVoiceProvider(stored(null), both), 'openai');
+});
+
 for (const scenario of [
   {
     title: 'OpenAI-only host ignores saved Gemini',

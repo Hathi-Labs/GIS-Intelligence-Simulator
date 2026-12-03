@@ -337,7 +337,11 @@ async function main() {
       }
       // Aircraft photo lookups never reach the third party: no photos.
       if (respondToPlanespotters(request)) return;
-      if (url.origin === APP_ORIGIN && url.pathname === '/api/openai/hud-summary') {
+      // Both HUD summary routes: VITE_AI_PROVIDER=gemini moves the HUD to Gemini's.
+      if (
+        url.origin === APP_ORIGIN &&
+        (url.pathname === '/api/openai/hud-summary' || url.pathname === '/api/gemini/hud-summary')
+      ) {
         request.respond({
           status: 200,
           contentType: 'application/json',

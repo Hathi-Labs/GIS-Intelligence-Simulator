@@ -856,7 +856,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 #title-bar .title-logo {
   position: relative;
   display: block;
-  width: 44px;
+  width: 56px;
   height: auto;
   filter: drop-shadow(0 0 12px rgba(0, 246, 255, 0.5));
 }
@@ -934,7 +934,7 @@ body.cockpit-mode #cockpit-cloud-effects.active {
 }
 
 .brand-logo {
-  aspect-ratio: 1;
+  aspect-ratio: 1062 / 631.625;
   overflow: visible;
   pointer-events: none;
 }
