@@ -13,7 +13,7 @@ belongs with its owner. There is one application per page.
 | --- | --- |
 | `navigationController.js` | Navigation generation, tracking release and camera authority |
 | `locationNavigation.js` | Destination lookup/selection, orbit, world jumps and globe-reset completion |
-| `cockpitCoordinator.js` | Cockpit entry/rollback, readouts and the single Display portal |
+| `cockpitCoordinator.js` | Cockpit entry/rollback, readouts, the single Display portal and the utility disclosure |
 | `visualSettings.js` | Effects, detection overrides, visual restoration and render-loop lifetime |
 | `panelChrome.js` | Disclosure, docking, layout and Cockpit panel restoration |
 | `panelNavigation.js` | Desktop panel rails: each side's offered panels and the open one |
@@ -24,6 +24,7 @@ belongs with its owner. There is one application per page.
 | `shellFeedback.js` | Loading feedback, notices and toast lifetime |
 | `sceneControls.js` | Scene prompts, panel listeners, shot rows, playback and recording presentation, keyboard cancellation |
 | `cockpitDisplayPortal.js` | Display groups inside Cockpit: anchors, focus and scroll restoration, their listeners |
+| `cockpitUtilityDisclosure.js` | Which Cockpit utility (Display or Radio) is open, its launcher actions and the listeners that close it; the coordinator builds it, so Display works without a Radio layer |
 | `contextControls.js` | Contacts state, entry/exit transactions, layer snapshots and restoration, and Clear Selected Layers |
 | `cctvControls.js` | CCTV panel interaction and presentation; frame loading and status (`cctvFrames.js`) and calibration editing (`cctvCalibration.js`) are separate |
 | `radioControls.js` | Radio panel, compact controls and tuner; tuner calculations are pure (`radioTunerModel.js`) |

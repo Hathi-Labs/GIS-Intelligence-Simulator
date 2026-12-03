@@ -3612,7 +3612,11 @@ Contact and Live Signals.
 
 Cockpit side surfaces use one expanded body per side: Display or Radio
 collapses Live Signals and vice versa. When both utilities close, Live
-Signals reopens unless the user explicitly collapsed it. Expansion
+Signals reopens unless the user explicitly collapsed it. The Cockpit
+coordinator owns this utility disclosure (`src/ui/cockpitUtilityDisclosure.js`):
+the open state, the launchers' and rail's toggles, and the outside-press,
+Escape, Cockpit-exit and Live Signals closes, so Display works in an
+application without a Radio layer. Expansion
 notifications fire only on a real collapsed-to-expanded transition, so
 repeated close synchronization cannot re-enter the disclosure coordinator.
 Changing the top vision style does not close an open Display or Radio

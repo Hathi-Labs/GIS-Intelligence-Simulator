@@ -4,3 +4,6 @@
   (Hathi Labs, #8).
 - The omnibar offers no radio command, the Cockpit draws no Radio launcher or
   controls, and the credits no longer list Radio Browser (Hathi Labs, #38).
+- The Cockpit's Display popover opens and closes again without the Radio
+  layer: the Cockpit coordinator now owns which Cockpit utility is open
+  (Hathi Labs, #38).
